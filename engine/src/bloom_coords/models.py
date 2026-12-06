@@ -96,6 +96,8 @@ class RunResult(BaseModel):
     alternatives: list[Place]
     uncertain: bool
     uncertain_reason: str | None
+    saved_images: dict[str, str] = Field(default_factory=dict)
+    warnings: list[str] = Field(default_factory=list)
 
 
 @dataclass

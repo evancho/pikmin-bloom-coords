@@ -32,6 +32,8 @@ from .scoring import (
     reasons_for,
     score_clusters,
 )
+from .screenshots import save_screenshots
+from .storage import atomic_write_text
 from .terrain import TerrainChecker, terrain_kinds
 from .text import clean_hint, clean_name, country_code, exonym_hints, has_cjk, norm_key
 
@@ -145,9 +147,15 @@ class Engine:
         use_cache: bool = True,
     ) -> None:
         self.settings = settings
+        self.sleep = sleep
         self.client = client or httpx.Client(follow_redirects=True)
+        gc = settings.geocode
         self.cache = HttpCache(
-            settings.cache_path if use_cache else None, settings.geocode.cache_days
+            settings.cache_path if use_cache else None,
+            gc.cache_days,
+            busy_timeout_s=gc.cache_busy_timeout_s,
+            retries=gc.cache_retries,
+            sleep=sleep,
         )
         self.geocoder = Geocoder(settings.geocode, self.client, self.cache, sleep=sleep)
         self.vision = vision_mod.VisionClient(settings.vision, self.client)
@@ -231,7 +239,7 @@ class Engine:
             locality_hints=ctx_in.locality_hints,
             anchors=anchors,
             terrain_kinds=terrain_kinds(ctx_in.terrain),
-            examples=load_examples(s.examples_path),
+            examples=load_examples(s.examples_path) if s.data_dir is not None else [],
         )
         clusters = cluster_candidates(candidates, ctx, s)
         terrain_fn = None
@@ -245,11 +253,12 @@ class Engine:
         result = self._build_result(
             run_id or new_run_id(), ocr, plan.queries, clusters, ctx, inputs or {}
         )
+        result.warnings.extend(self.cache.errors)
         return Located(
             result=result,
             clusters=clusters,
             candidates=candidates,
-            errors=[*self.geocoder.errors, *self.terrain.errors],
+            errors=[*self.geocoder.errors, *self.terrain.errors, *self.cache.errors],
         )
 
     def _map_anchors(self, ctx_in: ReadContext) -> list[Anchor]:
@@ -354,18 +363,41 @@ class Engine:
 
     # -- full run -------------------------------------------------------------
 
-    def run(self, image: Path, map_image: Path | None = None, save: bool = True) -> Located:
+    def run(
+        self,
+        image: Path,
+        map_image: Path | None = None,
+        save: bool = True,
+        save_images: bool | None = None,
+    ) -> Located:
+        """Read, locate, copy the screenshots into images/ and record the run.
+
+        Storage problems (locked files in a synced folder, ...) end up in
+        `result.warnings` instead of failing the run.
+        """
         run_id = new_run_id()
         ocr, read_errors = self.read_images(image, map_image)
         inputs = {"image": str(image), "map": str(map_image) if map_image else None}
         located = self.locate(ocr, run_id=run_id, inputs=inputs)
         located.errors = [*read_errors, *located.errors]
+        result = located.result
+        if save if save_images is None else save_images:
+            saved, warnings = save_screenshots(
+                self.settings.images_dir,
+                result,
+                {"postcard": image, "map": map_image},
+                sleep=self.sleep,
+            )
+            result.saved_images = saved
+            result.warnings.extend(warnings)
         if save:
-            self.save_run(located)
+            try:
+                self.save_run(located)
+            except OSError as exc:
+                result.warnings.append(f"run 紀錄寫入失敗：{exc}")
         return located
 
     def save_run(self, located: Located) -> Path:
-        self.settings.runs_dir.mkdir(parents=True, exist_ok=True)
         path = self.settings.runs_dir / f"{located.result.run_id}.json"
         record: dict[str, Any] = located.result.model_dump(mode="json")
         record["debug"] = {
@@ -388,12 +420,22 @@ class Engine:
                 for cl in located.clusters[:8]
             ],
         }
-        path.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
+        write_run_record(path, record, sleep=self.sleep)
         return path
 
 
+def run_record_path(settings: Settings, run_id: str) -> Path:
+    return settings.runs_dir / f"{run_id}.json"
+
+
+def write_run_record(
+    path: Path, record: dict[str, Any], sleep: Callable[[float], None] = time.sleep
+) -> None:
+    atomic_write_text(path, json.dumps(record, ensure_ascii=False, indent=2), sleep=sleep)
+
+
 def load_run(settings: Settings, run_id: str) -> dict[str, Any]:
-    path = settings.runs_dir / f"{run_id}.json"
+    path = run_record_path(settings, run_id)
     if not path.is_file():
         raise FileNotFoundError(f"找不到 run 紀錄：{path}")
     return json.loads(path.read_text(encoding="utf-8"))

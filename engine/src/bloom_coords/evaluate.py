@@ -87,7 +87,7 @@ def evaluate_dir(engine: Engine, directory: Path, save_runs: bool = False) -> li
                 located = engine.locate(ocr, inputs={"image": None, "fixture": json_path.name})
                 source = "ocr-fixture"
             elif image is not None:
-                located = engine.run(image, map_image, save=save_runs)
+                located = engine.run(image, map_image, save=save_runs, save_images=False)
                 source = "image"
             else:
                 rows.append(_error_row(json_path, expected, "沒有同名圖片，也沒有 ocr 欄位"))

@@ -1,5 +1,6 @@
 import json
 import shutil
+from pathlib import Path
 
 import httpx
 import pytest
@@ -7,26 +8,29 @@ import pytest
 from bloom_coords import cli
 from bloom_coords.pipeline import Engine
 
-from .conftest import ENGINE_DIR, FIXTURES, Router, kaldfjord_llm, load_fixture, replay
+from .conftest import FIXTURES, Router, kaldfjord_llm, load_fixture, replay
 
 KALDFJORD = load_fixture("kaldfjord-ocr.json")
 
 
 @pytest.fixture
-def home(tmp_path, monkeypatch):
-    shutil.copy(ENGINE_DIR / "config.toml", tmp_path / "config.toml")
-    monkeypatch.setenv("BLOOM_HOME", str(tmp_path))
+def home(data_dir, monkeypatch):
+    """The data folder the CLI writes to (via BLOOM_DATA_DIR); has CJK and spaces."""
+    monkeypatch.setenv("BLOOM_DATA_DIR", str(data_dir))
     monkeypatch.setenv("BLOOM_TERRAIN", "0")
-    return tmp_path
+    return data_dir
 
 
 @pytest.fixture
 def fake_engine(monkeypatch):
     """Patch the CLI's Engine to use a fake vision server + recorded geocoder replies."""
-    state = {"llm": kaldfjord_llm(KALDFJORD["ocr"]["reads"], KALDFJORD["ocr"]["map"])}
+    state: dict = {
+        "llm": kaldfjord_llm(KALDFJORD["ocr"]["reads"], KALDFJORD["ocr"]["map"]),
+        "fallback": replay("kaldfjord-ocr.json"),
+    }
 
     def factory(settings):
-        router = Router(state["llm"], replay("kaldfjord-ocr.json"))
+        router = Router(state["llm"], state["fallback"])
         return Engine(settings, client=httpx.Client(transport=router), sleep=lambda s: None)
 
     monkeypatch.setattr(cli, "Engine", factory)
@@ -60,9 +64,33 @@ def test_run_json_outputs_spec_fields_and_saves_run(home, fake_engine, capsys):
     assert abs(best["lat"] - 69.6806) < 0.001 and abs(best["lon"] - 18.7442) < 0.001
     assert best["maps_url"] == f"https://www.google.com/maps?q={best['lat']:.5f},{best['lon']:.5f}"
     assert len(data["alternatives"]) == 2
-    saved = home / "data" / "runs" / f"{data['run_id']}.json"
+    saved = home / "runs" / f"{data['run_id']}.json"
     assert saved.is_file()
-    assert json.loads(saved.read_text(encoding="utf-8"))["best"] == best
+    record = json.loads(saved.read_text(encoding="utf-8"))
+    assert record["best"] == best
+    assert record["saved_images"] == data["saved_images"]
+
+
+def test_run_saves_screenshots_named_after_landmark(home, fake_engine, capsys):
+    postcard = FIXTURES / "postcard-kaldfjord.jpg"
+    argv = ["run", "--image", str(postcard), "--map", str(FIXTURES / "map-kaldfjord.jpg")]
+    _, out, _ = run_cli(capsys, *argv, "--json")
+    saved = json.loads(out)["saved_images"]
+    assert saved == {
+        "postcard": str(home / "images" / "Kvaløy kirke_明信片.jpg"),
+        "map": str(home / "images" / "Kvaløy kirke_地圖.jpg"),
+    }
+    assert Path(saved["postcard"]).read_bytes() == postcard.read_bytes()
+
+    _, out, _ = run_cli(capsys, *argv, "--json")
+    assert Path(json.loads(out)["saved_images"]["postcard"]).name == "Kvaløy kirke_明信片_2.jpg"
+
+    _, out, _ = run_cli(capsys, *argv, "--json", "--no-save-image")
+    assert json.loads(out)["saved_images"] == {}
+    assert len(list((home / "images").iterdir())) == 4
+
+    _, out, _ = run_cli(capsys, *argv)
+    assert "截圖已存：" in out and "Kvaløy kirke_明信片_3.jpg" in out
 
 
 def test_run_reports_unreachable_llm_as_json_error(home, fake_engine, capsys):
@@ -80,7 +108,7 @@ def test_feedback_correct_then_manual_replaces_row(home, fake_engine, capsys):
     )
     run_id = json.loads(out)["run_id"]
     assert run_cli(capsys, "feedback", "--run-id", run_id, "--correct")[0] == 0
-    examples = home / "data" / "examples.jsonl"
+    examples = home / "examples.jsonl"
     rows = [json.loads(x) for x in examples.read_text(encoding="utf-8").splitlines()]
     assert len(rows) == 1 and rows[0]["name"] == "Kvaløy kirke" and rows[0]["source"] == "correct"
 
