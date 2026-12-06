@@ -46,7 +46,7 @@ uv sync
 uv run pytest
 
 # 5. 設定資料夾（見下一節，這裡用環境變數；設完要重開 PowerShell）
-setx BLOOM_DATA_DIR "D:\OneDrive\Chi_OneDirve_圖片\bloom-coords"
+setx BLOOM_DATA_DIR "D:\OneDrive\bloom-coords"
 
 # 6. 跑評估：只用手抄 OCR 的案例（不用視覺模型，要網路查座標）
 uv run bloom-coords eval --dir tests\fixtures\ocr-cases
@@ -69,15 +69,15 @@ uv run bloom-coords eval --dir tests\fixtures
 **方法一：命令列參數**（每次都要帶）
 
 ```powershell
-uv run bloom-coords run --data-dir "D:\OneDrive\Chi_OneDirve_圖片\bloom-coords" --image "C:\截圖\postcard.png"
+uv run bloom-coords run --data-dir "D:\OneDrive\bloom-coords" --image "C:\截圖\postcard.png"
 ```
 
 **方法二：環境變數**（設一次，之後新開的視窗都有效；Hermes 也會繼承）
 
 ```powershell
-setx BLOOM_DATA_DIR "D:\OneDrive\Chi_OneDirve_圖片\bloom-coords"
+setx BLOOM_DATA_DIR "D:\OneDrive\bloom-coords"
 # 只想在目前視窗試用：
-$env:BLOOM_DATA_DIR = "D:\OneDrive\Chi_OneDirve_圖片\bloom-coords"
+$env:BLOOM_DATA_DIR = "D:\OneDrive\bloom-coords"
 ```
 
 **方法三：設定檔**（`config.local.toml` 已在 `.gitignore`，不會被 commit）
@@ -90,12 +90,17 @@ notepad config.local.toml
 把 `data_dir` 改成：
 
 ```toml
-data_dir = 'D:\OneDrive\Chi_OneDirve_圖片\bloom-coords'
+data_dir = 'D:\OneDrive\bloom-coords'
 ```
 
 Windows 路徑請用**單引號**（裡面的 `\` 不用跳脫），或把 `\` 改成 `/`。用雙引號時 `\O` 這類寫法是
 TOML 格式錯誤，程式會提醒你改用單引號。`config.local.toml` 也可以覆蓋 `config.toml` 的其他設定，
 例如 `[vision]` 的 `model`。
+
+### 和別人共用資料夾
+
+建議資料夾放在你自己的 OneDrive（例如 `D:\OneDrive\bloom-coords`），再從 OneDrive 網頁對資料夾按
+「分享」→ 指定對方、權限選「可以編輯」。對方那邊照下一節加捷徑就能看到同一批截圖和回報。
 
 ### 別人分享的 OneDrive 資料夾
 
