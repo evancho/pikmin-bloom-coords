@@ -58,6 +58,9 @@ base_url = "http://127.0.0.1:8080/v1"
 model = ""
 max_long_edge = 1600
 timeout_s = 180.0
+# 遇到 HTTP 502/503/504 或連線中斷時重試幾次，間隔 1、2、4 秒（retry_backoff_s 每次加倍）。
+retries = 3
+retry_backoff_s = 1.0
 temperature = 0.0
 # 第二次讀圖改送裁切後的紫色說明框（找不到說明框時送整張）。
 caption_crop_second_pass = true

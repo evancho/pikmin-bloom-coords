@@ -145,6 +145,7 @@ class Engine:
         client: httpx.Client | None = None,
         sleep: Callable[[float], None] = time.sleep,
         use_cache: bool = True,
+        llm_transport: httpx.BaseTransport | None = None,
     ) -> None:
         self.settings = settings
         self.sleep = sleep
@@ -158,13 +159,14 @@ class Engine:
             sleep=sleep,
         )
         self.geocoder = Geocoder(settings.geocode, self.client, self.cache, sleep=sleep)
-        self.vision = vision_mod.VisionClient(settings.vision, self.client)
+        self.vision = vision_mod.VisionClient(settings.vision, llm_transport, sleep=sleep)
         self.terrain = TerrainChecker(
             settings.terrain, self.client, self.cache, user_agent=settings.geocode.user_agent
         )
 
     def close(self) -> None:
         self.cache.close()
+        self.vision.close()
 
     # -- reading --------------------------------------------------------------
 
@@ -181,6 +183,7 @@ class Engine:
             if crop is not None:
                 url_b = to_data_url(resize_long_edge(crop, vc.max_long_edge))
         reads: list[VisionRead] = []
+        last_error: vision_mod.VisionError | None = None
         for prompt, url in (
             (vision_mod.POSTCARD_PROMPT_A, url_a),
             (vision_mod.POSTCARD_PROMPT_B, url_b),
@@ -189,8 +192,12 @@ class Engine:
                 reads.append(self.vision.read(prompt, url))
             except vision_mod.VisionError as exc:
                 errors.append(str(exc))
+                last_error = exc
         if not reads:
-            raise vision_mod.VisionError("；".join(dict.fromkeys(errors)) or "讀圖失敗")
+            raise vision_mod.VisionError(
+                "；".join(dict.fromkeys(errors)) or "讀圖失敗",
+                last_error.details if last_error else None,
+            )
         map_read: VisionRead | None = None
         if map_image is not None:
             m = crop_map_content(load_image(map_image))
@@ -381,6 +388,7 @@ class Engine:
         located = self.locate(ocr, run_id=run_id, inputs=inputs)
         located.errors = [*read_errors, *located.errors]
         result = located.result
+        result.warnings[:0] = list(dict.fromkeys(read_errors))
         if save if save_images is None else save_images:
             saved, warnings = save_screenshots(
                 self.settings.images_dir,

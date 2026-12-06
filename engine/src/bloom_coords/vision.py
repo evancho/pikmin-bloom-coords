@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import re
+import time
+from collections.abc import Callable
 from typing import Any
 
 import httpx
@@ -71,8 +73,30 @@ MAP_PROMPT = f"""This is a Pikmin Bloom map screenshot (app UI already cropped a
 {SCHEMA_TEXT}"""
 
 
+RETRY_STATUSES = frozenset({502, 503, 504})
+_RETRY_ERRORS = (httpx.NetworkError, httpx.RemoteProtocolError, httpx.ConnectTimeout)
+BODY_SNIPPET = 300
+
+
+def make_llm_client(transport: httpx.BaseTransport | None = None) -> httpx.Client:
+    """HTTP client for the local vision model.
+
+    trust_env=False: httpx otherwise routes 127.0.0.1 through HTTP(S)_PROXY or the
+    Windows system proxy, and the proxy answers 502. No keep-alive: llama-server
+    closes idle connections, and a reused dead connection fails the next request.
+    """
+    return httpx.Client(
+        transport=transport,
+        trust_env=False,
+        limits=httpx.Limits(max_keepalive_connections=0),
+        headers={"Connection": "close"},
+    )
+
+
 class VisionError(RuntimeError):
-    pass
+    def __init__(self, message: str, details: dict[str, Any] | None = None) -> None:
+        super().__init__(message)
+        self.details: dict[str, Any] = details or {}
 
 
 def extract_json(text: str) -> Any:
@@ -90,15 +114,33 @@ def extract_json(text: str) -> Any:
 
 
 class VisionClient:
-    def __init__(self, config: VisionConfig, client: httpx.Client) -> None:
+    def __init__(
+        self,
+        config: VisionConfig,
+        transport: httpx.BaseTransport | None = None,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -> None:
         self.config = config
-        self.client = client
+        self._transport = transport
+        self._sleep = sleep
+        self.client = make_llm_client(transport)
         self._model: str | None = config.model or None
         self._json_mode = config.json_mode
+        self.last_call: dict[str, Any] = {}
 
     @property
     def base_url(self) -> str:
         return self.config.base_url.rstrip("/")
+
+    def retry_delays(self) -> list[float]:
+        return [self.config.retry_backoff_s * 2**i for i in range(max(0, self.config.retries))]
+
+    def close(self) -> None:
+        self.client.close()
+
+    def _reconnect(self) -> None:
+        self.client.close()
+        self.client = make_llm_client(self._transport)
 
     def _headers(self) -> dict[str, str]:
         headers = {"Content-Type": "application/json"}
@@ -106,18 +148,91 @@ class VisionClient:
             headers["Authorization"] = f"Bearer {self.config.api_key}"
         return headers
 
-    def model(self) -> str:
-        if self._model:
-            return self._model
+    def _record(
+        self,
+        method: str,
+        url: str,
+        attempts: int,
+        started: float,
+        response: httpx.Response | None = None,
+        error: Exception | None = None,
+    ) -> None:
+        self.last_call = {
+            "base_url": self.base_url,
+            "method": method,
+            "url": url,
+            "status_code": response.status_code if response is not None else None,
+            "body": response.text.strip()[:BODY_SNIPPET] if response is not None else "",
+            "server": response.headers.get("server") if response is not None else None,
+            "error": f"{type(error).__name__}: {error}" if error is not None else None,
+            "attempts": attempts,
+            "elapsed_ms": round((time.perf_counter() - started) * 1000),
+            "trust_env": self.client.trust_env,
+        }
+
+    def describe_last_call(self) -> str:
+        c = self.last_call
+        where = f"{c.get('method')} {c.get('url')}，base_url={c.get('base_url')}"
+        tries = f"試了 {c.get('attempts')} 次"
+        if c.get("status_code") is None:
+            return f"連不到視覺模型（{where}，{tries}）：{c.get('error')}"
+        server = f"，Server: {c['server']}" if c.get("server") else ""
+        return (
+            f"視覺模型回 HTTP {c['status_code']}（{where}，{tries}{server}）："
+            f"{c.get('body') or '（沒有內容）'}"
+        )
+
+    def _request(
+        self, method: str, path: str, timeout: float, json_body: dict[str, Any] | None = None
+    ) -> httpx.Response:
+        """Send one request, retrying 502/503/504 and dropped connections with backoff."""
+        url = f"{self.base_url}{path}"
+        delays = self.retry_delays()
+        attempts = 0
+        while True:
+            attempts += 1
+            started = time.perf_counter()
+            try:
+                res = self.client.request(
+                    method, url, json=json_body, headers=self._headers(), timeout=timeout
+                )
+            except httpx.HTTPError as exc:
+                self._record(method, url, attempts, started, error=exc)
+                if isinstance(exc, _RETRY_ERRORS) and delays:
+                    self._reconnect()
+                    self._sleep(delays.pop(0))
+                    continue
+                raise VisionError(self.describe_last_call(), dict(self.last_call)) from exc
+            self._record(method, url, attempts, started, response=res)
+            if res.status_code in RETRY_STATUSES and delays:
+                self._reconnect()
+                self._sleep(delays.pop(0))
+                continue
+            return res
+
+    def _ok(self, res: httpx.Response) -> httpx.Response:
+        if res.is_success:
+            return res
+        raise VisionError(self.describe_last_call(), dict(self.last_call))
+
+    def list_models(self) -> list[str]:
+        res = self._ok(self._request("GET", "/models", timeout=30.0))
         try:
-            res = self.client.get(f"{self.base_url}/models", headers=self._headers(), timeout=30.0)
-            res.raise_for_status()
-            models = res.json().get("data") or []
-        except (httpx.HTTPError, ValueError) as exc:
-            raise VisionError(f"無法連到視覺模型 {self.base_url}：{exc}") from exc
-        if not models:
-            raise VisionError(f"{self.base_url}/models 沒有列出任何模型")
-        self._model = str(models[0]["id"])
+            ids = [str(m["id"]) for m in res.json().get("data") or []]
+        except (ValueError, AttributeError, KeyError, TypeError) as exc:
+            raise VisionError(
+                f"{self.base_url}/models 回應格式不對：{exc}；回應：{self.last_call.get('body')}",
+                dict(self.last_call),
+            ) from exc
+        if not self._model and ids:
+            self._model = ids[0]
+        return ids
+
+    def model(self) -> str:
+        if not self._model:
+            self.list_models()
+        if not self._model:
+            raise VisionError(f"{self.base_url}/models 沒有列出任何模型", dict(self.last_call))
         return self._model
 
     def _chat(self, messages: list[dict[str, Any]]) -> str:
@@ -129,27 +244,33 @@ class VisionClient:
         }
         if self._json_mode:
             body["response_format"] = {"type": "json_object"}
+        res = self._request("POST", "/chat/completions", self.config.timeout_s, body)
+        if res.status_code in (400, 422) and self._json_mode:
+            self._json_mode = False
+            body.pop("response_format", None)
+            res = self._request("POST", "/chat/completions", self.config.timeout_s, body)
+        self._ok(res)
         try:
-            res = self.client.post(
-                f"{self.base_url}/chat/completions",
-                json=body,
-                headers=self._headers(),
-                timeout=self.config.timeout_s,
-            )
-            if res.status_code in (400, 422) and self._json_mode:
-                self._json_mode = False
-                body.pop("response_format", None)
-                res = self.client.post(
-                    f"{self.base_url}/chat/completions",
-                    json=body,
-                    headers=self._headers(),
-                    timeout=self.config.timeout_s,
-                )
-            res.raise_for_status()
-            data = res.json()
-            return str(data["choices"][0]["message"]["content"] or "")
-        except (httpx.HTTPError, ValueError, KeyError, IndexError) as exc:
-            raise VisionError(f"視覺模型呼叫失敗：{exc}") from exc
+            return str(res.json()["choices"][0]["message"]["content"] or "")
+        except (ValueError, KeyError, IndexError, TypeError) as exc:
+            raise VisionError(
+                f"視覺模型回應格式不對：{exc}；回應：{self.last_call.get('body')}",
+                dict(self.last_call),
+            ) from exc
+
+    def ask(self, prompt: str, image_data_url: str) -> str:
+        """One image + prompt, raw reply text (used by `doctor`)."""
+        return self._chat(
+            [
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": prompt},
+                        {"type": "image_url", "image_url": {"url": image_data_url}},
+                    ],
+                }
+            ]
+        )
 
     def read(self, prompt: str, image_data_url: str, require_name: bool = True) -> VisionRead:
         messages: list[dict[str, Any]] = [
@@ -183,4 +304,4 @@ class VisionClient:
                             ),
                         }
                     )
-        raise VisionError(f"視覺模型輸出格式錯誤（已重試一次）：{last_error}")
+        raise VisionError(f"視覺模型輸出格式錯誤（已重試一次）：{last_error}", dict(self.last_call))

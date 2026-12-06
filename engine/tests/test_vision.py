@@ -27,8 +27,8 @@ GOOD = {
 DATA_URL = "data:image/jpeg;base64,AAAA"
 
 
-def client_for(handler) -> httpx.Client:
-    return httpx.Client(transport=httpx.MockTransport(handler))
+def client_for(handler) -> httpx.MockTransport:
+    return httpx.MockTransport(handler)
 
 
 def test_model_is_taken_from_models_endpoint(settings):

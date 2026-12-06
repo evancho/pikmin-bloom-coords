@@ -32,7 +32,12 @@ def geo(monkeypatch):
 
     def factory(settings):
         router = Router(None, httpx.MockTransport(fallback))
-        return Engine(settings, client=httpx.Client(transport=router), sleep=lambda s: None)
+        return Engine(
+            settings,
+            client=httpx.Client(transport=router),
+            sleep=lambda s: None,
+            llm_transport=router,
+        )
 
     monkeypatch.setattr(cli, "Engine", factory)
     return state

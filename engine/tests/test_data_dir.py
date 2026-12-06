@@ -123,7 +123,12 @@ def test_cjk_and_space_path_round_trip(tmp_path, monkeypatch, capsys):
         router = Router(
             kaldfjord_llm(kald["ocr"]["reads"], kald["ocr"]["map"]), replay("kaldfjord-ocr.json")
         )
-        return Engine(settings, client=httpx.Client(transport=router), sleep=lambda s: None)
+        return Engine(
+            settings,
+            client=httpx.Client(transport=router),
+            sleep=lambda s: None,
+            llm_transport=router,
+        )
 
     monkeypatch.setattr(cli, "Engine", factory)
     monkeypatch.setenv("BLOOM_TERRAIN", "0")

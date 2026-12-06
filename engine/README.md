@@ -172,6 +172,26 @@ uv run bloom-coords eval --dir tests\fixtures\ocr-cases
 模型要選支援看圖的（例如 Qwen2.5-VL、Qwen3-VL、Gemma 3 這類），而且要能讀多國文字。
 沒有設定 `BLOOM_LLM_MODEL` 時，會用 `/v1/models` 回傳的第一個模型。
 
+### 連線方式（代理、HTTP 502）
+
+連視覺模型的請求有幾點跟一般 Python 程式不一樣：
+
+- **不走代理**：httpx 預設會讀 `HTTP_PROXY`／`HTTPS_PROXY`，沒設的話在 Windows 上還會讀
+  「設定 → 網路 → Proxy」的系統代理（Clash、v2rayN 之類開了「系統代理」就會寫進去），
+  而且不管代理的例外清單，連 `127.0.0.1` 也送進代理，代理連不到就回 **HTTP 502**。
+  curl 不讀系統代理，所以直接用 curl 會成功。現在引擎連視覺模型一律不走代理（`trust_env=False`），
+  查 Nominatim／Photon／Overpass 還是照系統代理走，不受影響。
+- **不重用連線**：每個請求都開新連線並送 `Connection: close`，避免 llama-server 關掉閒置連線後，
+  下一個請求剛好用到斷掉的連線而失敗。
+- **重試**：遇到 HTTP 502、503（例如模型還在載入）、504，或連線被拒、中途斷線，關掉舊連線後重試 3 次，
+  間隔 1、2、4 秒；可在 `config.toml` 的 `[vision]` 用 `retries`、`retry_backoff_s` 調整。
+  其他錯誤（例如 500）不重試。
+- **錯誤訊息**：失敗時 `warnings`（兩次讀圖有一次失敗）或錯誤 JSON（全部失敗）會寫出
+  HTTP 狀態碼、回應內容前 300 字、伺服器的 `Server` 標頭、實際用的 `base_url` 和試了幾次，
+  看得出是代理回的還是 llama-server 回的。
+
+連不上、或想確認有沒有被代理擋住，先跑 `doctor`（見下面「指令」）。
+
 ## 環境變數
 
 除了 `BLOOM_DATA_DIR`（沒設時改用 `--data-dir` 或 `config.local.toml`）以外都是選填，沒設就用 `config.toml` 的值。
@@ -204,7 +224,7 @@ setx BLOOM_LLM_BASE_URL "http://127.0.0.1:1234/v1"
 
 ## 指令
 
-都在 `engine` 資料夾裡用 `uv run` 執行；三個指令都可以加 `--data-dir`。
+都在 `engine` 資料夾裡用 `uv run` 執行；`run`、`feedback`、`eval` 都可以加 `--data-dir`。
 
 ### run：找一張明信片的座標
 
@@ -246,6 +266,38 @@ uv run bloom-coords eval --dir tests\fixtures --json
 （讀圖失敗、沒有候選、正確答案在第幾名、主答案差幾公里等）。`eval` 會用資料夾裡的快取，
 但不會把測試圖片存進 `images\`。
 
+### doctor：檢查視覺模型連線
+
+```powershell
+uv run bloom-coords doctor
+uv run bloom-coords doctor --image C:\截圖\postcard.jpg
+uv run bloom-coords doctor --json
+```
+
+不需要資料夾，也不會寫任何檔案。會印出：
+
+1. 系統代理設定，以及預設的 httpx 會不會把送到視覺模型的請求送進代理。
+2. 有代理時，先用預設 httpx（會走代理）打一次 `GET /v1/models` 當對照。
+3. 用引擎的連線方式（不走代理）打 `GET /v1/models`，列出模型。
+4. 送一張圖到 `POST /v1/chat/completions`：預設是內建的「Tashiro Island」文字測試圖，
+   會檢查模型有沒有讀對；用 `--image` 改送你的明信片。
+
+每一步都列出 HTTP 狀態碼、耗時、試了幾次，失敗時附回應內容，最後一行是結論。
+全部成功結束碼是 `0`，否則是 `1`。範例（系統代理擋住本機的情況）：
+
+```text
+視覺模型：http://127.0.0.1:8080/v1
+系統代理：http=http://127.0.0.1:7890、https=http://127.0.0.1:7890
+預設 httpx 會把本機模型的請求送進代理：http://127.0.0.1:7890
+引擎連線：不走代理、不重用連線、502/503/504 或斷線重試 3 次（間隔 1、2、4 秒）
+✗ 對照：預設 httpx GET http://127.0.0.1:8080/v1/models：HTTP 502，35 ms
+✓ 引擎 GET http://127.0.0.1:8080/v1/models：HTTP 200，4 ms
+    模型：qwen2.5-vl-7b-instruct
+✓ 引擎 POST http://127.0.0.1:8080/v1/chat/completions：HTTP 200，1980 ms
+    讀到：Tashiro Island（正確）
+結論：系統代理（http://127.0.0.1:7890）會攔截送到本機模型的請求，預設 httpx 經過它得到 HTTP 502；引擎已經改成不走代理，連線正常。
+```
+
 ## Hermes 怎麼呼叫
 
 讓 Hermes 執行下面這行指令，讀標準輸出的 JSON 就好。用 `--project` 指到 engine 資料夾，
@@ -263,8 +315,10 @@ uv run --project C:\path\to\pikmin-bloom-coords\engine bloom-coords run --image 
 
 - 標準輸出固定是 UTF-8 的 JSON（地名裡的 ø、日文等不會變亂碼）。
 - 結束碼 `0`：成功，JSON 就是結果；`saved_images` 是存好的截圖路徑，`warnings` 是非致命的問題
-  （例如快取被鎖住、改名失敗）。
-- 結束碼 `2`：失敗（沒設定資料夾、找不到檔案、連不到視覺模型等），JSON 是 `{"error": "原因"}`。
+  （例如快取被鎖住、改名失敗、兩次讀圖有一次失敗）。
+- 結束碼 `2`：失敗（沒設定資料夾、找不到檔案、連不到視覺模型等），JSON 是 `{"error": "原因"}`；
+  視覺模型失敗時還會多一個 `vision`，內容是最後一次請求的 `base_url`、`url`、`status_code`、
+  `body`（回應前 300 字）、`server`、`error`、`attempts`、`elapsed_ms`、`trust_env`。
 - `uncertain` 為 `true` 時（信心低於 0.6），建議 Hermes 把主答案和備選一起給使用者確認，
   確認後再呼叫 `feedback`，截圖會改成正確的名稱，下次同區的明信片也會更準。
 - 第一次查某個地點要打網路 API（Nominatim 每秒限 1 次，加上 Overpass），通常十幾秒到一兩分鐘；
@@ -402,7 +456,8 @@ run_id：20261206-135027-ffab9f
 - `[geocode]`：Nominatim／Photon 網址、User-Agent、每秒請求上限、查詢數上限、快取天數、
   快取被鎖住時的等待秒數和重試次數。
 - `[terrain]`：要不要查 Overpass、搜尋半徑、只查前幾群、逾時。
-- `[vision]`：模型網址、模型 id、縮圖長邊、逾時、要不要做字幕卡裁切的第二次讀圖。
+- `[vision]`：模型網址、模型 id、縮圖長邊、逾時、重試次數和間隔（`retries`、`retry_backoff_s`）、
+  要不要做字幕卡裁切的第二次讀圖。
 
 信心分數 = 評分總分 × 讀圖把握度修正 × 與第二名的差距修正，範圍 0–1。
 
