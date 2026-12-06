@@ -58,6 +58,8 @@ class VisionConfig(BaseModel):
     api_key: str = Field(default="", repr=False)
     max_long_edge: int = 1600
     timeout_s: float = 180.0
+    retries: int = 3
+    retry_backoff_s: float = 1.0
     temperature: float = 0.0
     caption_crop_second_pass: bool = True
     json_mode: bool = True

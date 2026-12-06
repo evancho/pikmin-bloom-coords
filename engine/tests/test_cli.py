@@ -31,7 +31,12 @@ def fake_engine(monkeypatch):
 
     def factory(settings):
         router = Router(state["llm"], state["fallback"])
-        return Engine(settings, client=httpx.Client(transport=router), sleep=lambda s: None)
+        return Engine(
+            settings,
+            client=httpx.Client(transport=router),
+            sleep=lambda s: None,
+            llm_transport=router,
+        )
 
     monkeypatch.setattr(cli, "Engine", factory)
     return state
@@ -100,6 +105,39 @@ def test_run_reports_unreachable_llm_as_json_error(home, fake_engine, capsys):
     )
     assert code == 2
     assert "error" in json.loads(out)
+
+
+def test_run_json_error_carries_status_body_and_base_url(home, fake_engine, capsys):
+    fake_engine["llm"] = lambda request: httpx.Response(502, text="Bad Gateway (proxy)")
+    code, out, _ = run_cli(
+        capsys, "run", "--image", str(FIXTURES / "postcard-kaldfjord.jpg"), "--json"
+    )
+    assert code == 2
+    data = json.loads(out)
+    assert "HTTP 502" in data["error"] and "base_url=http://127.0.0.1:8080/v1" in data["error"]
+    assert data["vision"]["status_code"] == 502
+    assert data["vision"]["body"] == "Bad Gateway (proxy)"
+    assert data["vision"]["base_url"] == "http://127.0.0.1:8080/v1"
+    assert data["vision"]["attempts"] == 4
+
+
+def test_run_warns_when_one_read_fails(home, fake_engine, capsys):
+    good = fake_engine["llm"]
+
+    def flaky(request: httpx.Request) -> httpx.Response:
+        if b"Transcribe the caption card" in request.content:
+            return httpx.Response(503, text="Loading model")
+        return good(request)
+
+    fake_engine["llm"] = flaky
+    code, out, _ = run_cli(
+        capsys, "run", "--image", str(FIXTURES / "postcard-kaldfjord.jpg"), "--json"
+    )
+    assert code == 0
+    data = json.loads(out)
+    assert len(data["ocr"]["reads"]) == 1
+    warning = next(w for w in data["warnings"] if "HTTP 503" in w)
+    assert "Loading model" in warning and "base_url=http://127.0.0.1:8080/v1" in warning
 
 
 def test_feedback_correct_then_manual_replaces_row(home, fake_engine, capsys):

@@ -9,6 +9,7 @@ from typing import Any
 
 import httpx
 
+from . import doctor as doctor_mod
 from .config import ConfigError, Settings, load_settings
 from .evaluate import evaluate_dir, report_dict, report_text
 from .examples import upsert_example
@@ -60,6 +61,12 @@ def _parser() -> argparse.ArgumentParser:
     ev.add_argument("--json", action="store_true", help="以 JSON 輸出報表")
     ev.add_argument("--no-terrain", action="store_true", help="不查 Overpass 地形")
     ev.add_argument("--save-runs", action="store_true", help="有圖片的項目也存 run 紀錄")
+
+    dr = sub.add_parser("doctor", help="檢查視覺模型連線：有沒有走代理、耗時、HTTP 狀態碼")
+    dr.add_argument(
+        "--image", type=Path, default=None, help="用這張明信片測試（預設用內建的文字測試圖）"
+    )
+    dr.add_argument("--json", action="store_true", help="以 JSON 輸出")
     return p
 
 
@@ -112,7 +119,7 @@ def cmd_run(args) -> int:
     try:
         located = engine.run(args.image, args.map, save_images=not args.no_save_image)
     except VisionError as exc:
-        return _fail(args.json, str(exc))
+        return _fail(args.json, str(exc), vision=exc.details)
     finally:
         engine.close()
     if args.json:
@@ -226,9 +233,74 @@ def cmd_eval(args) -> int:
     return 0
 
 
-def _fail(as_json: bool, message: str) -> int:
+def _print_doctor(report: dict[str, Any]) -> None:
+    proxy = report["proxy"]
+    system = proxy["system"]
+    print(f"視覺模型：{report['base_url']}")
+    print(
+        "系統代理："
+        + ("、".join(f"{k}={v}" for k, v in system.items() if k != "no") or "沒有")
+        + (f"（NO_PROXY：{system['no']}）" if system.get("no") else "")
+    )
+    if proxy["default_httpx_proxy"]:
+        print(f"預設 httpx 會把本機模型的請求送進代理：{proxy['default_httpx_proxy']}")
+    else:
+        print("預設 httpx 也不會走代理")
+    conn = report["connection"]
+    print(
+        f"引擎連線：{'走代理' if proxy['engine_uses_proxy'] else '不走代理'}、不重用連線、"
+        f"502/503/504 或斷線重試 {conn['retries']} 次（間隔 "
+        + "、".join(f"{d:g}" for d in conn["retry_delays_s"])
+        + " 秒）"
+    )
+    labels = {
+        "compare_default_httpx": "對照：預設 httpx",
+        "models": "引擎",
+        "chat": "引擎",
+    }
+    for s in report["steps"]:
+        status = f"HTTP {s['status_code']}" if s["status_code"] is not None else "連線失敗"
+        tries = f"，試了 {s['attempts']} 次" if (s.get("attempts") or 1) > 1 else ""
+        line = f"{'✓' if s['ok'] else '✗'} {labels[s['step']]} {s['method']} {s['url']}：{status}，"
+        line += f"{s['elapsed_ms']} ms{tries}"
+        if s.get("server"):
+            line += f"，Server: {s['server']}"
+        print(line)
+        if s.get("models"):
+            print(f"    模型：{', '.join(s['models'])}")
+        if s.get("reply") is not None:
+            mark = {True: "（正確）", False: f"（應該是 {doctor_mod.TEST_TEXT}）"}.get(
+                s.get("matched"), ""
+            )
+            print(f"    讀到：{s['reply']}{mark}")
+        if s.get("error"):
+            print(f"    錯誤：{s['error']}")
+        if s.get("body"):
+            print(f"    回應：{s['body']}")
+    print(f"結論：{report['conclusion']}")
+
+
+def cmd_doctor(args) -> int:
+    try:
+        settings = load_settings()
+    except ConfigError as exc:
+        return _fail(args.json, str(exc))
+    if args.image is not None and not args.image.is_file():
+        return _fail(args.json, f"找不到檔案：{args.image}")
+    report = doctor_mod.run_doctor(settings, image=args.image)
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        _print_doctor(report)
+    return 0 if report["ok"] else 1
+
+
+def _fail(as_json: bool, message: str, vision: dict[str, Any] | None = None) -> int:
     if as_json:
-        print(json.dumps({"error": message}, ensure_ascii=False))
+        out: dict[str, Any] = {"error": message}
+        if vision:
+            out["vision"] = vision
+        print(json.dumps(out, ensure_ascii=False))
     else:
         print(f"錯誤：{message}", file=sys.stderr)
     return 2
@@ -237,7 +309,7 @@ def _fail(as_json: bool, message: str) -> int:
 def main(argv: list[str] | None = None) -> int:
     _utf8_stdio()
     args = _parser().parse_args(argv)
-    handlers = {"run": cmd_run, "feedback": cmd_feedback, "eval": cmd_eval}
+    handlers = {"run": cmd_run, "feedback": cmd_feedback, "eval": cmd_eval, "doctor": cmd_doctor}
     return handlers[args.command](args)
 
 

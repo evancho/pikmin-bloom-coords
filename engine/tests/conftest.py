@@ -101,7 +101,7 @@ class Router(httpx.BaseTransport):
 
 def make_engine(settings: Settings, transport: httpx.BaseTransport) -> Engine:
     client = httpx.Client(transport=transport)
-    return Engine(settings, client=client, sleep=lambda _s: None)
+    return Engine(settings, client=client, sleep=lambda _s: None, llm_transport=transport)
 
 
 @pytest.fixture
