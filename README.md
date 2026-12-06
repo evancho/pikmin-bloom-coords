@@ -70,3 +70,9 @@ npm run dev
 npm run build
 npm run preview
 ```
+
+## 本機引擎 bloom-coords（Python）
+
+`engine/` 是獨立的 Python 命令列工具：用本機視覺模型讀明信片截圖，再查座標、評分，輸出 JSON，
+給電腦上的 Hermes 助理呼叫。它跟網頁 app 分開，不會被打包進 GitHub Pages。
+安裝與使用方式見 [engine/README.md](engine/README.md)。

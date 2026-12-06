@@ -4,3 +4,11 @@ dist
 *.local
 
 *.traineddata
+
+# engine/ (Python, uv)
+engine/.venv/
+engine/**/__pycache__/
+engine/.pytest_cache/
+engine/.ruff_cache/
+engine/data/cache.sqlite
+engine/data/runs/
