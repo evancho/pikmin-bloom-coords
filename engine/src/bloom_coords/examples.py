@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from .scoring import Example
+from .storage import atomic_write_text
 
 
 def load_examples(path: Path) -> list[Example]:
@@ -32,7 +33,6 @@ def load_examples(path: Path) -> list[Example]:
 
 def upsert_example(path: Path, row: dict[str, Any]) -> None:
     """Append a row, replacing an earlier row for the same run_id."""
-    path.parent.mkdir(parents=True, exist_ok=True)
     kept: list[str] = []
     if path.is_file():
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -45,4 +45,4 @@ def upsert_example(path: Path, row: dict[str, Any]) -> None:
                 pass
             kept.append(line)
     kept.append(json.dumps(row, ensure_ascii=False))
-    path.write_text("\n".join(kept) + "\n", encoding="utf-8")
+    atomic_write_text(path, "\n".join(kept) + "\n")

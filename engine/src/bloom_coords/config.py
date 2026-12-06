@@ -38,6 +38,8 @@ class GeocodeConfig(BaseModel):
     results_per_query: int = 5
     map_anchor_labels: int = 3
     cache_days: float = 30
+    cache_busy_timeout_s: float = 5.0
+    cache_retries: int = 3
     timeout_s: float = 20.0
 
 
@@ -60,29 +62,71 @@ class VisionConfig(BaseModel):
     json_mode: bool = True
 
 
+class ConfigError(Exception):
+    pass
+
+
+class DataDirError(ConfigError):
+    pass
+
+
+LOCAL_CONFIG_NAME = "config.local.toml"
+
+MISSING_DATA_DIR = (
+    "還沒設定資料夾（存放截圖、回報、執行紀錄和快取的地方，必須在 repo 外面）。\n"
+    "請用以下任一種方式指定：\n"
+    '  1. 命令列參數：--data-dir "D:\\某個資料夾\\bloom-coords"\n'
+    '  2. 環境變數：setx BLOOM_DATA_DIR "D:\\某個資料夾\\bloom-coords"（之後新開的視窗生效）\n'
+    "  3. 設定檔：把 engine/config.local.example.toml 複製成 engine/config.local.toml，"
+    "填入 data_dir"
+)
+
+
 class Settings(BaseModel):
     home: Path
+    data_dir: Path | None = None
+    data_dir_source: str | None = None
     weights: Weights = Weights()
     scoring: ScoringConfig = ScoringConfig()
     geocode: GeocodeConfig = GeocodeConfig()
     terrain: TerrainConfig = TerrainConfig()
     vision: VisionConfig = VisionConfig()
 
-    @property
-    def data_dir(self) -> Path:
-        return self.home / "data"
+    def require_data_dir(self) -> Path:
+        if self.data_dir is None:
+            raise DataDirError(MISSING_DATA_DIR)
+        return self.data_dir
+
+    def ensure_data_dir(self) -> Path:
+        path = self.require_data_dir()
+        try:
+            path.mkdir(parents=True, exist_ok=True)
+        except OSError as exc:
+            raise DataDirError(
+                f"無法建立資料夾 {path}（來自 {self.data_dir_source}）：{exc}"
+            ) from exc
+        return path
 
     @property
     def runs_dir(self) -> Path:
-        return self.data_dir / "runs"
+        return self.require_data_dir() / "runs"
+
+    @property
+    def images_dir(self) -> Path:
+        return self.require_data_dir() / "images"
 
     @property
     def examples_path(self) -> Path:
-        return self.data_dir / "examples.jsonl"
+        return self.require_data_dir() / "examples.jsonl"
 
     @property
     def cache_path(self) -> Path:
-        return self.data_dir / "cache.sqlite"
+        return self.require_data_dir() / "cache.sqlite"
+
+
+def _engine_root() -> Path | None:
+    root = Path(__file__).resolve().parents[2]
+    return root if (root / "pyproject.toml").is_file() else None
 
 
 def default_home() -> Path:
@@ -90,10 +134,48 @@ def default_home() -> Path:
     env = os.environ.get("BLOOM_HOME")
     if env:
         return Path(env).expanduser().resolve()
-    engine_root = Path(__file__).resolve().parents[2]
-    if (engine_root / "pyproject.toml").is_file():
-        return engine_root
-    return Path.cwd()
+    return _engine_root() or Path.cwd()
+
+
+def _protected_root() -> Path | None:
+    """The git checkout holding this package; runtime data must never land inside it."""
+    root = _engine_root()
+    if root is None:
+        return None
+    return root.parent if (root.parent / ".git").exists() else root
+
+
+def _clean_path(value: str | os.PathLike[str], base: Path) -> Path | None:
+    text = os.path.expandvars(str(value)).strip().strip('"').strip("'").strip()
+    if not text:
+        return None
+    path = Path(text).expanduser()
+    return path if path.is_absolute() else (base / path).absolute()
+
+
+def _check_outside_repo(path: Path, source: str) -> None:
+    root = _protected_root()
+    if root is None:
+        return
+    if path.resolve().is_relative_to(root.resolve()):
+        raise DataDirError(
+            f"資料夾 {path}（來自 {source}）在 repo 裡面；這是公開 repo，"
+            "請改到 repo 外面的位置。\n\n" + MISSING_DATA_DIR
+        )
+
+
+def _read_toml(path: Path) -> dict[str, Any]:
+    try:
+        with path.open("rb") as fh:
+            return tomllib.load(fh)
+    except tomllib.TOMLDecodeError as exc:
+        hint = ""
+        if path.name == LOCAL_CONFIG_NAME:
+            hint = (
+                "\nWindows 路徑請用單引號，例如 data_dir = 'D:\\資料夾\\bloom-coords'，"
+                "或把 \\ 改成 /。"
+            )
+        raise ConfigError(f"設定檔格式錯誤：{path}：{exc}{hint}") from exc
 
 
 def _deep_merge(base: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
@@ -119,15 +201,43 @@ _ENV_OVERRIDES: list[tuple[str, tuple[str, str]]] = [
 ]
 
 
-def load_settings(home: Path | None = None, config_path: Path | None = None) -> Settings:
+def load_settings(
+    home: Path | None = None,
+    config_path: Path | None = None,
+    data_dir: str | os.PathLike[str] | None = None,
+) -> Settings:
+    """Load config.toml, then config.local.toml, then BLOOM_* env vars.
+
+    The data folder comes from `data_dir` (the --data-dir flag), else BLOOM_DATA_DIR,
+    else `data_dir` in config.local.toml; with none of these it stays unset and any
+    attempt to use it raises DataDirError instead of falling back into the repo.
+    """
     home = home or default_home()
     raw: dict[str, Any] = {}
     path = config_path or (
         Path(os.environ["BLOOM_CONFIG"]) if os.environ.get("BLOOM_CONFIG") else home / "config.toml"
     )
     if path.is_file():
-        with path.open("rb") as fh:
-            raw = tomllib.load(fh)
+        raw = _read_toml(path)
+    raw.pop("data_dir", None)
+    local_path = home / LOCAL_CONFIG_NAME
+    local: dict[str, Any] = _read_toml(local_path) if local_path.is_file() else {}
+    local_data_dir = local.pop("data_dir", None)
+    raw = _deep_merge(raw, local)
+
+    resolved: Path | None = None
+    source: str | None = None
+    for value, src, base in (
+        (data_dir, "--data-dir", Path.cwd()),
+        (os.environ.get("BLOOM_DATA_DIR"), "BLOOM_DATA_DIR", Path.cwd()),
+        (local_data_dir, str(local_path), home),
+    ):
+        if value is not None and (resolved := _clean_path(value, base)) is not None:
+            source = src
+            break
+    if resolved is not None and source is not None:
+        _check_outside_repo(resolved, source)
+
     for env, (section, key) in _ENV_OVERRIDES:
         value = os.environ.get(env)
         if value is None or value == "":
@@ -135,4 +245,4 @@ def load_settings(home: Path | None = None, config_path: Path | None = None) -> 
         if key == "enabled":
             value = value.strip().lower() not in {"0", "false", "no", "off"}
         raw = _deep_merge(raw, {section: {key: value}})
-    return Settings(home=home, **raw)
+    return Settings(home=home, data_dir=resolved, data_dir_source=source, **raw)

@@ -3,6 +3,8 @@ from __future__ import annotations
 import base64
 import io
 import json
+import os
+import shutil
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -21,16 +23,49 @@ HTTP_FIXTURES = FIXTURES / "http"
 LLM_BASE = "http://127.0.0.1:8080/v1"
 
 
+_SKIP_DIRS = {".venv", ".pytest_cache", ".ruff_cache", "__pycache__"}
+
+
+def _engine_tree() -> dict[str, tuple[int, int]]:
+    out: dict[str, tuple[int, int]] = {}
+    for root, dirs, files in os.walk(ENGINE_DIR):
+        dirs[:] = [d for d in dirs if d not in _SKIP_DIRS]
+        for name in files:
+            st = (Path(root) / name).stat()
+            out[os.path.relpath(Path(root) / name, ENGINE_DIR)] = (st.st_size, st.st_mtime_ns)
+    return out
+
+
+@pytest.fixture(autouse=True, scope="session")
+def _repo_untouched():
+    """No test may create or modify files inside the engine/ checkout."""
+    before = _engine_tree()
+    yield
+    after = _engine_tree()
+    changed = sorted(k for k in after.keys() | before.keys() if after.get(k) != before.get(k))
+    assert not changed, f"tests wrote into the repo: {changed}"
+
+
 @pytest.fixture(autouse=True)
-def _isolated_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    for key in list(__import__("os").environ):
+def _isolated_env(monkeypatch: pytest.MonkeyPatch, tmp_path_factory: pytest.TempPathFactory):
+    """Clear BLOOM_* and point BLOOM_HOME at a scratch copy of config.toml, so a real
+    engine/config.local.toml (with the user's data_dir) is never picked up."""
+    for key in list(os.environ):
         if key.startswith("BLOOM_"):
             monkeypatch.delenv(key, raising=False)
+    home = tmp_path_factory.mktemp("home")
+    shutil.copy(ENGINE_DIR / "config.toml", home / "config.toml")
+    monkeypatch.setenv("BLOOM_HOME", str(home))
 
 
 @pytest.fixture
-def settings(tmp_path: Path) -> Settings:
-    return load_settings(home=tmp_path, config_path=ENGINE_DIR / "config.toml")
+def data_dir(tmp_path: Path) -> Path:
+    return tmp_path / "圖片 資料" / "bloom coords"
+
+
+@pytest.fixture
+def settings(tmp_path: Path, data_dir: Path) -> Settings:
+    return load_settings(home=tmp_path, config_path=ENGINE_DIR / "config.toml", data_dir=data_dir)
 
 
 def load_fixture(name: str) -> dict[str, Any]:
@@ -67,6 +102,13 @@ class Router(httpx.BaseTransport):
 def make_engine(settings: Settings, transport: httpx.BaseTransport) -> Engine:
     client = httpx.Client(transport=transport)
     return Engine(settings, client=client, sleep=lambda _s: None)
+
+
+@pytest.fixture
+def no_retry_wait(monkeypatch: pytest.MonkeyPatch) -> None:
+    from bloom_coords import storage
+
+    monkeypatch.setattr(storage, "RETRY_DELAYS_S", (0.0, 0.0))
 
 
 def chat_response(content: str) -> httpx.Response:

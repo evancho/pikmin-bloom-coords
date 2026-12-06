@@ -1,5 +1,7 @@
 # bloom-coords 設定檔。改完存檔即可，下次執行就會套用。
 # 環境變數（BLOOM_LLM_BASE_URL 等）會覆蓋這裡的同名設定。
+# 資料夾（data_dir）不寫在這裡：請用 --data-dir、BLOOM_DATA_DIR 或 config.local.toml，
+# 見 config.local.example.toml。
 
 [weights]
 # 各項特徵都是 0~1，最後依權重加權平均成 0~1 的分數。
@@ -35,6 +37,10 @@ results_per_query = 5
 # 另外查地圖上的地名當作位置錨點，最多幾個。
 map_anchor_labels = 3
 cache_days = 30
+# 快取放在 OneDrive 等同步資料夾時可能暫時被鎖住：每次等幾秒、重試幾次，
+# 還是不行就這次略過快取直接查，不會讓指令失敗。
+cache_busy_timeout_s = 5.0
+cache_retries = 3
 timeout_s = 20.0
 
 [terrain]

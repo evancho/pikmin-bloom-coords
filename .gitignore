@@ -10,5 +10,9 @@ engine/.venv/
 engine/**/__pycache__/
 engine/.pytest_cache/
 engine/.ruff_cache/
-engine/data/cache.sqlite
-engine/data/runs/
+# Runtime data lives outside the repo (BLOOM_DATA_DIR); never commit it.
+engine/data/
+config.local.toml
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
