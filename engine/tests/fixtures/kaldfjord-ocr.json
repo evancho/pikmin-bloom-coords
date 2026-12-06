@@ -1,0 +1,40 @@
+{
+  "name": "Kvaløy kirke",
+  "lat": 69.6806,
+  "lon": 18.7442,
+  "note": "只有讀圖結果、沒有圖片的評分測試：明信片標題 Kaldfjord Church，第二行 距離：7,889,280mKvaløya；地圖標籤 Kaldfjord。",
+  "ocr": {
+    "reads": [
+      {
+        "name_raw": "Kaldfjord Church",
+        "place_type": "church",
+        "locality_hints": ["Kvaløya"],
+        "country_guess": "Norway",
+        "language_guess": "en",
+        "map_labels": [],
+        "terrain": [],
+        "confidence": 0.92
+      },
+      {
+        "name_raw": "Kaldfjord Church",
+        "place_type": "church",
+        "locality_hints": ["距離：7,889,280mKvaløya"],
+        "country_guess": "Norway",
+        "language_guess": "en",
+        "map_labels": [],
+        "terrain": [],
+        "confidence": 0.88
+      }
+    ],
+    "map": {
+      "name_raw": "Kaldfjord",
+      "place_type": null,
+      "locality_hints": [],
+      "country_guess": "Norway",
+      "language_guess": "no",
+      "map_labels": ["Kaldfjord"],
+      "terrain": ["coastline", "fjord"],
+      "confidence": 0.8
+    }
+  }
+}

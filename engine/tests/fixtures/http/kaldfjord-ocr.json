@@ -1,0 +1,1069 @@
+{
+ "GET https://nominatim.openstreetmap.org/search?q=Kaldfjord+Church&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 284455386,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 679897895,
+   "lat": "49.4813376",
+   "lon": "-2.5196046",
+   "category": "building",
+   "type": "house",
+   "place_rank": 30,
+   "importance": 4.0000762951049326e-05,
+   "addresstype": "building",
+   "name": "Kaldfjord",
+   "display_name": "Kaldfjord, Church Lane, Saint-Sampson, St Sampson, Guernsey, GY2 4QG, Guernsey",
+   "address": {
+    "building": "Kaldfjord",
+    "road": "Church Lane",
+    "village": "Saint-Sampson",
+    "city": "St Sampson",
+    "state": "Guernsey",
+    "postcode": "GY2 4QG",
+    "country": "Guernsey",
+    "country_code": "gg"
+   },
+   "boundingbox": [
+    "49.4812920",
+    "49.4813834",
+    "-2.5196616",
+    "-2.5195469"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=Kaldfjord+Church&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 679897895,
+     "osm_key": "building",
+     "osm_value": "house",
+     "type": "house",
+     "name": "Kaldfjord",
+     "street": "Church Lane",
+     "district": "Saint-Sampson",
+     "city": "St Sampson",
+     "state": "Guernsey",
+     "country": "Guernsey",
+     "postcode": "GY2 4QG",
+     "countrycode": "GG",
+     "extent": [
+      -2.5196616,
+      49.4813834,
+      -2.5195469,
+      49.481292
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      -2.5196046,
+      49.4813376
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=Kaldfjord+kirke&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 272387836,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 407183841,
+   "lat": "69.6805870",
+   "lon": "18.7441840",
+   "category": "amenity",
+   "type": "place_of_worship",
+   "place_rank": 30,
+   "importance": 6.698939497973629e-05,
+   "addresstype": "amenity",
+   "name": "Kvaløy kirke",
+   "display_name": "Kvaløy kirke, Fjordvegen, Under Eidet, Eidkjosen, Kjoselv, Kaldfjord, Tromsø, Troms, 9105, Norge",
+   "address": {
+    "amenity": "Kvaløy kirke",
+    "road": "Fjordvegen",
+    "neighbourhood": "Under Eidet",
+    "quarter": "Eidkjosen",
+    "hamlet": "Kjoselv",
+    "village": "Kaldfjord",
+    "city": "Tromsø",
+    "county": "Troms",
+    "ISO3166-2-lvl4": "NO-55",
+    "postcode": "9105",
+    "country": "Norge",
+    "country_code": "no"
+   },
+   "boundingbox": [
+    "69.6805180",
+    "69.6806680",
+    "18.7438280",
+    "18.7445400"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=Kaldfjord+kirke&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 407183841,
+     "osm_key": "amenity",
+     "osm_value": "place_of_worship",
+     "type": "house",
+     "name": "Kvaløy kirke",
+     "street": "Fjordvegen",
+     "district": "Kjoselv",
+     "city": "Tromsø",
+     "county": "Troms",
+     "country": "Norge",
+     "postcode": "9105",
+     "countrycode": "NO",
+     "extent": [
+      18.743828,
+      69.680668,
+      18.74454,
+      69.680518
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      18.744184,
+      69.680587
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=Kaldfjord+Church+Kval%C3%B8ya&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=Kaldfjord+Church+Kval%C3%B8ya&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 679897895,
+     "osm_key": "building",
+     "osm_value": "house",
+     "type": "house",
+     "name": "Kaldfjord",
+     "street": "Church Lane",
+     "district": "Saint-Sampson",
+     "city": "St Sampson",
+     "state": "Guernsey",
+     "country": "Guernsey",
+     "postcode": "GY2 4QG",
+     "countrycode": "GG",
+     "extent": [
+      -2.5196616,
+      49.4813834,
+      -2.5195469,
+      49.481292
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      -2.5196046,
+      49.4813376
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 5834728579,
+     "osm_key": "amenity",
+     "osm_value": "school",
+     "type": "house",
+     "name": "Kvaløya videregående skole",
+     "street": "Storvolltunet",
+     "district": "Åsland",
+     "city": "Tromsø",
+     "county": "Troms",
+     "country": "Norge",
+     "postcode": "9104",
+     "countrycode": "NO"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      18.791863,
+      69.684458
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 14055949410,
+     "osm_key": "emergency",
+     "osm_value": "defibrillator",
+     "type": "house",
+     "name": "Ringjord Elektro AS - Kvaløya/Eidkjosen",
+     "street": "Eidvegen",
+     "locality": "Under Eidet",
+     "district": "Åsland",
+     "city": "Tromsø",
+     "county": "Troms",
+     "country": "Norge",
+     "postcode": "9105",
+     "countrycode": "NO"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      18.7463635,
+      69.6710201
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 129034313,
+     "osm_key": "amenity",
+     "osm_value": "parking",
+     "type": "house",
+     "name": "Kvaløysletta videregående skole",
+     "street": "Nedre Storvollen",
+     "district": "Åsland",
+     "city": "Tromsø",
+     "county": "Troms",
+     "country": "Norge",
+     "postcode": "9104",
+     "countrycode": "NO",
+     "extent": [
+      18.7924427,
+      69.6841836,
+      18.7930176,
+      69.6840163
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      18.7927301,
+      69.6841
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 129034317,
+     "osm_key": "amenity",
+     "osm_value": "parking",
+     "type": "house",
+     "name": "Kvaløysletta videregående skole",
+     "street": "Nedre Storvollen",
+     "district": "Åsland",
+     "city": "Tromsø",
+     "county": "Troms",
+     "country": "Norge",
+     "postcode": "9104",
+     "countrycode": "NO",
+     "extent": [
+      18.7894294,
+      69.6844498,
+      18.7909678,
+      69.6840574
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      18.7902003,
+      69.6842756
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=Kaldfjord%2C+Kval%C3%B8ya&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 423357094,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 14055949410,
+   "lat": "69.6710201",
+   "lon": "18.7463635",
+   "category": "emergency",
+   "type": "defibrillator",
+   "place_rank": 30,
+   "importance": 6.698939497973629e-05,
+   "addresstype": "emergency",
+   "name": "Ringjord Elektro AS - Kvaløya/Eidkjosen",
+   "display_name": "Ringjord Elektro AS - Kvaløya/Eidkjosen, Eidvegen, Under Eidet, Eidkjosen, Åsland, Kaldfjord, Tromsø, Troms, 9105, Norge",
+   "address": {
+    "emergency": "Ringjord Elektro AS - Kvaløya/Eidkjosen",
+    "road": "Eidvegen",
+    "neighbourhood": "Under Eidet",
+    "quarter": "Eidkjosen",
+    "suburb": "Åsland",
+    "village": "Kaldfjord",
+    "city": "Tromsø",
+    "county": "Troms",
+    "ISO3166-2-lvl4": "NO-55",
+    "postcode": "9105",
+    "country": "Norge",
+    "country_code": "no"
+   },
+   "boundingbox": [
+    "69.6709701",
+    "69.6710701",
+    "18.7463135",
+    "18.7464135"
+   ]
+  },
+  {
+   "place_id": 273539318,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 5834728579,
+   "lat": "69.6844580",
+   "lon": "18.7918630",
+   "category": "amenity",
+   "type": "school",
+   "place_rank": 30,
+   "importance": 6.698939497973629e-05,
+   "addresstype": "amenity",
+   "name": "Kvaløya videregående skole",
+   "display_name": "Kvaløya videregående skole, Storvolltunet, Åsland, Kaldfjord, Tromsø, Troms, 9104, Norge",
+   "address": {
+    "amenity": "Kvaløya videregående skole",
+    "road": "Storvolltunet",
+    "suburb": "Åsland",
+    "village": "Kaldfjord",
+    "city": "Tromsø",
+    "county": "Troms",
+    "ISO3166-2-lvl4": "NO-55",
+    "postcode": "9104",
+    "country": "Norge",
+    "country_code": "no"
+   },
+   "boundingbox": [
+    "69.6844080",
+    "69.6845080",
+    "18.7918130",
+    "18.7919130"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=Kaldfjord%2C+Kval%C3%B8ya&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 5834728579,
+     "osm_key": "amenity",
+     "osm_value": "school",
+     "type": "house",
+     "name": "Kvaløya videregående skole",
+     "street": "Storvolltunet",
+     "district": "Åsland",
+     "city": "Tromsø",
+     "county": "Troms",
+     "country": "Norge",
+     "postcode": "9104",
+     "countrycode": "NO"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      18.791863,
+      69.684458
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 14055949410,
+     "osm_key": "emergency",
+     "osm_value": "defibrillator",
+     "type": "house",
+     "name": "Ringjord Elektro AS - Kvaløya/Eidkjosen",
+     "street": "Eidvegen",
+     "locality": "Under Eidet",
+     "district": "Åsland",
+     "city": "Tromsø",
+     "county": "Troms",
+     "country": "Norge",
+     "postcode": "9105",
+     "countrycode": "NO"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      18.7463635,
+      69.6710201
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=Kaldfjord+kirke+Kval%C3%B8ya&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=Kaldfjord+kirke+Kval%C3%B8ya&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 5834728579,
+     "osm_key": "amenity",
+     "osm_value": "school",
+     "type": "house",
+     "name": "Kvaløya videregående skole",
+     "street": "Storvolltunet",
+     "district": "Åsland",
+     "city": "Tromsø",
+     "county": "Troms",
+     "country": "Norge",
+     "postcode": "9104",
+     "countrycode": "NO"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      18.791863,
+      69.684458
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 14055949410,
+     "osm_key": "emergency",
+     "osm_value": "defibrillator",
+     "type": "house",
+     "name": "Ringjord Elektro AS - Kvaløya/Eidkjosen",
+     "street": "Eidvegen",
+     "locality": "Under Eidet",
+     "district": "Åsland",
+     "city": "Tromsø",
+     "county": "Troms",
+     "country": "Norge",
+     "postcode": "9105",
+     "countrycode": "NO"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      18.7463635,
+      69.6710201
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 407183841,
+     "osm_key": "amenity",
+     "osm_value": "place_of_worship",
+     "type": "house",
+     "name": "Kvaløy kirke",
+     "street": "Fjordvegen",
+     "district": "Kjoselv",
+     "city": "Tromsø",
+     "county": "Troms",
+     "country": "Norge",
+     "postcode": "9105",
+     "countrycode": "NO",
+     "extent": [
+      18.743828,
+      69.680668,
+      18.74454,
+      69.680518
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      18.744184,
+      69.680587
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 479378853,
+     "osm_key": "amenity",
+     "osm_value": "place_of_worship",
+     "type": "house",
+     "name": "Kåfjord kirke",
+     "street": "Kåfjordbotn",
+     "district": "Kåfjord",
+     "city": "Alta",
+     "county": "Finnmark",
+     "country": "Norge",
+     "postcode": "9541",
+     "countrycode": "NO",
+     "extent": [
+      23.0257793,
+      69.9342038,
+      23.0265084,
+      69.9339992
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      23.0261799,
+      69.9341015
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 129034313,
+     "osm_key": "amenity",
+     "osm_value": "parking",
+     "type": "house",
+     "name": "Kvaløysletta videregående skole",
+     "street": "Nedre Storvollen",
+     "district": "Åsland",
+     "city": "Tromsø",
+     "county": "Troms",
+     "country": "Norge",
+     "postcode": "9104",
+     "countrycode": "NO",
+     "extent": [
+      18.7924427,
+      69.6841836,
+      18.7930176,
+      69.6840163
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      18.7927301,
+      69.6841
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=Kaldfjord&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 272906678,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 428766246,
+   "lat": "69.6851808",
+   "lon": "18.7407649",
+   "category": "place",
+   "type": "village",
+   "place_rank": 19,
+   "importance": 0.1467336560616464,
+   "addresstype": "village",
+   "name": "Kaldfjord",
+   "display_name": "Kaldfjord, Tromsø, Troms, 9105, Norge",
+   "address": {
+    "village": "Kaldfjord",
+    "city": "Tromsø",
+    "county": "Troms",
+    "ISO3166-2-lvl4": "NO-55",
+    "postcode": "9105",
+    "country": "Norge",
+    "country_code": "no"
+   },
+   "boundingbox": [
+    "69.6651808",
+    "69.7051808",
+    "18.7207649",
+    "18.7607649"
+   ]
+  },
+  {
+   "place_id": 284781273,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 679897895,
+   "lat": "49.4813376",
+   "lon": "-2.5196046",
+   "category": "building",
+   "type": "house",
+   "place_rank": 30,
+   "importance": 4.0000762951049326e-05,
+   "addresstype": "building",
+   "name": "Kaldfjord",
+   "display_name": "Kaldfjord, Church Lane, Saint-Sampson, St Sampson, Guernsey, GY2 4QG, Guernsey",
+   "address": {
+    "building": "Kaldfjord",
+    "road": "Church Lane",
+    "village": "Saint-Sampson",
+    "city": "St Sampson",
+    "state": "Guernsey",
+    "postcode": "GY2 4QG",
+    "country": "Guernsey",
+    "country_code": "gg"
+   },
+   "boundingbox": [
+    "49.4812920",
+    "49.4813834",
+    "-2.5196616",
+    "-2.5195469"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=Kaldfjord&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 428766246,
+     "osm_key": "place",
+     "osm_value": "village",
+     "type": "district",
+     "name": "Kaldfjord",
+     "city": "Tromsø",
+     "county": "Troms",
+     "country": "Norge",
+     "postcode": "9105",
+     "countrycode": "NO"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      18.7407649,
+      69.6851808
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 4141621,
+     "osm_key": "water",
+     "osm_value": "reservoir",
+     "type": "other",
+     "name": "Kaldfjorden",
+     "city": "Øystre Slidre",
+     "county": "Innlandet",
+     "country": "Norge",
+     "countrycode": "NO",
+     "extent": [
+      9.089964,
+      61.3816658,
+      9.2654483,
+      61.3365824
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      9.1292614,
+      61.3591265
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 679897895,
+     "osm_key": "building",
+     "osm_value": "house",
+     "type": "house",
+     "name": "Kaldfjord",
+     "street": "Church Lane",
+     "district": "Saint-Sampson",
+     "city": "St Sampson",
+     "state": "Guernsey",
+     "country": "Guernsey",
+     "postcode": "GY2 4QG",
+     "countrycode": "GG",
+     "extent": [
+      -2.5196616,
+      49.4813834,
+      -2.5195469,
+      49.481292
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      -2.5196046,
+      49.4813376
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 1327053013,
+     "osm_key": "natural",
+     "osm_value": "bay",
+     "type": "other",
+     "name": "Kaldfjorden",
+     "city": "Nordkapp",
+     "county": "Finnmark",
+     "country": "Norge",
+     "postcode": "9763",
+     "countrycode": "NO",
+     "extent": [
+      25.9371757,
+      71.1307657,
+      25.9398364,
+      71.1136034
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      25.9385061,
+      71.1221846
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 24469240,
+     "osm_key": "highway",
+     "osm_value": "residential",
+     "type": "street",
+     "name": "Kaldfjordvegen",
+     "locality": "Laureng",
+     "district": "Alfheim",
+     "city": "Tromsø",
+     "county": "Troms",
+     "country": "Norge",
+     "postcode": "9007",
+     "countrycode": "NO",
+     "extent": [
+      18.9327133,
+      69.6479275,
+      18.9354958,
+      69.6477412
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      18.9341049,
+      69.6478529
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=Kval%C3%B8ya&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 160430123,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 195739640,
+   "lat": "60.1332488",
+   "lon": "5.0960951",
+   "category": "place",
+   "type": "islet",
+   "place_rank": 20,
+   "importance": 0.5023709998764188,
+   "addresstype": "islet",
+   "name": "Kvaløya",
+   "display_name": "Kvaløya, Bakkasund, Austevoll, Vestland, Norge",
+   "address": {
+    "islet": "Kvaløya",
+    "hamlet": "Bakkasund",
+    "municipality": "Austevoll",
+    "county": "Vestland",
+    "ISO3166-2-lvl4": "NO-46",
+    "country": "Norge",
+    "country_code": "no"
+   },
+   "boundingbox": [
+    "60.1314416",
+    "60.1350520",
+    "5.0930859",
+    "5.0987784"
+   ]
+  },
+  {
+   "place_id": 276175369,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "relation",
+   "osm_id": 3987911,
+   "lat": "69.7021472",
+   "lon": "18.8014262",
+   "category": "place",
+   "type": "island",
+   "place_rank": 17,
+   "importance": 0.40182142199856696,
+   "addresstype": "island",
+   "name": "Kvaløya",
+   "display_name": "Kvaløya, Norge",
+   "address": {
+    "island": "Kvaløya",
+    "country": "Norge",
+    "country_code": "no"
+   },
+   "boundingbox": [
+    "69.5191517",
+    "69.8851407",
+    "18.0030236",
+    "19.0547560"
+   ]
+  },
+  {
+   "place_id": 273649545,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "relation",
+   "osm_id": 8508991,
+   "lat": "70.6270473",
+   "lon": "23.8883403",
+   "category": "place",
+   "type": "island",
+   "place_rank": 17,
+   "importance": 0.3331894015087746,
+   "addresstype": "island",
+   "name": "Kvaløya",
+   "display_name": "Kvaløya, Finnmark, Norge",
+   "address": {
+    "island": "Kvaløya",
+    "county": "Finnmark",
+    "ISO3166-2-lvl4": "NO-56",
+    "country": "Norge",
+    "country_code": "no"
+   },
+   "boundingbox": [
+    "70.5056595",
+    "70.7484098",
+    "23.5942416",
+    "24.1311056"
+   ]
+  },
+  {
+   "place_id": 273649611,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "relation",
+   "osm_id": 9921695,
+   "lat": "70.1850402",
+   "lon": "19.1691597",
+   "category": "place",
+   "type": "island",
+   "place_rank": 17,
+   "importance": 0.25352702198722055,
+   "addresstype": "island",
+   "name": "Nordkvaløya",
+   "display_name": "Nordkvaløya, Troms, Norge",
+   "address": {
+    "island": "Nordkvaløya",
+    "county": "Troms",
+    "ISO3166-2-lvl4": "NO-55",
+    "country": "Norge",
+    "country_code": "no"
+   },
+   "boundingbox": [
+    "70.1074111",
+    "70.2625994",
+    "18.9781804",
+    "19.2593854"
+   ]
+  },
+  {
+   "place_id": 160355745,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 4188179,
+   "lat": "62.7082474",
+   "lon": "6.6640950",
+   "category": "place",
+   "type": "island",
+   "place_rank": 17,
+   "importance": 0.1733974402990768,
+   "addresstype": "island",
+   "name": "Kvaløya",
+   "display_name": "Kvaløya, Molde, Møre og Romsdal, Norge",
+   "address": {
+    "island": "Kvaløya",
+    "municipality": "Molde",
+    "county": "Møre og Romsdal",
+    "ISO3166-2-lvl4": "NO-15",
+    "country": "Norge",
+    "country_code": "no"
+   },
+   "boundingbox": [
+    "62.7064319",
+    "62.7100633",
+    "6.6530995",
+    "6.6681165"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=Kval%C3%B8ya&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 396240307,
+     "osm_key": "place",
+     "osm_value": "island",
+     "type": "other",
+     "name": "Kvaløya",
+     "city": "Karmøy",
+     "county": "Rogaland",
+     "country": "Norge",
+     "countrycode": "NO",
+     "extent": [
+      5.1558105,
+      59.4035745,
+      5.1710137,
+      59.3878311
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      5.1616811,
+      59.3956658
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 195739640,
+     "osm_key": "place",
+     "osm_value": "islet",
+     "type": "other",
+     "name": "Kvaløya",
+     "district": "Bakkasund",
+     "city": "Austevoll",
+     "county": "Vestland",
+     "country": "Norge",
+     "countrycode": "NO",
+     "extent": [
+      5.0930859,
+      60.135052,
+      5.0987784,
+      60.1314416
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      5.0960951,
+      60.1332488
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 23871755,
+     "osm_key": "place",
+     "osm_value": "islet",
+     "type": "other",
+     "name": "Kvaløya",
+     "city": "Brønnøy",
+     "county": "Nordland",
+     "country": "Norge",
+     "countrycode": "NO",
+     "extent": [
+      12.0536612,
+      65.4433767,
+      12.0582244,
+      65.4413068
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      12.0558187,
+      65.4423372
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 365433139,
+     "osm_key": "place",
+     "osm_value": "islet",
+     "type": "other",
+     "name": "Kvaløya",
+     "city": "Kinn",
+     "county": "Vestland",
+     "country": "Norge",
+     "countrycode": "NO",
+     "extent": [
+      4.8191771,
+      61.6044445,
+      4.8255444,
+      61.6020097
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      4.8224262,
+      61.603192
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 4147871,
+     "osm_key": "place",
+     "osm_value": "islet",
+     "type": "other",
+     "name": "Kvaløya",
+     "city": "Bømlo",
+     "county": "Vestland",
+     "country": "Norge",
+     "countrycode": "NO",
+     "extent": [
+      5.1117696,
+      59.5999031,
+      5.1169935,
+      59.595874
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      5.1147395,
+      59.5979831
+     ]
+    }
+   }
+  ]
+ }
+}

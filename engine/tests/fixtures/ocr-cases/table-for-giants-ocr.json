@@ -1,0 +1,37 @@
+{
+  "name": "Dassiesfontein Farm Stall",
+  "lat": -34.225183,
+  "lon": 19.296449,
+  "note": "依 ../postcard-table-for-giants.jpg 的說明框手動謄寫的讀圖結果（模擬視覺模型輸出），用來測查詢與評分。",
+  "ocr": {
+    "reads": [
+      {
+        "name_raw": "Table for Giants",
+        "place_type": "other",
+        "locality_hints": [
+          "Theewaterskloof Rural",
+          "Dassiesfontein"
+        ],
+        "country_guess": "South Africa",
+        "language_guess": "en",
+        "map_labels": [],
+        "terrain": [],
+        "confidence": 0.9
+      },
+      {
+        "name_raw": "Table for Giants",
+        "place_type": "other",
+        "locality_hints": [
+          "Theewaterskloof Rural",
+          "Dassiesfontein"
+        ],
+        "country_guess": "South Africa",
+        "language_guess": "en",
+        "map_labels": [],
+        "terrain": [],
+        "confidence": 0.85
+      }
+    ],
+    "map": null
+  }
+}

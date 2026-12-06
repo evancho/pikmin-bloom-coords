@@ -1,0 +1,1097 @@
+{
+ "GET https://nominatim.openstreetmap.org/search?q=%E6%BB%9D%E7%A5%9E%E7%A4%BE&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 270427802,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1446313138,
+   "lat": "33.9435518",
+   "lon": "133.2818060",
+   "category": "amenity",
+   "type": "place_of_worship",
+   "place_rank": 30,
+   "importance": 5.5635156786404475e-05,
+   "addresstype": "amenity",
+   "name": "滝神社",
+   "display_name": "滝神社, 滝神社参道, 政枝町三丁目, 滝の宮町, 新居浜市, 愛媛県, 792-0026, 日本",
+   "address": {
+    "amenity": "滝神社",
+    "road": "滝神社参道",
+    "neighbourhood": "政枝町三丁目",
+    "quarter": "滝の宮町",
+    "city": "新居浜市",
+    "province": "愛媛県",
+    "ISO3166-2-lvl4": "JP-38",
+    "postcode": "792-0026",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "33.9434753",
+    "33.9436204",
+    "133.2817138",
+    "133.2818787"
+   ]
+  },
+  {
+   "place_id": 264804195,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 198706862,
+   "lat": "37.3506115",
+   "lon": "139.3137570",
+   "category": "amenity",
+   "type": "place_of_worship",
+   "place_rank": 30,
+   "importance": 5.061036087582235e-05,
+   "addresstype": "amenity",
+   "name": "滝神社",
+   "display_name": "滝神社, 只見停車場線, 只見, 只見町, 南会津郡, 福島県, 968-0499, 日本",
+   "address": {
+    "amenity": "滝神社",
+    "road": "只見停車場線",
+    "quarter": "只見",
+    "town": "只見町",
+    "county": "南会津郡",
+    "province": "福島県",
+    "ISO3166-2-lvl4": "JP-07",
+    "postcode": "968-0499",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "37.3505328",
+    "37.3506849",
+    "139.3136426",
+    "139.3138388"
+   ]
+  },
+  {
+   "place_id": 268439932,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 5824805880,
+   "lat": "35.1589685",
+   "lon": "134.1555395",
+   "category": "amenity",
+   "type": "place_of_worship",
+   "place_rank": 30,
+   "importance": 4.7882047760693024e-05,
+   "addresstype": "amenity",
+   "name": "滝神社（本社）",
+   "display_name": "滝神社（本社）, 滝本, 奈義町, 勝田郡, 岡山県, 708-1325, 日本",
+   "address": {
+    "amenity": "滝神社（本社）",
+    "quarter": "滝本",
+    "town": "奈義町",
+    "county": "勝田郡",
+    "province": "岡山県",
+    "ISO3166-2-lvl4": "JP-33",
+    "postcode": "708-1325",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "35.1589185",
+    "35.1590185",
+    "134.1554895",
+    "134.1555895"
+   ]
+  },
+  {
+   "place_id": 266330285,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 681747088,
+   "lat": "35.5826450",
+   "lon": "135.1967576",
+   "category": "amenity",
+   "type": "place_of_worship",
+   "place_rank": 30,
+   "importance": 0.39416088441914005,
+   "addresstype": "amenity",
+   "name": "籠神社",
+   "display_name": "籠神社, 国道178号, 男山, 宮津市, 与謝郡, 京都府, 629-2242, 日本",
+   "address": {
+    "amenity": "籠神社",
+    "road": "国道178号",
+    "quarter": "男山",
+    "city": "宮津市",
+    "county": "与謝郡",
+    "province": "京都府",
+    "ISO3166-2-lvl4": "JP-26",
+    "postcode": "629-2242",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "35.5816470",
+    "35.5835241",
+    "135.1959836",
+    "135.1977418"
+   ]
+  },
+  {
+   "place_id": 264718263,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 12761772201,
+   "lat": "35.6260122",
+   "lon": "136.8598652",
+   "category": "amenity",
+   "type": "place_of_worship",
+   "place_rank": 30,
+   "importance": 0.16273786379520622,
+   "addresstype": "amenity",
+   "name": "瀧神社",
+   "display_name": "瀧神社, 奥板山真奇勢林道, 洞戸高賀, 関市, 岐阜県, 日本",
+   "address": {
+    "amenity": "瀧神社",
+    "road": "奥板山真奇勢林道",
+    "quarter": "洞戸高賀",
+    "city": "関市",
+    "province": "岐阜県",
+    "ISO3166-2-lvl4": "JP-21",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "35.6259622",
+    "35.6260622",
+    "136.8598152",
+    "136.8599152"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E6%BB%9D%E7%A5%9E%E7%A4%BE&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 198706862,
+     "osm_key": "amenity",
+     "osm_value": "place_of_worship",
+     "type": "house",
+     "name": "滝神社",
+     "street": "只見停車場線",
+     "locality": "只見",
+     "city": "只見町",
+     "county": "南会津郡",
+     "state": "福島県",
+     "country": "日本",
+     "postcode": "968-0499",
+     "countrycode": "JP",
+     "extent": [
+      139.3136426,
+      37.3506849,
+      139.3138388,
+      37.3505328
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      139.313757,
+      37.3506115
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 1446313138,
+     "osm_key": "amenity",
+     "osm_value": "place_of_worship",
+     "type": "house",
+     "name": "滝神社",
+     "street": "滝神社参道",
+     "locality": "政枝町三丁目",
+     "city": "新居浜市",
+     "state": "愛媛県",
+     "country": "日本",
+     "postcode": "792-0026",
+     "countrycode": "JP",
+     "extent": [
+      133.2817138,
+      33.9436204,
+      133.2818787,
+      33.9434753
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      133.281806,
+      33.9435518
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 584881563,
+     "osm_key": "highway",
+     "osm_value": "track",
+     "type": "street",
+     "name": "滝神社参道",
+     "locality": "政枝町三丁目",
+     "city": "新居浜市",
+     "state": "愛媛県",
+     "country": "日本",
+     "postcode": "792-0026",
+     "countrycode": "JP",
+     "extent": [
+      133.2819491,
+      33.9433331,
+      133.2828334,
+      33.942324
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      133.2823913,
+      33.9428286
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 5824805880,
+     "osm_key": "amenity",
+     "osm_value": "place_of_worship",
+     "type": "house",
+     "name": "滝神社（本社）",
+     "locality": "滝本",
+     "city": "奈義町",
+     "county": "勝田郡",
+     "state": "岡山県",
+     "country": "日本",
+     "postcode": "708-1325",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      134.1555395,
+      35.1589685
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 5880382884,
+     "osm_key": "historic",
+     "osm_value": "boundary_stone",
+     "type": "house",
+     "name": "滝神社の女人結界石柱",
+     "locality": "滝本",
+     "city": "奈義町",
+     "county": "勝田郡",
+     "state": "岡山県",
+     "country": "日本",
+     "postcode": "708-1325",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      134.154736,
+      35.1518137
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E6%BB%9D%E7%A5%9E%E7%A4%BE+%E4%BD%90%E4%BC%AF%E5%B8%82+%E4%B8%8A%E6%B5%A6%E5%A4%A7%E5%AD%97%E6%B5%85%E6%B5%B7%E4%BA%95%E6%B5%A6&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=%E6%BB%9D%E7%A5%9E%E7%A4%BE+%E4%BD%90%E4%BC%AF%E5%B8%82+%E4%B8%8A%E6%B5%A6%E5%A4%A7%E5%AD%97%E6%B5%85%E6%B5%B7%E4%BA%95%E6%B5%A6&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 8890266411,
+     "osm_key": "place",
+     "osm_value": "quarter",
+     "type": "locality",
+     "name": "上浦浅海井浦",
+     "city": "佐伯市",
+     "state": "大分県",
+     "country": "日本",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      131.9171302,
+      33.0409951
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E6%BB%9D%E7%A5%9E%E7%A4%BE+%E6%97%A5%E4%BB%A3&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 428309629,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 14219609050,
+   "lat": "25.0779442",
+   "lon": "121.5260097",
+   "category": "tourism",
+   "type": "artwork",
+   "place_rank": 30,
+   "importance": 7.457007705801507e-05,
+   "addresstype": "tourism",
+   "name": "台灣神社龍噴泉",
+   "display_name": "台灣神社龍噴泉, 中山北路四段, 明勝里, 士林區, 大龍峒, 臺北市, 11166, 臺灣",
+   "address": {
+    "tourism": "台灣神社龍噴泉",
+    "road": "中山北路四段",
+    "neighbourhood": "明勝里",
+    "suburb": "士林區",
+    "village": "大龍峒",
+    "city": "臺北市",
+    "ISO3166-2-lvl4": "TW-TPE",
+    "postcode": "11166",
+    "country": "臺灣",
+    "country_code": "tw"
+   },
+   "boundingbox": [
+    "25.0778942",
+    "25.0779942",
+    "121.5259597",
+    "121.5260597"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E6%BB%9D%E7%A5%9E%E7%A4%BE+%E6%97%A5%E4%BB%A3&limit=5": {
+  "type": "FeatureCollection",
+  "features": []
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E4%BD%90%E4%BC%AF%E5%B8%82+%E4%B8%8A%E6%B5%A6%E5%A4%A7%E5%AD%97%E6%B5%85%E6%B5%B7%E4%BA%95%E6%B5%A6&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 270333300,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 8890266411,
+   "lat": "33.0409951",
+   "lon": "131.9171302",
+   "category": "place",
+   "type": "quarter",
+   "place_rank": 20,
+   "importance": 0.13338889219501027,
+   "addresstype": "quarter",
+   "name": "上浦浅海井浦",
+   "display_name": "上浦浅海井浦, 佐伯市, 大分県, 日本",
+   "address": {
+    "quarter": "上浦浅海井浦",
+    "city": "佐伯市",
+    "province": "大分県",
+    "ISO3166-2-lvl4": "JP-44",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "33.0309951",
+    "33.0509951",
+    "131.9071302",
+    "131.9271302"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E4%BD%90%E4%BC%AF%E5%B8%82+%E4%B8%8A%E6%B5%A6%E5%A4%A7%E5%AD%97%E6%B5%85%E6%B5%B7%E4%BA%95%E6%B5%A6&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 8890266411,
+     "osm_key": "place",
+     "osm_value": "quarter",
+     "type": "locality",
+     "name": "上浦浅海井浦",
+     "city": "佐伯市",
+     "state": "大分県",
+     "country": "日本",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      131.9171302,
+      33.0409951
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E6%9A%81%E5%B5%90%E3%81%AE%E6%BB%9D&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 270521568,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 744787254,
+   "lat": "33.0451800",
+   "lon": "131.9170790",
+   "category": "waterway",
+   "type": "waterfall",
+   "place_rank": 20,
+   "importance": 0.13338889219501027,
+   "addresstype": "waterfall",
+   "name": "暁嵐の滝",
+   "display_name": "暁嵐の滝, 佐伯市, 大分県, 日本",
+   "address": {
+    "waterfall": "暁嵐の滝",
+    "city": "佐伯市",
+    "province": "大分県",
+    "ISO3166-2-lvl4": "JP-44",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "33.0451300",
+    "33.0452300",
+    "131.9170290",
+    "131.9171290"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E6%9A%81%E5%B5%90%E3%81%AE%E6%BB%9D&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 744787254,
+     "osm_key": "waterway",
+     "osm_value": "waterfall",
+     "type": "other",
+     "name": "暁嵐の滝",
+     "city": "佐伯市",
+     "state": "大分県",
+     "country": "日本",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      131.917079,
+      33.04518
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E6%97%A5%E4%BB%A3&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 267590146,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 265846787,
+   "lat": "33.0660414",
+   "lon": "131.9183656",
+   "category": "railway",
+   "type": "station",
+   "place_rank": 30,
+   "importance": 0.38867939096549164,
+   "addresstype": "railway",
+   "name": "日代",
+   "display_name": "日代, 国道217号, 津久見市, 大分県, 日本",
+   "address": {
+    "railway": "日代",
+    "road": "国道217号",
+    "city": "津久見市",
+    "province": "大分県",
+    "ISO3166-2-lvl4": "JP-44",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "33.0610414",
+    "33.0710414",
+    "131.9133656",
+    "131.9233656"
+   ]
+  },
+  {
+   "place_id": 267585556,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 9371438457,
+   "lat": "33.0660550",
+   "lon": "131.9183530",
+   "category": "railway",
+   "type": "stop",
+   "place_rank": 30,
+   "importance": 5.0575265125459946e-05,
+   "addresstype": "railway",
+   "name": "日代",
+   "display_name": "日代, 国道217号, 津久見市, 大分県, 日本",
+   "address": {
+    "railway": "日代",
+    "road": "国道217号",
+    "city": "津久見市",
+    "province": "大分県",
+    "ISO3166-2-lvl4": "JP-44",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "33.0660050",
+    "33.0661050",
+    "131.9183030",
+    "131.9184030"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E6%97%A5%E4%BB%A3&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 265846787,
+     "osm_key": "railway",
+     "osm_value": "station",
+     "type": "house",
+     "name": "日代",
+     "street": "国道217号",
+     "city": "津久見市",
+     "state": "大分県",
+     "country": "日本",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      131.9183656,
+      33.0660414
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 12617326056,
+     "osm_key": "railway",
+     "osm_value": "stop",
+     "type": "house",
+     "name": "日代",
+     "street": "国道217号",
+     "city": "津久見市",
+     "state": "大分県",
+     "country": "日本",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      131.9183643,
+      33.0660165
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 9371438457,
+     "osm_key": "railway",
+     "osm_value": "stop",
+     "type": "house",
+     "name": "日代",
+     "street": "国道217号",
+     "city": "津久見市",
+     "state": "大分県",
+     "country": "日本",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      131.918353,
+      33.066055
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 9371438458,
+     "osm_key": "railway",
+     "osm_value": "stop",
+     "type": "house",
+     "name": "日代 1",
+     "street": "国道217号",
+     "city": "津久見市",
+     "state": "大分県",
+     "country": "日本",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      131.9186454,
+      33.066085
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 60239357,
+     "osm_key": "waterway",
+     "osm_value": "stream",
+     "type": "other",
+     "name": "日代沢",
+     "city": "天龍村",
+     "county": "下伊那郡",
+     "state": "長野県",
+     "country": "日本",
+     "countrycode": "JP",
+     "extent": [
+      137.817036,
+      35.27349,
+      137.821306,
+      35.25599
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      137.8210286,
+      35.2652261
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E6%B5%85%E6%B5%B7%E4%BA%95&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 269146460,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 265844784,
+   "lat": "33.0434766",
+   "lon": "131.9192001",
+   "category": "railway",
+   "type": "station",
+   "place_rank": 30,
+   "importance": 0.38936877137464093,
+   "addresstype": "railway",
+   "name": "浅海井",
+   "display_name": "浅海井, 国道217号, 上浦浅海井浦, 佐伯市, 大分県, 日本",
+   "address": {
+    "railway": "浅海井",
+    "road": "国道217号",
+    "quarter": "上浦浅海井浦",
+    "city": "佐伯市",
+    "province": "大分県",
+    "ISO3166-2-lvl4": "JP-44",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "33.0384766",
+    "33.0484766",
+    "131.9142001",
+    "131.9242001"
+   ]
+  },
+  {
+   "place_id": 269398997,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 12617326029,
+   "lat": "33.0427612",
+   "lon": "131.9189761",
+   "category": "railway",
+   "type": "stop",
+   "place_rank": 30,
+   "importance": 5.5558861676921e-05,
+   "addresstype": "railway",
+   "name": "浅海井",
+   "display_name": "浅海井, 国道217号, 上浦浅海井浦, 佐伯市, 大分県, 日本",
+   "address": {
+    "railway": "浅海井",
+    "road": "国道217号",
+    "quarter": "上浦浅海井浦",
+    "city": "佐伯市",
+    "province": "大分県",
+    "ISO3166-2-lvl4": "JP-44",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "33.0427112",
+    "33.0428112",
+    "131.9189261",
+    "131.9190261"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E6%B5%85%E6%B5%B7%E4%BA%95&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 265844784,
+     "osm_key": "railway",
+     "osm_value": "station",
+     "type": "house",
+     "name": "浅海井",
+     "street": "国道217号",
+     "locality": "上浦浅海井浦",
+     "city": "佐伯市",
+     "state": "大分県",
+     "country": "日本",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      131.9192001,
+      33.0434766
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 9371438441,
+     "osm_key": "railway",
+     "osm_value": "stop",
+     "type": "house",
+     "name": "浅海井",
+     "street": "国道217号",
+     "locality": "上浦浅海井浦",
+     "city": "佐伯市",
+     "state": "大分県",
+     "country": "日本",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      131.9191454,
+      33.0435112
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 12617326029,
+     "osm_key": "railway",
+     "osm_value": "stop",
+     "type": "house",
+     "name": "浅海井",
+     "street": "国道217号",
+     "locality": "上浦浅海井浦",
+     "city": "佐伯市",
+     "state": "大分県",
+     "country": "日本",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      131.9189761,
+      33.0427612
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 1057062050,
+     "osm_key": "amenity",
+     "osm_value": "parking",
+     "type": "house",
+     "name": "浅海井駅 駐車場",
+     "street": "国道217号",
+     "locality": "上浦浅海井浦",
+     "city": "佐伯市",
+     "state": "大分県",
+     "country": "日本",
+     "countrycode": "JP",
+     "extent": [
+      131.9199705,
+      33.0437696,
+      131.9201496,
+      33.0436458
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      131.9200594,
+      33.0437077
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E6%BB%9D%E7%A5%9E%E7%A4%BE+%E6%9A%81%E5%B5%90%E3%81%AE%E6%BB%9D&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=%E6%BB%9D%E7%A5%9E%E7%A4%BE+%E6%9A%81%E5%B5%90%E3%81%AE%E6%BB%9D&limit=5": {
+  "type": "FeatureCollection",
+  "features": []
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E6%BB%9D%E7%A5%9E%E7%A4%BE+%E6%B5%85%E6%B5%B7%E4%BA%95&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=%E6%BB%9D%E7%A5%9E%E7%A4%BE+%E6%B5%85%E6%B5%B7%E4%BA%95&limit=5": {
+  "type": "FeatureCollection",
+  "features": []
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E6%97%A5%E4%BB%A3%2C+%E4%BD%90%E4%BC%AF%E5%B8%82+%E4%B8%8A%E6%B5%A6%E5%A4%A7%E5%AD%97%E6%B5%85%E6%B5%B7%E4%BA%95%E6%B5%A6&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=%E6%97%A5%E4%BB%A3%2C+%E4%BD%90%E4%BC%AF%E5%B8%82+%E4%B8%8A%E6%B5%A6%E5%A4%A7%E5%AD%97%E6%B5%85%E6%B5%B7%E4%BA%95%E6%B5%A6&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 8890266411,
+     "osm_key": "place",
+     "osm_value": "quarter",
+     "type": "locality",
+     "name": "上浦浅海井浦",
+     "city": "佐伯市",
+     "state": "大分県",
+     "country": "日本",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      131.9171302,
+      33.0409951
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E6%97%A5%E4%BB%A3%2C+%E6%9A%81%E5%B5%90%E3%81%AE%E6%BB%9D&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=%E6%97%A5%E4%BB%A3%2C+%E6%9A%81%E5%B5%90%E3%81%AE%E6%BB%9D&limit=5": {
+  "type": "FeatureCollection",
+  "features": []
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E6%B5%85%E6%B5%B7%E4%BA%95%2C+%E4%BD%90%E4%BC%AF%E5%B8%82+%E4%B8%8A%E6%B5%A6%E5%A4%A7%E5%AD%97%E6%B5%85%E6%B5%B7%E4%BA%95%E6%B5%A6&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 269448074,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 265844784,
+   "lat": "33.0434766",
+   "lon": "131.9192001",
+   "category": "railway",
+   "type": "station",
+   "place_rank": 30,
+   "importance": 0.38936877137464093,
+   "addresstype": "railway",
+   "name": "浅海井",
+   "display_name": "浅海井, 国道217号, 上浦浅海井浦, 佐伯市, 大分県, 日本",
+   "address": {
+    "railway": "浅海井",
+    "road": "国道217号",
+    "quarter": "上浦浅海井浦",
+    "city": "佐伯市",
+    "province": "大分県",
+    "ISO3166-2-lvl4": "JP-44",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "33.0384766",
+    "33.0484766",
+    "131.9142001",
+    "131.9242001"
+   ]
+  },
+  {
+   "place_id": 269118940,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 9371438441,
+   "lat": "33.0435112",
+   "lon": "131.9191454",
+   "category": "railway",
+   "type": "stop",
+   "place_rank": 30,
+   "importance": 5.5558861676921e-05,
+   "addresstype": "railway",
+   "name": "浅海井",
+   "display_name": "浅海井, 国道217号, 上浦浅海井浦, 佐伯市, 大分県, 日本",
+   "address": {
+    "railway": "浅海井",
+    "road": "国道217号",
+    "quarter": "上浦浅海井浦",
+    "city": "佐伯市",
+    "province": "大分県",
+    "ISO3166-2-lvl4": "JP-44",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "33.0434612",
+    "33.0435612",
+    "131.9190954",
+    "131.9191954"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E6%B5%85%E6%B5%B7%E4%BA%95%2C+%E4%BD%90%E4%BC%AF%E5%B8%82+%E4%B8%8A%E6%B5%A6%E5%A4%A7%E5%AD%97%E6%B5%85%E6%B5%B7%E4%BA%95%E6%B5%A6&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 265844784,
+     "osm_key": "railway",
+     "osm_value": "station",
+     "type": "house",
+     "name": "浅海井",
+     "street": "国道217号",
+     "locality": "上浦浅海井浦",
+     "city": "佐伯市",
+     "state": "大分県",
+     "country": "日本",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      131.9192001,
+      33.0434766
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 9371438441,
+     "osm_key": "railway",
+     "osm_value": "stop",
+     "type": "house",
+     "name": "浅海井",
+     "street": "国道217号",
+     "locality": "上浦浅海井浦",
+     "city": "佐伯市",
+     "state": "大分県",
+     "country": "日本",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      131.9191454,
+      33.0435112
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 12617326029,
+     "osm_key": "railway",
+     "osm_value": "stop",
+     "type": "house",
+     "name": "浅海井",
+     "street": "国道217号",
+     "locality": "上浦浅海井浦",
+     "city": "佐伯市",
+     "state": "大分県",
+     "country": "日本",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      131.9189761,
+      33.0427612
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 1057062050,
+     "osm_key": "amenity",
+     "osm_value": "parking",
+     "type": "house",
+     "name": "浅海井駅 駐車場",
+     "street": "国道217号",
+     "locality": "上浦浅海井浦",
+     "city": "佐伯市",
+     "state": "大分県",
+     "country": "日本",
+     "countrycode": "JP",
+     "extent": [
+      131.9199705,
+      33.0437696,
+      131.9201496,
+      33.0436458
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      131.9200594,
+      33.0437077
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 8890266411,
+     "osm_key": "place",
+     "osm_value": "quarter",
+     "type": "locality",
+     "name": "上浦浅海井浦",
+     "city": "佐伯市",
+     "state": "大分県",
+     "country": "日本",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      131.9171302,
+      33.0409951
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E6%B5%85%E6%B5%B7%E4%BA%95%2C+%E6%9A%81%E5%B5%90%E3%81%AE%E6%BB%9D&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=%E6%B5%85%E6%B5%B7%E4%BA%95%2C+%E6%9A%81%E5%B5%90%E3%81%AE%E6%BB%9D&limit=5": {
+  "type": "FeatureCollection",
+  "features": []
+ }
+}
