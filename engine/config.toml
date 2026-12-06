@@ -1,0 +1,59 @@
+# bloom-coords 設定檔。改完存檔即可，下次執行就會套用。
+# 環境變數（BLOOM_LLM_BASE_URL 等）會覆蓋這裡的同名設定。
+
+[weights]
+# 各項特徵都是 0~1，最後依權重加權平均成 0~1 的分數。
+name = 0.25        # 名稱相似度（unidecode 正規化 + rapidfuzz）
+type = 0.10        # OSM class/type 是否符合明信片類型（church、park…）
+country = 0.10     # 國家是否符合讀圖猜的國家
+locality = 0.20    # 地址是否含明信片／地圖讀到的地區（Kvaløya、波照間…）
+map = 0.15         # 離地圖截圖上的地名多近
+terrain = 0.05     # 地形是否吻合（Overpass，可關）
+agreement = 0.15   # 2 公里內有幾個來源／查詢字串的結果
+examples = 0.10    # examples.jsonl 有相似地名或同一地區時的額外加分（加在平均之後）
+
+[scoring]
+cluster_radius_km = 2.0
+# 兩次讀圖名稱不一致時，讀圖把握度乘上這個值。
+disagreement_penalty = 0.6
+# 第一名與第二名的分數差小於這個值時，信心度會打折。
+margin_full = 0.10
+uncertain_threshold = 0.6
+# 地圖地名距離分數：exp(-距離公里 / map_decay_km)
+map_decay_km = 10.0
+# 範例加分：同一地點（km）與同一地區（km）的距離
+example_same_place_km = 2.0
+example_same_region_km = 50.0
+
+[geocode]
+nominatim_url = "https://nominatim.openstreetmap.org"
+photon_url = "https://photon.komoot.io"
+user_agent = "bloom-coords/0.1 (personal use)"
+nominatim_min_interval_s = 1.0
+max_queries = 12
+results_per_query = 5
+# 另外查地圖上的地名當作位置錨點，最多幾個。
+map_anchor_labels = 3
+cache_days = 30
+timeout_s = 20.0
+
+[terrain]
+enabled = true
+overpass_url = "https://overpass-api.de/api/interpreter"
+radius_m = 2000
+# 只對分數最高的幾個群組查地形，避免對 Overpass 發太多請求。
+top_clusters = 3
+# Overpass 公用伺服器常常很慢；逾時就略過地形分數，不影響其他評分。
+timeout_s = 30.0
+
+[vision]
+base_url = "http://127.0.0.1:8080/v1"
+# 留空時自動取 /v1/models 的第一個。
+model = ""
+max_long_edge = 1600
+timeout_s = 180.0
+temperature = 0.0
+# 第二次讀圖改送裁切後的紫色說明框（找不到說明框時送整張）。
+caption_crop_second_pass = true
+# 送 response_format={"type":"json_object"}；伺服器不支援時會自動改成不送。
+json_mode = true
