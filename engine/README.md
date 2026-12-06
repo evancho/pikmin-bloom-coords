@@ -12,8 +12,12 @@
    加上明信片地區和地圖地名的組合，去重後最多 12 個。
 3. **查座標**：Nominatim（每秒最多 1 次）＋ Photon，每個查詢取前 5 筆，結果存在 SQLite 快取 30 天。
 4. **評分**：名稱相似度、OSM 類型、國家、明信片地區、離地圖地名的距離、地形（Overpass 查 2 公里內海岸線等）、
-   幾個來源落在 2 公里內，加權後以 2 公里分群排名；`data/examples.jsonl` 裡回報過的正確答案會加分。
-5. **輸出**：主答案、兩個備選、信心分數和理由；每次執行都存一份到 `data/runs/<run_id>.json`。
+   幾個來源落在 2 公里內，加權後以 2 公里分群排名；`examples.jsonl` 裡回報過的正確答案會加分。
+5. **輸出與存檔**：主答案、兩個備選、信心分數和理由；截圖複製到資料夾的 `images\`，
+   用辨識出的地標命名；每次執行都存一份紀錄到 `runs\<run_id>.json`。
+
+所有執行時產生的資料（截圖、回報、紀錄、快取）都放在 **repo 外面** 你指定的資料夾，
+不會進 git，也不會出現在 GitHub 上。
 
 ## 在 Windows 上安裝
 
@@ -38,17 +42,105 @@ cd pikmin-bloom-coords\engine
 # 3. 建立虛擬環境、安裝套件
 uv sync
 
-# 4. 跑測試（全部離線，不用模型也不用網路）
+# 4. 跑測試（全部離線，不用模型也不用網路，也不會寫到你的資料夾）
 uv run pytest
 
-# 5. 跑評估：只用手抄 OCR 的案例（不用視覺模型，要網路查座標）
+# 5. 設定資料夾（見下一節，這裡用環境變數；設完要重開 PowerShell）
+setx BLOOM_DATA_DIR "D:\OneDrive\Chi_OneDirve_圖片\bloom-coords"
+
+# 6. 跑評估：只用手抄 OCR 的案例（不用視覺模型，要網路查座標）
 uv run bloom-coords eval --dir tests\fixtures\ocr-cases
 
-# 6. 跑評估：完整截圖（要先開好視覺模型伺服器，見下一節）
+# 7. 跑評估：完整截圖（要先開好視覺模型伺服器，見後面）
 uv run bloom-coords eval --dir tests\fixtures
 ```
 
-### 視覺模型伺服器
+## 設定資料夾
+
+`run`、`feedback`、`eval` 都需要一個資料夾。讀取順序（前面的優先）：
+
+1. 命令列參數 `--data-dir`
+2. 環境變數 `BLOOM_DATA_DIR`
+3. `engine\config.local.toml` 裡的 `data_dir`
+
+三種都沒設時，指令會直接報錯並說明怎麼設定，**不會**偷偷寫回 repo 裡；
+指定的資料夾在 repo 裡面也會被拒絕。資料夾不存在時會自動建立，路徑可以有中文和空格。
+
+**方法一：命令列參數**（每次都要帶）
+
+```powershell
+uv run bloom-coords run --data-dir "D:\OneDrive\Chi_OneDirve_圖片\bloom-coords" --image "C:\截圖\postcard.png"
+```
+
+**方法二：環境變數**（設一次，之後新開的視窗都有效；Hermes 也會繼承）
+
+```powershell
+setx BLOOM_DATA_DIR "D:\OneDrive\Chi_OneDirve_圖片\bloom-coords"
+# 只想在目前視窗試用：
+$env:BLOOM_DATA_DIR = "D:\OneDrive\Chi_OneDirve_圖片\bloom-coords"
+```
+
+**方法三：設定檔**（`config.local.toml` 已在 `.gitignore`，不會被 commit）
+
+```powershell
+copy config.local.example.toml config.local.toml
+notepad config.local.toml
+```
+
+把 `data_dir` 改成：
+
+```toml
+data_dir = 'D:\OneDrive\Chi_OneDirve_圖片\bloom-coords'
+```
+
+Windows 路徑請用**單引號**（裡面的 `\` 不用跳脫），或把 `\` 改成 `/`。用雙引號時 `\O` 這類寫法是
+TOML 格式錯誤，程式會提醒你改用單引號。`config.local.toml` 也可以覆蓋 `config.toml` 的其他設定，
+例如 `[vision]` 的 `model`。
+
+### 資料夾裡有什麼
+
+| 路徑 | 內容 |
+| --- | --- |
+| `images\` | 每次 `run` 自動複製的截圖，用地標命名（規則見下一節） |
+| `examples.jsonl` | `feedback` 回報的正確答案；之後名稱相近或同一區的明信片會加分 |
+| `runs\<run_id>.json` | 每次執行的完整結果（含存檔路徑和除錯用的分群資訊），`feedback` 靠它找回那次結果 |
+| `cache.sqlite` | Nominatim／Photon／Overpass 回應快取（30 天），刪掉也沒關係，只是下次會比較慢 |
+
+### OneDrive 注意事項
+
+資料夾放在 OneDrive 裡沒問題，程式有針對同步做處理：
+
+- `cache.sqlite` 開啟 WAL 模式並設定 busy timeout（5 秒）。被同步程式鎖住時會先重試，還是不行就
+  這次略過快取直接查，指令照常完成，原因寫在輸出 JSON 的 `warnings`。
+- `examples.jsonl`、`runs\` 和截圖都先寫到同資料夾的暫存檔（`.xxx.tmp`），寫完才改名，
+  OneDrive 不會同步到半截的檔案。
+- 改名遇到檔案被鎖住會重試幾次；最後還是失敗就保留原檔名，寫進 `warnings`，不會讓整個指令失敗。
+
+## 截圖命名規則
+
+`run` 預設會把截圖**複製**（不是移動，原始檔案不會被修改）到 `images\`，保留原本的副檔名和畫質：
+
+| 情況 | 檔名 |
+| --- | --- |
+| 一般 | `Kvaløy kirke_明信片.png`、`Kvaløy kirke_地圖.jpg` |
+| 同名檔案已存在 | `Kvaløy kirke_明信片_2.png`、`_3`…（絕對不會覆蓋舊檔） |
+| 結果不確定（`uncertain`） | `未確定_Kvaløy kirke_明信片.png` |
+| 完全查不到地點 | 用讀到的名稱：`未確定_Kaldfjord Church_明信片.png` |
+| 連名稱都沒讀到 | `未辨識_20261206-213005_明信片.png` |
+
+- 地標名稱用 `best.name` 的原文，保留 ø、å、中文、日文等字母。
+- 移除 Windows 不允許的字元 `\ / : * ? " < > |`，去掉頭尾空白和句點，
+  避開 `CON`、`PRN`、`AUX`、`NUL`、`COM1`～`COM9`、`LPT1`～`LPT9` 等保留名稱（會加上 `_`），名稱最長 80 個字元。
+- 不想存圖時加 `--no-save-image`。存好的路徑記在輸出 JSON 的 `saved_images`，也寫進 `runs\<run_id>.json`。
+
+`feedback` 會自動改檔名（一樣遵守上面的規則和流水號）：
+
+- `--correct`：去掉「未確定_」前綴。
+- 有給 `--name`：改成新的地標名稱。
+- 只給 `--lat --lon`：用 Nominatim 反查座標的地名（優先找 50 公尺內有名稱的景點，
+  沒有就用「道路, 村鎮」），再用它改名；反查失敗就保留原檔名，只去掉「未確定_」。
+
+## 視覺模型伺服器
 
 任何支援 `/v1/chat/completions` 圖片輸入（`image_url` data URL）的 OpenAI 相容伺服器都可以，例如：
 
@@ -63,21 +155,22 @@ uv run bloom-coords eval --dir tests\fixtures
 
 ## 環境變數
 
-都是選填，沒設就用 `config.toml` 的值。
+除了 `BLOOM_DATA_DIR`（沒設時改用 `--data-dir` 或 `config.local.toml`）以外都是選填，沒設就用 `config.toml` 的值。
 
 | 變數 | 預設 | 說明 |
 | --- | --- | --- |
+| `BLOOM_DATA_DIR` | （無） | 資料夾：截圖、回報、紀錄、快取，必須在 repo 外面 |
 | `BLOOM_LLM_BASE_URL` | `http://127.0.0.1:8080/v1` | 視覺模型伺服器網址（要含 `/v1`） |
 | `BLOOM_LLM_MODEL` | `/v1/models` 的第一個 | 模型 id |
 | `BLOOM_LLM_API_KEY` | （空） | 伺服器有要求才填；不會寫進任何紀錄檔 |
 | `BLOOM_LLM_TIMEOUT` | `180` | 單次模型請求的逾時秒數 |
 | `BLOOM_TERRAIN` | 開 | 設 `0`／`off` 關掉 Overpass 地形檢查（等同 `--no-terrain`） |
 | `BLOOM_USER_AGENT` | `bloom-coords/0.1 (personal use)` | 查 Nominatim／Overpass 時送出的 User-Agent |
-| `BLOOM_NOMINATIM_URL` | `https://nominatim.openstreetmap.org/search` | 想用自架 Nominatim 時改 |
-| `BLOOM_PHOTON_URL` | `https://photon.komoot.io/api/` | 想用自架 Photon 時改 |
+| `BLOOM_NOMINATIM_URL` | `https://nominatim.openstreetmap.org` | 想用自架 Nominatim 時改 |
+| `BLOOM_PHOTON_URL` | `https://photon.komoot.io` | 想用自架 Photon 時改 |
 | `BLOOM_OVERPASS_URL` | `https://overpass-api.de/api/interpreter` | Overpass 伺服器 |
-| `BLOOM_HOME` | `engine` 資料夾 | `data/`（紀錄、快取、回報）和 `config.toml` 所在位置 |
-| `BLOOM_CONFIG` | `<BLOOM_HOME>\config.toml` | 指定另一份設定檔 |
+| `BLOOM_HOME` | `engine` 資料夾 | `config.toml`、`config.local.toml` 所在位置 |
+| `BLOOM_CONFIG` | `<BLOOM_HOME>\config.toml` | 指定另一份主設定檔 |
 
 PowerShell 設定方式：
 
@@ -92,7 +185,7 @@ setx BLOOM_LLM_BASE_URL "http://127.0.0.1:1234/v1"
 
 ## 指令
 
-都在 `engine` 資料夾裡用 `uv run` 執行。
+都在 `engine` 資料夾裡用 `uv run` 執行；三個指令都可以加 `--data-dir`。
 
 ### run：找一張明信片的座標
 
@@ -104,20 +197,24 @@ uv run bloom-coords run --image C:\截圖\postcard.jpg --map C:\截圖\map.jpg -
 
 - `--map`：地圖截圖，選填，但有給準很多（地圖上的地名可以分辨同名地點）。
 - `--json`：把完整結果以 JSON 印到標準輸出（給程式讀）；沒加就印人看的摘要。
+- `--no-save-image`：不要把截圖複製到 `images\`。
 - `--no-terrain`：不查 Overpass 地形。公用 Overpass 伺服器有時很慢（每群最多等 30 秒），急的時候可以關掉。
 
 ### feedback：回報正確答案
 
 ```powershell
-# 主答案是對的
+# 主答案是對的（去掉檔名的「未確定_」）
 uv run bloom-coords feedback --run-id 20261206-135027-ffab9f --correct
 
-# 主答案錯了，給正確座標（名稱選填）
+# 主答案錯了，給正確座標和名稱（截圖改成新名稱）
 uv run bloom-coords feedback --run-id 20261206-135027-ffab9f --lat 69.6806 --lon 18.7442 --name "Kvaløy kirke"
+
+# 只給座標（反查地名後改檔名）
+uv run bloom-coords feedback --run-id 20261206-135027-ffab9f --lat 69.6806 --lon 18.7442
 ```
 
-寫進 `data/examples.jsonl`（同一個 run_id 再回報會覆蓋）。之後遇到名稱相近或同一區的明信片，
-靠近這些座標的候選會加分。
+寫進資料夾的 `examples.jsonl`（同一個 run_id 再回報會覆蓋），同時更新 `runs\<run_id>.json` 裡的
+截圖路徑。加 `--json` 會輸出 `example`、`saved_images`、`renamed`（改了哪些檔名）和 `warnings`。
 
 ### eval：跑整個資料夾、算命中率
 
@@ -127,42 +224,53 @@ uv run bloom-coords eval --dir tests\fixtures --json
 ```
 
 主答案離正確座標 1 公里內算命中。報表會列出每張圖的結果、距離、信心，沒命中的會寫原因
-（讀圖失敗、沒有候選、正確答案在第幾名、主答案差幾公里等）。
+（讀圖失敗、沒有候選、正確答案在第幾名、主答案差幾公里等）。`eval` 會用資料夾裡的快取，
+但不會把測試圖片存進 `images\`。
 
 ## Hermes 怎麼呼叫
 
 讓 Hermes 執行下面這行指令，讀標準輸出的 JSON 就好。用 `--project` 指到 engine 資料夾，
-這樣不用先 `cd`，圖片路徑請給絕對路徑：
+這樣不用先 `cd`，圖片路徑請給絕對路徑。資料夾可以用 `--data-dir` 帶：
 
 ```powershell
-uv run --project C:\path\to\pikmin-bloom-coords\engine bloom-coords run --image "C:\path\to\postcard.jpg" --map "C:\path\to\map.jpg" --json
+uv run --project C:\path\to\pikmin-bloom-coords\engine bloom-coords run --data-dir "D:\資料\bloom-coords" --image "C:\path\to\postcard.jpg" --map "C:\path\to\map.jpg" --json
+```
+
+或是已經用 `setx BLOOM_DATA_DIR ...` 設好環境變數（Hermes 要重開才會讀到），就不用帶：
+
+```powershell
+uv run --project C:\path\to\pikmin-bloom-coords\engine bloom-coords run --image "C:\path\to\postcard.jpg" --json
 ```
 
 - 標準輸出固定是 UTF-8 的 JSON（地名裡的 ø、日文等不會變亂碼）。
-- 結束碼 `0`：成功，JSON 就是結果。
-- 結束碼 `2`：失敗（找不到檔案、連不到視覺模型等），JSON 是 `{"error": "原因"}`。
+- 結束碼 `0`：成功，JSON 就是結果；`saved_images` 是存好的截圖路徑，`warnings` 是非致命的問題
+  （例如快取被鎖住、改名失敗）。
+- 結束碼 `2`：失敗（沒設定資料夾、找不到檔案、連不到視覺模型等），JSON 是 `{"error": "原因"}`。
 - `uncertain` 為 `true` 時（信心低於 0.6），建議 Hermes 把主答案和備選一起給使用者確認，
-  確認後再呼叫 `feedback`，下次同區的明信片就會更準。
+  確認後再呼叫 `feedback`，截圖會改成正確的名稱，下次同區的明信片也會更準。
 - 第一次查某個地點要打網路 API（Nominatim 每秒限 1 次，加上 Overpass），通常十幾秒到一兩分鐘；
   同樣的查詢 30 天內走快取，幾乎是立即回應。
 
-用 Python 呼叫的例子：
+用 Python 呼叫的例子（用環境變數指定資料夾）：
 
 ```python
 import json
+import os
 import subprocess
 
 ENGINE = r"C:\path\to\pikmin-bloom-coords\engine"
 IMAGE = r"C:\path\to\postcard.jpg"
+env = {**os.environ, "BLOOM_DATA_DIR": r"D:\資料\bloom-coords"}
 
 cmd = ["uv", "run", "--project", ENGINE, "bloom-coords", "run", "--image", IMAGE, "--json"]
-proc = subprocess.run(cmd, capture_output=True, encoding="utf-8")
+proc = subprocess.run(cmd, capture_output=True, encoding="utf-8", env=env)
 result = json.loads(proc.stdout)
 if proc.returncode != 0:
     print("失敗：", result["error"])
 else:
     best = result["best"]
     print(best["name"], best["lat"], best["lon"], best["maps_url"])
+    print("截圖存在：", result["saved_images"].get("postcard"))
 ```
 
 ## 範例輸出
@@ -241,7 +349,12 @@ else:
     }
   ],
   "uncertain": false,
-  "uncertain_reason": null
+  "uncertain_reason": null,
+  "saved_images": {
+    "postcard": "D:\\資料\\bloom-coords\\images\\Kvaløy kirke_明信片.jpg",
+    "map": "D:\\資料\\bloom-coords\\images\\Kvaløy kirke_地圖.jpg"
+  },
+  "warnings": []
 }
 ```
 
@@ -256,32 +369,27 @@ run_id：20261206-135027-ffab9f
   - …
 備選 1：Kvaløya（Norge）69.70215, 18.80143  信心 0.50
 備選 2：Kvaløya（Norge）60.13325, 5.09610  信心 0.47
+截圖已存：D:\資料\bloom-coords\images\Kvaløy kirke_明信片.jpg
+截圖已存：D:\資料\bloom-coords\images\Kvaløy kirke_地圖.jpg
 ```
 
 ## 設定檔 `config.toml`
 
-權重、門檻、API 網址都在這裡，改完不用重裝。主要幾項：
+權重、門檻、API 網址都在這裡，改完不用重裝（只想在自己電腦上改的，寫在 `config.local.toml`）。主要幾項：
 
 - `[weights]`：各項評分的權重（名稱、類型、國家、明信片地區、地圖距離、地形、來源一致、回報範例）。
   加權平均時，不適用的項目（例如沒有地圖截圖時的地圖距離）會自動略過，不會拉低分數。
 - `[scoring]`：分群半徑（2 公里）、兩次讀圖不一致時的信心折扣、`uncertain_threshold`（0.6）等。
-- `[geocode]`：Nominatim／Photon 網址、User-Agent、每秒請求上限、查詢數上限、快取天數。
+- `[geocode]`：Nominatim／Photon 網址、User-Agent、每秒請求上限、查詢數上限、快取天數、
+  快取被鎖住時的等待秒數和重試次數。
 - `[terrain]`：要不要查 Overpass、搜尋半徑、只查前幾群、逾時。
 - `[vision]`：模型網址、模型 id、縮圖長邊、逾時、要不要做字幕卡裁切的第二次讀圖。
 
 信心分數 = 評分總分 × 讀圖把握度修正 × 與第二名的差距修正，範圍 0–1。
 
-## 資料檔
-
-| 路徑 | 內容 | 進 git？ |
-| --- | --- | --- |
-| `data/runs/<run_id>.json` | 每次執行的完整結果（含除錯用的分群資訊） | 否（已加進 `.gitignore`） |
-| `data/cache.sqlite` | Nominatim／Photon／Overpass 回應快取（30 天） | 否 |
-| `data/examples.jsonl` | `feedback` 回報的正確答案 | 預設會；這是公開 repo，不想公開就自己加進 `.gitignore` |
-
 ## 測試資料格式
 
-`tests/fixtures/` 裡每張圖配一個同名 `.json`：
+`tests/fixtures/` 裡每張圖配一個同名 `.json`（這些是 repo 原本公開的範例截圖，不是個人資料）：
 
 ```json
 {"name": "Kvaløy kirke", "lat": 69.6806, "lon": 18.7442, "map": "map-kaldfjord.jpg"}
@@ -291,7 +399,9 @@ run_id：20261206-135027-ffab9f
 - 沒有圖片、只想測座標查詢時，可以在 JSON 裡放 `ocr` 欄位（手抄的讀圖結果，格式同上面範例的
   `reads`／`map`），例如 `kaldfjord-ocr.json` 和 `ocr-cases/` 裡的檔案。這類案例不需要視覺模型。
 - `uv run pytest` 完全離線：視覺模型用假回應，Nominatim／Photon 用 `tests/fixtures/http/`、
-  `tests/fixtures/ocr-cases/http/` 裡錄好的回應重播。要更新錄音：
+  `tests/fixtures/ocr-cases/http/` 裡錄好的回應重播。測試一律用 pytest 的暫存資料夾，
+  不會讀你的 `config.local.toml`／`BLOOM_DATA_DIR`，也不會寫進 repo（測試結束時會檢查）。
+  要更新錄音：
 
 ```powershell
 uv run python scripts\record_http.py tests\fixtures\kaldfjord-ocr.json
@@ -302,5 +412,6 @@ uv run python scripts\record_http.py tests\fixtures\kaldfjord-ocr.json
 - 實際準確度取決於本機視覺模型讀字幕的能力；測試只用假模型和手抄 OCR 驗證過查詢與評分。
 - 中文介面的明信片有時只顯示譯名（例如波蘭的 Bielice 顯示成中文音譯）。程式內建少量譯名對照表，
   不在表裡又沒讀到原文時，正確答案可能排第二，結果會標成 `uncertain`。
+- 只給座標的 `feedback` 反查到的是座標附近的地名，不一定是明信片上的名稱；在意名稱時請加 `--name`。
 - Nominatim 公用服務只適合個人少量使用（每秒 1 次）；大量使用請自架或換服務。
 - 公用 Overpass 伺服器常常很慢或回 502，這時地形分數會略過，不影響其他評分。
