@@ -4,3 +4,15 @@ dist
 *.local
 
 *.traineddata
+
+# engine/ (Python, uv)
+engine/.venv/
+engine/**/__pycache__/
+engine/.pytest_cache/
+engine/.ruff_cache/
+# Runtime data lives outside the repo (BLOOM_DATA_DIR); never commit it.
+engine/data/
+config.local.toml
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

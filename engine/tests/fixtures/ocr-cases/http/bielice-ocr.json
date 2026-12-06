@@ -1,0 +1,1368 @@
+{
+ "GET https://nominatim.openstreetmap.org/search?q=tablica+pami%C4%85tkowa+Kopalni+w%C4%99gla+brunatnego+Maria&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=tablica+pami%C4%85tkowa+Kopalni+w%C4%99gla+brunatnego+Maria&limit=5": {
+  "type": "FeatureCollection",
+  "features": []
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=tablica+pami%C4%85tkowa+Kopalni+w%C4%99gla+brunatnego+Maria+Bielice&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=tablica+pami%C4%85tkowa+Kopalni+w%C4%99gla+brunatnego+Maria+Bielice&limit=5": {
+  "type": "FeatureCollection",
+  "features": []
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=Bielice&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 176750838,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 692624705,
+   "lat": "52.6130451",
+   "lon": "18.0058751",
+   "category": "place",
+   "type": "village",
+   "place_rank": 19,
+   "importance": 0.35293318613167857,
+   "addresstype": "village",
+   "name": "Bielice",
+   "display_name": "Bielice, gmina Mogilno, powiat mogileński, województwo kujawsko-pomorskie, 88-330, Polska",
+   "address": {
+    "village": "Bielice",
+    "municipality": "gmina Mogilno",
+    "county": "powiat mogileński",
+    "state": "województwo kujawsko-pomorskie",
+    "ISO3166-2-lvl4": "PL-04",
+    "postcode": "88-330",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "52.5930451",
+    "52.6330451",
+    "17.9858751",
+    "18.0258751"
+   ]
+  },
+  {
+   "place_id": 183621864,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "relation",
+   "osm_id": 6419556,
+   "lat": "50.2643466",
+   "lon": "16.9975302",
+   "category": "boundary",
+   "type": "administrative",
+   "place_rank": 16,
+   "importance": 0.349558219859191,
+   "addresstype": "village",
+   "name": "Bielice",
+   "display_name": "Bielice, gmina Stronie Śląskie, powiat kłodzki, województwo dolnośląskie, Polska",
+   "address": {
+    "village": "Bielice",
+    "municipality": "gmina Stronie Śląskie",
+    "county": "powiat kłodzki",
+    "state": "województwo dolnośląskie",
+    "ISO3166-2-lvl4": "PL-02",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "50.2573853",
+    "50.2888722",
+    "16.9839959",
+    "17.0200449"
+   ]
+  },
+  {
+   "place_id": 177039494,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 31711131,
+   "lat": "52.2377550",
+   "lon": "19.1217563",
+   "category": "place",
+   "type": "village",
+   "place_rank": 19,
+   "importance": 0.3425880974885877,
+   "addresstype": "village",
+   "name": "Bielice",
+   "display_name": "Bielice, gmina Krośniewice, powiat kutnowski, województwo łódzkie, 99-340, Polska",
+   "address": {
+    "village": "Bielice",
+    "municipality": "gmina Krośniewice",
+    "county": "powiat kutnowski",
+    "state": "województwo łódzkie",
+    "ISO3166-2-lvl4": "PL-10",
+    "postcode": "99-340",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "52.2177550",
+    "52.2577550",
+    "19.1017563",
+    "19.1417563"
+   ]
+  },
+  {
+   "place_id": 177077238,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 31711144,
+   "lat": "52.0643019",
+   "lon": "19.5190081",
+   "category": "place",
+   "type": "village",
+   "place_rank": 19,
+   "importance": 0.3378692872294172,
+   "addresstype": "village",
+   "name": "Bielice",
+   "display_name": "Bielice, gmina Piątek, powiat łęczycki, województwo łódzkie, 99-120, Polska",
+   "address": {
+    "village": "Bielice",
+    "municipality": "gmina Piątek",
+    "county": "powiat łęczycki",
+    "state": "województwo łódzkie",
+    "ISO3166-2-lvl4": "PL-10",
+    "postcode": "99-120",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "52.0443019",
+    "52.0843019",
+    "19.4990081",
+    "19.5390081"
+   ]
+  },
+  {
+   "place_id": 176242094,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 3009661973,
+   "lat": "53.6677778",
+   "lon": "16.2227778",
+   "category": "place",
+   "type": "locality",
+   "place_rank": 25,
+   "importance": 0.3323758440386415,
+   "addresstype": "locality",
+   "name": "Bielice",
+   "display_name": "Bielice, Stare Gonne, gmina Czaplinek, powiat drawski, województwo zachodniopomorskie, 78-552, Polska",
+   "address": {
+    "locality": "Bielice",
+    "village": "Stare Gonne",
+    "municipality": "gmina Czaplinek",
+    "county": "powiat drawski",
+    "state": "województwo zachodniopomorskie",
+    "ISO3166-2-lvl4": "PL-32",
+    "postcode": "78-552",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "53.6577778",
+    "53.6777778",
+    "16.2127778",
+    "16.2327778"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=Bielice&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 4156634,
+     "osm_key": "place",
+     "osm_value": "village",
+     "type": "city",
+     "name": "Bielice",
+     "county": "powiat nyski",
+     "state": "województwo opolskie",
+     "country": "Polska",
+     "countrycode": "PL",
+     "extra": {
+      "admin_level": "8"
+     },
+     "extent": [
+      17.4704398,
+      50.5790712,
+      17.520798,
+      50.531723
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      17.4943496,
+      50.5570251
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 6876390,
+     "osm_key": "place",
+     "osm_value": "village",
+     "type": "city",
+     "name": "Bielice",
+     "county": "powiat nowomiejski",
+     "state": "województwo warmińsko-mazurskie",
+     "country": "Polska",
+     "postcode": "13-330",
+     "countrycode": "PL",
+     "extra": {
+      "admin_level": "8"
+     },
+     "extent": [
+      19.342266,
+      53.5042888,
+      19.3963438,
+      53.4734659
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      19.39199,
+      53.49269
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 305194533,
+     "osm_key": "place",
+     "osm_value": "village",
+     "type": "city",
+     "name": "Bielice Nowe",
+     "county": "powiat czarnkowsko-trzcianecki",
+     "state": "województwo wielkopolskie",
+     "country": "Polska",
+     "postcode": "64-761",
+     "countrycode": "PL"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      15.9832262,
+      52.8647284
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 6419556,
+     "osm_key": "place",
+     "osm_value": "village",
+     "type": "city",
+     "name": "Bielice",
+     "county": "powiat kłodzki",
+     "state": "województwo dolnośląskie",
+     "country": "Polska",
+     "countrycode": "PL",
+     "extra": {
+      "admin_level": "8"
+     },
+     "extent": [
+      16.9839959,
+      50.2888722,
+      17.0200449,
+      50.2573853
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      16.9975302,
+      50.2643466
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 31593638,
+     "osm_key": "place",
+     "osm_value": "village",
+     "type": "city",
+     "name": "Bielice",
+     "county": "powiat goleniowski",
+     "state": "województwo zachodniopomorskie",
+     "country": "Polska",
+     "postcode": "72-212",
+     "countrycode": "PL"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      15.1223155,
+      53.505998
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E7%A7%91%E7%A5%96%E9%9C%8D%E5%A4%AB&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 231177183,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1288868969,
+   "lat": "25.1758249",
+   "lon": "121.4483164",
+   "category": "office",
+   "type": "university",
+   "place_rank": 30,
+   "importance": 6.715571831841028e-05,
+   "addresstype": "office",
+   "name": "SG315 淡江大學課外活動輔導組",
+   "display_name": "SG315 淡江大學課外活動輔導組, 3F, 中興里, 淡水區, 滬尾, 新北市, 251301, 臺灣",
+   "address": {
+    "office": "SG315 淡江大學課外活動輔導組",
+    "road": "3F",
+    "neighbourhood": "中興里",
+    "suburb": "淡水區",
+    "village": "滬尾",
+    "city": "新北市",
+    "ISO3166-2-lvl4": "TW-NWT",
+    "postcode": "251301",
+    "country": "臺灣",
+    "country_code": "tw"
+   },
+   "boundingbox": [
+    "25.1757624",
+    "25.1758871",
+    "121.4482461",
+    "121.4483870"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E7%A7%91%E7%A5%96%E9%9C%8D%E5%A4%AB&limit=5": {
+  "type": "FeatureCollection",
+  "features": []
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=Ko%C5%BCuch%C3%B3w&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 140405010,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "relation",
+   "osm_id": 3007158,
+   "lat": "51.7454762",
+   "lon": "15.5944541",
+   "category": "boundary",
+   "type": "administrative",
+   "place_rank": 16,
+   "importance": 0.44700302356006166,
+   "addresstype": "town",
+   "name": "Kożuchów",
+   "display_name": "Kożuchów, gmina Kożuchów, powiat nowosolski, województwo lubuskie, Polska",
+   "address": {
+    "town": "Kożuchów",
+    "municipality": "gmina Kożuchów",
+    "county": "powiat nowosolski",
+    "state": "województwo lubuskie",
+    "ISO3166-2-lvl4": "PL-08",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "51.7321778",
+    "51.7614066",
+    "15.5701497",
+    "15.6246587"
+   ]
+  },
+  {
+   "place_id": 177509683,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 31695227,
+   "lat": "52.3531840",
+   "lon": "22.3223064",
+   "category": "place",
+   "type": "village",
+   "place_rank": 19,
+   "importance": 0.33196524373349834,
+   "addresstype": "village",
+   "name": "Kożuchów",
+   "display_name": "Kożuchów, gmina Bielany, powiat sokołowski, województwo mazowieckie, 08-311, Polska",
+   "address": {
+    "village": "Kożuchów",
+    "municipality": "gmina Bielany",
+    "county": "powiat sokołowski",
+    "state": "województwo mazowieckie",
+    "ISO3166-2-lvl4": "PL-14",
+    "postcode": "08-311",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "52.3331840",
+    "52.3731840",
+    "22.3023064",
+    "22.3423064"
+   ]
+  },
+  {
+   "place_id": 179841225,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "relation",
+   "osm_id": 3578134,
+   "lat": "51.6154000",
+   "lon": "20.8567500",
+   "category": "boundary",
+   "type": "administrative",
+   "place_rank": 16,
+   "importance": 0.3035308770567123,
+   "addresstype": "village",
+   "name": "Kożuchów",
+   "display_name": "Kożuchów, gmina Wyśmierzyce, powiat białobrzeski, województwo mazowieckie, Polska",
+   "address": {
+    "village": "Kożuchów",
+    "municipality": "gmina Wyśmierzyce",
+    "county": "powiat białobrzeski",
+    "state": "województwo mazowieckie",
+    "ISO3166-2-lvl4": "PL-14",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "51.6014196",
+    "51.6217409",
+    "20.8366407",
+    "20.8717794"
+   ]
+  },
+  {
+   "place_id": 188741745,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "relation",
+   "osm_id": 6933200,
+   "lat": "49.8788584",
+   "lon": "21.6963540",
+   "category": "boundary",
+   "type": "administrative",
+   "place_rank": 16,
+   "importance": 0.27438272693865795,
+   "addresstype": "city_district",
+   "name": "Kożuchów",
+   "display_name": "Kożuchów, gmina Wiśniowa, powiat strzyżowski, województwo podkarpackie, Polska",
+   "address": {
+    "city_district": "Kożuchów",
+    "village": "gmina Wiśniowa",
+    "county": "powiat strzyżowski",
+    "state": "województwo podkarpackie",
+    "ISO3166-2-lvl4": "PL-18",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "49.8609848",
+    "49.8967500",
+    "21.6836250",
+    "21.7073740"
+   ]
+  },
+  {
+   "place_id": 188640887,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 1860293011,
+   "lat": "49.8761200",
+   "lon": "21.6964937",
+   "category": "place",
+   "type": "village",
+   "place_rank": 19,
+   "importance": 0.14671560158693822,
+   "addresstype": "village",
+   "name": "Kożuchów",
+   "display_name": "Kożuchów, gmina Wiśniowa, powiat strzyżowski, województwo podkarpackie, 38-124, Polska",
+   "address": {
+    "village": "Kożuchów",
+    "county": "powiat strzyżowski",
+    "state": "województwo podkarpackie",
+    "ISO3166-2-lvl4": "PL-18",
+    "postcode": "38-124",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "49.8561200",
+    "49.8961200",
+    "21.6764937",
+    "21.7164937"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=Ko%C5%BCuch%C3%B3w&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 3007158,
+     "osm_key": "place",
+     "osm_value": "town",
+     "type": "city",
+     "name": "Kożuchów",
+     "county": "powiat nowosolski",
+     "state": "województwo lubuskie",
+     "country": "Polska",
+     "countrycode": "PL",
+     "extra": {
+      "admin_level": "8"
+     },
+     "extent": [
+      15.5701497,
+      51.7614066,
+      15.6246587,
+      51.7321778
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      15.5944541,
+      51.7454762
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 3578134,
+     "osm_key": "place",
+     "osm_value": "village",
+     "type": "city",
+     "name": "Kożuchów",
+     "county": "powiat białobrzeski",
+     "state": "województwo mazowieckie",
+     "country": "Polska",
+     "countrycode": "PL",
+     "extra": {
+      "admin_level": "8"
+     },
+     "extent": [
+      20.8366407,
+      51.6217409,
+      20.8717794,
+      51.6014196
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      20.85675,
+      51.6154
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 31695227,
+     "osm_key": "place",
+     "osm_value": "village",
+     "type": "city",
+     "name": "Kożuchów",
+     "county": "powiat sokołowski",
+     "state": "województwo mazowieckie",
+     "country": "Polska",
+     "postcode": "08-311",
+     "countrycode": "PL"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      22.3223064,
+      52.353184
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 6933200,
+     "osm_key": "place",
+     "osm_value": "village",
+     "type": "district",
+     "name": "Kożuchów",
+     "city": "Wiśniowa",
+     "county": "powiat strzyżowski",
+     "state": "województwo podkarpackie",
+     "country": "Polska",
+     "countrycode": "PL",
+     "extra": {
+      "admin_level": "8"
+     },
+     "extent": [
+      21.683625,
+      49.89675,
+      21.707374,
+      49.8609848
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      21.6964937,
+      49.87612
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 31695220,
+     "osm_key": "place",
+     "osm_value": "village",
+     "type": "city",
+     "name": "Kożuchówek",
+     "county": "powiat sokołowski",
+     "state": "województwo mazowieckie",
+     "country": "Polska",
+     "postcode": "08-311",
+     "countrycode": "PL"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      22.3407109,
+      52.3467375
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=Bielice+%E7%A7%91%E7%A5%96%E9%9C%8D%E5%A4%AB&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=Bielice+%E7%A7%91%E7%A5%96%E9%9C%8D%E5%A4%AB&limit=5": {
+  "type": "FeatureCollection",
+  "features": []
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=Bielicach&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 134815791,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 445422272,
+   "lat": "51.7175432",
+   "lon": "15.6810657",
+   "category": "historic",
+   "type": "castle",
+   "place_rank": 30,
+   "importance": 0.2961343492019334,
+   "addresstype": "historic",
+   "name": "Pałac w Bielicach",
+   "display_name": "Pałac w Bielicach, 15, Bielice, Lasocin, gmina Kożuchów, powiat nowosolski, województwo lubuskie, 67-120, Polska",
+   "address": {
+    "historic": "Pałac w Bielicach",
+    "house_number": "15",
+    "hamlet": "Bielice",
+    "village": "Lasocin",
+    "municipality": "gmina Kożuchów",
+    "county": "powiat nowosolski",
+    "state": "województwo lubuskie",
+    "ISO3166-2-lvl4": "PL-08",
+    "postcode": "67-120",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "51.7174622",
+    "51.7176393",
+    "15.6808650",
+    "15.6812630"
+   ]
+  },
+  {
+   "place_id": 182856952,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "relation",
+   "osm_id": 8050643,
+   "lat": "50.5661749",
+   "lon": "17.5029210",
+   "category": "boundary",
+   "type": "religious_administration",
+   "place_rank": 25,
+   "importance": 0.18157831638402872,
+   "addresstype": "religious_administration",
+   "name": "Parafia Świętej Katarzyny Aleksandryjskiej w Bielicach",
+   "display_name": "Parafia Świętej Katarzyny Aleksandryjskiej w Bielicach, Bielice, gmina Łambinowice, powiat nyski, województwo opolskie, Polska",
+   "address": {
+    "religious_administration": "Parafia Świętej Katarzyny Aleksandryjskiej w Bielicach",
+    "village": "Bielice",
+    "municipality": "gmina Łambinowice",
+    "county": "powiat nyski",
+    "state": "województwo opolskie",
+    "ISO3166-2-lvl4": "PL-16",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "50.5317230",
+    "50.6005942",
+    "17.4670080",
+    "17.5308725"
+   ]
+  },
+  {
+   "place_id": 147317842,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 250467929,
+   "lat": "52.8498799",
+   "lon": "15.9214776",
+   "category": "amenity",
+   "type": "place_of_worship",
+   "place_rank": 30,
+   "importance": 0.04539457909600718,
+   "addresstype": "amenity",
+   "name": "Kaplica św. Józefa w Starych Bielicach",
+   "display_name": "Kaplica św. Józefa w Starych Bielicach, 174, Zalasek, Stare Bielice, gmina Drezdenko, powiat strzelecko-drezdenecki, województwo lubuskie, 64-734, Polska",
+   "address": {
+    "amenity": "Kaplica św. Józefa w Starych Bielicach",
+    "road": "174",
+    "hamlet": "Zalasek",
+    "village": "Stare Bielice",
+    "municipality": "gmina Drezdenko",
+    "county": "powiat strzelecko-drezdenecki",
+    "state": "województwo lubuskie",
+    "ISO3166-2-lvl4": "PL-08",
+    "postcode": "64-734",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "52.8498074",
+    "52.8499458",
+    "15.9213337",
+    "15.9215978"
+   ]
+  },
+  {
+   "place_id": 177469751,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 1590846663,
+   "lat": "52.2368641",
+   "lon": "19.1174745",
+   "category": "historic",
+   "type": "manor",
+   "place_rank": 30,
+   "importance": 5.2374303807080456e-05,
+   "addresstype": "historic",
+   "name": "Dwór w Bielicach",
+   "display_name": "Dwór w Bielicach, 92, Ostałów, gmina Krośniewice, powiat kutnowski, województwo łódzkie, 99-340, Polska",
+   "address": {
+    "historic": "Dwór w Bielicach",
+    "road": "92",
+    "village": "Ostałów",
+    "municipality": "gmina Krośniewice",
+    "county": "powiat kutnowski",
+    "state": "województwo łódzkie",
+    "ISO3166-2-lvl4": "PL-10",
+    "postcode": "99-340",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "52.2368141",
+    "52.2369141",
+    "19.1174245",
+    "19.1175245"
+   ]
+  },
+  {
+   "place_id": 179582399,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1073893396,
+   "lat": "52.1764837",
+   "lon": "20.2798239",
+   "category": "building",
+   "type": "yes",
+   "place_rank": 30,
+   "importance": 5.170901045238449e-05,
+   "addresstype": "building",
+   "name": "Dwór w Bielicach",
+   "display_name": "Dwór w Bielicach, 21A, Bielice, gmina Sochaczew, powiat sochaczewski, województwo mazowieckie, 96-500, Polska",
+   "address": {
+    "building": "Dwór w Bielicach",
+    "house_number": "21A",
+    "administrative": "Bielice",
+    "municipality": "gmina Sochaczew",
+    "county": "powiat sochaczewski",
+    "state": "województwo mazowieckie",
+    "ISO3166-2-lvl4": "PL-14",
+    "postcode": "96-500",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "52.1762705",
+    "52.1766957",
+    "20.2797165",
+    "20.2800537"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=Bielicach&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 445422272,
+     "osm_key": "building",
+     "osm_value": "yes",
+     "type": "house",
+     "housenumber": "15",
+     "name": "Pałac w Bielicach",
+     "street": "Bielice",
+     "district": "Bielice",
+     "city": "Lasocin",
+     "county": "powiat nowosolski",
+     "state": "województwo lubuskie",
+     "country": "Polska",
+     "postcode": "67-120",
+     "countrycode": "PL",
+     "extent": [
+      15.680865,
+      51.7176393,
+      15.681263,
+      51.7174622
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      15.6810657,
+      51.7175432
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 7439896,
+     "osm_key": "place",
+     "osm_value": "village",
+     "type": "district",
+     "name": "Беліца",
+     "city": "Луцкі сельскі Савет",
+     "county": "Жлобінскі раён",
+     "state": "Гомельская вобласць",
+     "country": "Беларусь",
+     "countrycode": "BY",
+     "extra": {
+      "admin_level": "10"
+     },
+     "extent": [
+      29.9522483,
+      52.9402489,
+      29.9672929,
+      52.9258659
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      29.96023,
+      52.93316
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 31347647,
+     "osm_key": "place",
+     "osm_value": "village",
+     "type": "city",
+     "name": "Bielica",
+     "county": "powiat szczecinecki",
+     "state": "województwo zachodniopomorskie",
+     "country": "Polska",
+     "postcode": "78-421",
+     "countrycode": "PL"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      16.9165853,
+      53.7849423
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 31532589,
+     "osm_key": "place",
+     "osm_value": "village",
+     "type": "city",
+     "name": "Bielica",
+     "county": "powiat elbląski",
+     "state": "województwo warmińsko-mazurskie",
+     "country": "Polska",
+     "postcode": "14-407",
+     "countrycode": "PL"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      19.813494,
+      54.0872831
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 6770054,
+     "osm_key": "place",
+     "osm_value": "hamlet",
+     "type": "district",
+     "name": "Белічаны",
+     "city": "Сапоцкінскі сельскі Савет",
+     "county": "Гродзенскі раён",
+     "state": "Гродзенская вобласць",
+     "country": "Беларусь",
+     "countrycode": "BY",
+     "extra": {
+      "admin_level": "10"
+     },
+     "extent": [
+      23.7806919,
+      53.8120957,
+      23.8022977,
+      53.7999676
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      23.791702,
+      53.80751
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=tablica+pami%C4%85tkowa+Kopalni+w%C4%99gla+brunatnego+Maria%2C+%E7%A7%91%E7%A5%96%E9%9C%8D%E5%A4%AB&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=tablica+pami%C4%85tkowa+Kopalni+w%C4%99gla+brunatnego+Maria%2C+%E7%A7%91%E7%A5%96%E9%9C%8D%E5%A4%AB&limit=5": {
+  "type": "FeatureCollection",
+  "features": []
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=tablica+pami%C4%85tkowa+Kopalni+w%C4%99gla+brunatnego+Maria%2C+Ko%C5%BCuch%C3%B3w&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=tablica+pami%C4%85tkowa+Kopalni+w%C4%99gla+brunatnego+Maria%2C+Ko%C5%BCuch%C3%B3w&limit=5": {
+  "type": "FeatureCollection",
+  "features": []
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=Bielice%2C+Ko%C5%BCuch%C3%B3w&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 134499172,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 3009690339,
+   "lat": "51.7188889",
+   "lon": "15.6816667",
+   "category": "place",
+   "type": "hamlet",
+   "place_rank": 20,
+   "importance": 0.2909516038077344,
+   "addresstype": "hamlet",
+   "name": "Bielice",
+   "display_name": "Bielice, Lasocin, gmina Kożuchów, powiat nowosolski, województwo lubuskie, 67-120, Polska",
+   "address": {
+    "hamlet": "Bielice",
+    "village": "Lasocin",
+    "municipality": "gmina Kożuchów",
+    "county": "powiat nowosolski",
+    "state": "województwo lubuskie",
+    "ISO3166-2-lvl4": "PL-08",
+    "postcode": "67-120",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "51.6988889",
+    "51.7388889",
+    "15.6616667",
+    "15.7016667"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=Bielice%2C+Ko%C5%BCuch%C3%B3w&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 3009690339,
+     "osm_key": "place",
+     "osm_value": "hamlet",
+     "type": "district",
+     "name": "Bielice",
+     "city": "Lasocin",
+     "county": "powiat nowosolski",
+     "state": "województwo lubuskie",
+     "country": "Polska",
+     "postcode": "67-120",
+     "countrycode": "PL"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      15.6816667,
+      51.7188889
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=Bielice%2C+Bielicach&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 134246811,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 445422272,
+   "lat": "51.7175432",
+   "lon": "15.6810657",
+   "category": "tourism",
+   "type": "attraction",
+   "place_rank": 30,
+   "importance": 0.2961343492019334,
+   "addresstype": "tourism",
+   "name": "Pałac w Bielicach",
+   "display_name": "Pałac w Bielicach, 15, Bielice, Lasocin, gmina Kożuchów, powiat nowosolski, województwo lubuskie, 67-120, Polska",
+   "address": {
+    "tourism": "Pałac w Bielicach",
+    "house_number": "15",
+    "hamlet": "Bielice",
+    "village": "Lasocin",
+    "municipality": "gmina Kożuchów",
+    "county": "powiat nowosolski",
+    "state": "województwo lubuskie",
+    "ISO3166-2-lvl4": "PL-08",
+    "postcode": "67-120",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "51.7174622",
+    "51.7176393",
+    "15.6808650",
+    "15.6812630"
+   ]
+  },
+  {
+   "place_id": 183176719,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "relation",
+   "osm_id": 8050643,
+   "lat": "50.5661749",
+   "lon": "17.5029210",
+   "category": "boundary",
+   "type": "religious_administration",
+   "place_rank": 25,
+   "importance": 0.18157831638402872,
+   "addresstype": "religious_administration",
+   "name": "Parafia Świętej Katarzyny Aleksandryjskiej w Bielicach",
+   "display_name": "Parafia Świętej Katarzyny Aleksandryjskiej w Bielicach, Bielice, gmina Łambinowice, powiat nyski, województwo opolskie, Polska",
+   "address": {
+    "religious_administration": "Parafia Świętej Katarzyny Aleksandryjskiej w Bielicach",
+    "village": "Bielice",
+    "municipality": "gmina Łambinowice",
+    "county": "powiat nyski",
+    "state": "województwo opolskie",
+    "ISO3166-2-lvl4": "PL-16",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "50.5317230",
+    "50.6005942",
+    "17.4670080",
+    "17.5308725"
+   ]
+  },
+  {
+   "place_id": 177533474,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1073893396,
+   "lat": "52.1764837",
+   "lon": "20.2798239",
+   "category": "historic",
+   "type": "manor",
+   "place_rank": 30,
+   "importance": 5.170901045238449e-05,
+   "addresstype": "historic",
+   "name": "Dwór w Bielicach",
+   "display_name": "Dwór w Bielicach, 21A, Bielice, gmina Sochaczew, powiat sochaczewski, województwo mazowieckie, 96-500, Polska",
+   "address": {
+    "historic": "Dwór w Bielicach",
+    "house_number": "21A",
+    "administrative": "Bielice",
+    "municipality": "gmina Sochaczew",
+    "county": "powiat sochaczewski",
+    "state": "województwo mazowieckie",
+    "ISO3166-2-lvl4": "PL-14",
+    "postcode": "96-500",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "52.1762705",
+    "52.1766957",
+    "20.2797165",
+    "20.2800537"
+   ]
+  },
+  {
+   "place_id": 147262343,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 327773151,
+   "lat": "53.2019512",
+   "lon": "14.7282780",
+   "category": "amenity",
+   "type": "fire_station",
+   "place_rank": 30,
+   "importance": 5.000152590214416e-05,
+   "addresstype": "amenity",
+   "name": "Ochotnicza Straż Pożarna w Bielicach",
+   "display_name": "Ochotnicza Straż Pożarna w Bielicach, 30, Jana Pawła II, Bielice, gmina Bielice, powiat pyrzycki, województwo zachodniopomorskie, 74-202, Polska",
+   "address": {
+    "amenity": "Ochotnicza Straż Pożarna w Bielicach",
+    "house_number": "30",
+    "road": "Jana Pawła II",
+    "village": "Bielice",
+    "municipality": "gmina Bielice",
+    "county": "powiat pyrzycki",
+    "state": "województwo zachodniopomorskie",
+    "ISO3166-2-lvl4": "PL-32",
+    "postcode": "74-202",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "53.2019072",
+    "53.2019952",
+    "14.7282017",
+    "14.7283543"
+   ]
+  },
+  {
+   "place_id": 175708910,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 344302284,
+   "lat": "53.4992550",
+   "lon": "19.3904590",
+   "category": "amenity",
+   "type": "school",
+   "place_rank": 30,
+   "importance": 4.8139925230747196e-05,
+   "addresstype": "amenity",
+   "name": "Zespół Szkół w Bielicach",
+   "display_name": "Zespół Szkół w Bielicach, 120, Bielice, gmina Biskupiec, powiat nowomiejski, województwo warmińsko-mazurskie, 13-330, Polska",
+   "address": {
+    "amenity": "Zespół Szkół w Bielicach",
+    "house_number": "120",
+    "administrative": "Bielice",
+    "municipality": "gmina Biskupiec",
+    "county": "powiat nowomiejski",
+    "state": "województwo warmińsko-mazurskie",
+    "ISO3166-2-lvl4": "PL-28",
+    "postcode": "13-330",
+    "country": "Polska",
+    "country_code": "pl"
+   },
+   "boundingbox": [
+    "53.4985591",
+    "53.4999465",
+    "19.3892530",
+    "19.3917672"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=Bielice%2C+Bielicach&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 445422272,
+     "osm_key": "building",
+     "osm_value": "yes",
+     "type": "house",
+     "housenumber": "15",
+     "name": "Pałac w Bielicach",
+     "street": "Bielice",
+     "district": "Bielice",
+     "city": "Lasocin",
+     "county": "powiat nowosolski",
+     "state": "województwo lubuskie",
+     "country": "Polska",
+     "postcode": "67-120",
+     "countrycode": "PL",
+     "extent": [
+      15.680865,
+      51.7176393,
+      15.681263,
+      51.7174622
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      15.6810657,
+      51.7175432
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 8050643,
+     "osm_key": "boundary",
+     "osm_value": "religious_administration",
+     "type": "other",
+     "name": "Parafia Świętej Katarzyny Aleksandryjskiej w Bielicach",
+     "city": "Bielice",
+     "county": "powiat nyski",
+     "state": "województwo opolskie",
+     "country": "Polska",
+     "countrycode": "PL",
+     "extent": [
+      17.467008,
+      50.6005942,
+      17.5308725,
+      50.531723
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      17.502921,
+      50.5661749
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 3646440959,
+     "osm_key": "amenity",
+     "osm_value": "school",
+     "type": "house",
+     "housenumber": "120",
+     "name": "Liceum Ogólnokształcące Służb Mundurowych w Bielicach",
+     "street": "Bielice",
+     "city": "Bielice",
+     "county": "powiat nowomiejski",
+     "state": "województwo warmińsko-mazurskie",
+     "country": "Polska",
+     "postcode": "13-330",
+     "countrycode": "PL"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      19.3910913,
+      53.4992145
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 344302284,
+     "osm_key": "amenity",
+     "osm_value": "school",
+     "type": "house",
+     "housenumber": "120",
+     "name": "Zespół Szkół w Bielicach",
+     "street": "Bielice",
+     "city": "Bielice",
+     "county": "powiat nowomiejski",
+     "state": "województwo warmińsko-mazurskie",
+     "country": "Polska",
+     "postcode": "13-330",
+     "countrycode": "PL",
+     "extent": [
+      19.389253,
+      53.4999465,
+      19.3917672,
+      53.4985591
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      19.390459,
+      53.499255
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 327773151,
+     "osm_key": "amenity",
+     "osm_value": "fire_station",
+     "type": "house",
+     "housenumber": "30",
+     "name": "Ochotnicza Straż Pożarna w Bielicach",
+     "street": "Jana Pawła II",
+     "city": "Bielice",
+     "county": "powiat pyrzycki",
+     "state": "województwo zachodniopomorskie",
+     "country": "Polska",
+     "postcode": "74-202",
+     "countrycode": "PL",
+     "extent": [
+      14.7282017,
+      53.2019952,
+      14.7283543,
+      53.2019072
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      14.728278,
+      53.2019512
+     ]
+    }
+   }
+  ]
+ }
+}

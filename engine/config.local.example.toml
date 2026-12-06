@@ -1,0 +1,16 @@
+# 本機設定範本。把這個檔案複製成同一個資料夾裡的 config.local.toml 再修改：
+#   copy config.local.example.toml config.local.toml
+# config.local.toml 已加進 .gitignore，不會被 commit，也不會出現在 GitHub 上。
+#
+# data_dir：存放截圖（images\）、回報（examples.jsonl）、執行紀錄（runs\）和快取
+# （cache.sqlite）的資料夾，必須在 repo 外面；不存在時會自動建立。
+# Windows 路徑請用單引號（裡面的 \ 不用跳脫），中文和空格都可以，例如：
+# data_dir = 'D:\OneDrive\bloom-coords'
+#
+# 優先順序：命令列 --data-dir > 環境變數 BLOOM_DATA_DIR > 這個檔案的 data_dir。
+data_dir = ''
+
+# 也可以在這裡覆蓋 config.toml 的其他設定，例如：
+# [vision]
+# base_url = "http://127.0.0.1:1234/v1"
+# model = "qwen2.5-vl-7b-instruct"

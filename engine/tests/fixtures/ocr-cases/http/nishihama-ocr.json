@@ -1,0 +1,1084 @@
+{
+ "GET https://nominatim.openstreetmap.org/search?q=%E3%83%8B%E3%82%B7%E3%83%8F%E3%83%9E&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 267400551,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 146158781,
+   "lat": "34.6578462",
+   "lon": "134.1491669",
+   "category": "highway",
+   "type": "secondary",
+   "place_rank": 26,
+   "importance": 0.3656661556590361,
+   "addresstype": "secondary",
+   "name": "高助西浜線",
+   "display_name": "高助西浜線, 邑久町庄田, 高助, 瀬戸内市, 岡山県, 701-4211, 日本",
+   "address": {
+    "road": "高助西浜線",
+    "quarter": "邑久町庄田",
+    "hamlet": "高助",
+    "city": "瀬戸内市",
+    "province": "岡山県",
+    "ISO3166-2-lvl4": "JP-33",
+    "postcode": "701-4211",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "34.6543644",
+    "34.6600528",
+    "134.1457383",
+    "134.1511667"
+   ]
+  },
+  {
+   "place_id": 267549634,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1430780077,
+   "lat": "34.6532098",
+   "lon": "134.1528225",
+   "category": "highway",
+   "type": "secondary",
+   "place_rank": 26,
+   "importance": 0.3656661556590361,
+   "addresstype": "secondary",
+   "name": "高助西浜線",
+   "display_name": "高助西浜線, 邑久町尻海, 西部, 瀬戸内市, 岡山県, 701-4212, 日本",
+   "address": {
+    "road": "高助西浜線",
+    "quarter": "邑久町尻海",
+    "hamlet": "西部",
+    "city": "瀬戸内市",
+    "province": "岡山県",
+    "ISO3166-2-lvl4": "JP-33",
+    "postcode": "701-4212",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "34.6517428",
+    "34.6543644",
+    "134.1511667",
+    "134.1541348"
+   ]
+  },
+  {
+   "place_id": 264568710,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 439468100,
+   "lat": "35.3115435",
+   "lon": "139.4768182",
+   "category": "leisure",
+   "type": "swimming_area",
+   "place_rank": 30,
+   "importance": 0.22052600253021823,
+   "addresstype": "leisure",
+   "name": "片瀬西浜・鵠沼海水浴場",
+   "display_name": "片瀬西浜・鵠沼海水浴場, 鵠沼公園歩道橋, 鵠沼海岸一丁目, 藤沢市, 神奈川県, 251-0037, 日本",
+   "address": {
+    "leisure": "片瀬西浜・鵠沼海水浴場",
+    "road": "鵠沼公園歩道橋",
+    "neighbourhood": "鵠沼海岸一丁目",
+    "city": "藤沢市",
+    "province": "神奈川県",
+    "ISO3166-2-lvl4": "JP-14",
+    "postcode": "251-0037",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "35.3073863",
+    "35.3156681",
+    "139.4684308",
+    "139.4809245"
+   ]
+  },
+  {
+   "place_id": 260961257,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 6820618690,
+   "lat": "43.3202682",
+   "lon": "145.5634510",
+   "category": "place",
+   "type": "quarter",
+   "place_rank": 20,
+   "importance": 0.13339065461203936,
+   "addresstype": "quarter",
+   "name": "西浜町",
+   "display_name": "西浜町, 根室市, 根室振興局, 北海道, 北海道地方, 087-0025, 日本",
+   "address": {
+    "quarter": "西浜町",
+    "city": "根室市",
+    "subprovince": "根室振興局",
+    "province": "北海道",
+    "ISO3166-2-lvl4": "JP-01",
+    "region": "北海道地方",
+    "postcode": "087-0025",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "43.3102682",
+    "43.3302682",
+    "145.5534510",
+    "145.5734510"
+   ]
+  },
+  {
+   "place_id": 266486119,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 9119274720,
+   "lat": "35.4651820",
+   "lon": "136.0628900",
+   "category": "place",
+   "type": "quarter",
+   "place_rank": 20,
+   "importance": 0.133387779812314,
+   "addresstype": "quarter",
+   "name": "マキノ町西浜",
+   "display_name": "マキノ町西浜, 高島市, 滋賀県, 520-1592, 日本",
+   "address": {
+    "quarter": "マキノ町西浜",
+    "city": "高島市",
+    "province": "滋賀県",
+    "ISO3166-2-lvl4": "JP-25",
+    "postcode": "520-1592",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "35.4551820",
+    "35.4751820",
+    "136.0528900",
+    "136.0728900"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E3%83%8B%E3%82%B7%E3%83%8F%E3%83%9E&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 2225675478,
+     "osm_key": "shop",
+     "osm_value": "hairdresser",
+     "type": "house",
+     "name": "ニシジマ",
+     "street": "谷田奈良線",
+     "locality": "西大寺北町三丁目",
+     "city": "奈良市",
+     "state": "奈良県",
+     "country": "日本",
+     "postcode": "631-0815",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      135.7812384,
+      34.6948624
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 5933220379,
+     "osm_key": "shop",
+     "osm_value": "gift",
+     "type": "house",
+     "name": "ニシヤマ",
+     "street": "西郷団地中央線",
+     "locality": "西陵二丁目",
+     "district": "武・田上",
+     "city": "鹿児島市",
+     "state": "鹿児島県",
+     "country": "日本",
+     "postcode": "892-8677",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      130.5111302,
+      31.5796396
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 11281292652,
+     "osm_key": "office",
+     "osm_value": "yes",
+     "type": "house",
+     "name": "ニシヤマ",
+     "street": "国道8号",
+     "locality": "成和一丁目",
+     "city": "福井市",
+     "state": "福井県",
+     "country": "日本",
+     "postcode": "910-0842",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      136.2422041,
+      36.0551211
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E3%83%8B%E3%82%B7%E6%B5%9C&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 229928950,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 6373647187,
+   "lat": "24.0640813",
+   "lon": "123.7613954",
+   "category": "tourism",
+   "type": "attraction",
+   "place_rank": 30,
+   "importance": 5.1898222323903526e-05,
+   "addresstype": "tourism",
+   "name": "ニシ浜",
+   "display_name": "ニシ浜, 波照間一周道路, 冨嘉, 波照間, 竹富町, 八重山郡, 沖縄県, 907-8503, 日本",
+   "address": {
+    "tourism": "ニシ浜",
+    "road": "波照間一周道路",
+    "neighbourhood": "冨嘉",
+    "quarter": "波照間",
+    "town": "竹富町",
+    "county": "八重山郡",
+    "province": "沖縄県",
+    "ISO3166-2-lvl4": "JP-47",
+    "postcode": "907-8503",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "24.0640313",
+    "24.0641313",
+    "123.7613454",
+    "123.7614454"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E3%83%8B%E3%82%B7%E6%B5%9C&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 6373647187,
+     "osm_key": "tourism",
+     "osm_value": "attraction",
+     "type": "house",
+     "name": "ニシ浜",
+     "street": "波照間一周道路",
+     "locality": "波照間",
+     "city": "竹富町",
+     "county": "八重山郡",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "907-8503",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      123.7613954,
+      24.0640813
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E3%83%8B%E3%82%B7%E3%83%8F%E3%83%9E+%E7%AB%B9%E5%AF%8C%E7%94%BA+%E6%B3%A2%E7%85%A7%E9%96%93&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=%E3%83%8B%E3%82%B7%E3%83%8F%E3%83%9E+%E7%AB%B9%E5%AF%8C%E7%94%BA+%E6%B3%A2%E7%85%A7%E9%96%93&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 8296522512,
+     "osm_key": "place",
+     "osm_value": "quarter",
+     "type": "locality",
+     "name": "波照間",
+     "city": "竹富町",
+     "county": "八重山郡",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "907-8503",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      123.7827069,
+      24.0587743
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 4858184,
+     "osm_key": "place",
+     "osm_value": "island",
+     "type": "other",
+     "name": "波照間島",
+     "city": "竹富町",
+     "county": "八重山郡",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "907-8503",
+     "countrycode": "JP",
+     "extent": [
+      123.75282,
+      24.071821,
+      123.810625,
+      24.045616
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      123.7821554,
+      24.0587455
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 4472713875,
+     "osm_key": "amenity",
+     "osm_value": "ferry_terminal",
+     "type": "house",
+     "name": "波照間島",
+     "street": "波照間一周道路",
+     "locality": "冨嘉",
+     "city": "竹富町",
+     "county": "八重山郡",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "907-8503",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      123.7657696,
+      24.0673131
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 2607722088,
+     "osm_key": "natural",
+     "osm_value": "peak",
+     "type": "other",
+     "name": "波照間森",
+     "city": "竹富町",
+     "county": "八重山郡",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "907-8503",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      123.7957449,
+      24.337372
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 5350727326,
+     "osm_key": "amenity",
+     "osm_value": "atm",
+     "type": "house",
+     "name": "竹富町 波照間業務取扱所",
+     "city": "竹富町",
+     "county": "八重山郡",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "907-1751",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      123.7734689,
+      24.0611186
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E3%83%8B%E3%82%B7%E6%B5%9C+%E7%AB%B9%E5%AF%8C%E7%94%BA+%E6%B3%A2%E7%85%A7%E9%96%93&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 229493080,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 6373647187,
+   "lat": "24.0640813",
+   "lon": "123.7613954",
+   "category": "tourism",
+   "type": "attraction",
+   "place_rank": 30,
+   "importance": 5.1898222323903526e-05,
+   "addresstype": "tourism",
+   "name": "ニシ浜",
+   "display_name": "ニシ浜, 波照間一周道路, 冨嘉, 波照間, 竹富町, 八重山郡, 沖縄県, 907-8503, 日本",
+   "address": {
+    "tourism": "ニシ浜",
+    "road": "波照間一周道路",
+    "neighbourhood": "冨嘉",
+    "quarter": "波照間",
+    "town": "竹富町",
+    "county": "八重山郡",
+    "province": "沖縄県",
+    "ISO3166-2-lvl4": "JP-47",
+    "postcode": "907-8503",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "24.0640313",
+    "24.0641313",
+    "123.7613454",
+    "123.7614454"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E3%83%8B%E3%82%B7%E6%B5%9C+%E7%AB%B9%E5%AF%8C%E7%94%BA+%E6%B3%A2%E7%85%A7%E9%96%93&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 6373647187,
+     "osm_key": "tourism",
+     "osm_value": "attraction",
+     "type": "house",
+     "name": "ニシ浜",
+     "street": "波照間一周道路",
+     "locality": "波照間",
+     "city": "竹富町",
+     "county": "八重山郡",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "907-8503",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      123.7613954,
+      24.0640813
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E7%AB%B9%E5%AF%8C%E7%94%BA+%E6%B3%A2%E7%85%A7%E9%96%93&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 230296597,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 8296522512,
+   "lat": "24.0587743",
+   "lon": "123.7827069",
+   "category": "place",
+   "type": "quarter",
+   "place_rank": 20,
+   "importance": 0.13338523155565726,
+   "addresstype": "quarter",
+   "name": "波照間",
+   "display_name": "波照間, 竹富町, 八重山郡, 沖縄県, 907-8503, 日本",
+   "address": {
+    "quarter": "波照間",
+    "town": "竹富町",
+    "county": "八重山郡",
+    "province": "沖縄県",
+    "ISO3166-2-lvl4": "JP-47",
+    "postcode": "907-8503",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "24.0487743",
+    "24.0687743",
+    "123.7727069",
+    "123.7927069"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E7%AB%B9%E5%AF%8C%E7%94%BA+%E6%B3%A2%E7%85%A7%E9%96%93&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 8296522512,
+     "osm_key": "place",
+     "osm_value": "quarter",
+     "type": "locality",
+     "name": "波照間",
+     "city": "竹富町",
+     "county": "八重山郡",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "907-8503",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      123.7827069,
+      24.0587743
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 5350727326,
+     "osm_key": "amenity",
+     "osm_value": "atm",
+     "type": "house",
+     "name": "竹富町 波照間業務取扱所",
+     "city": "竹富町",
+     "county": "八重山郡",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "907-1751",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      123.7734689,
+      24.0611186
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 4858184,
+     "osm_key": "place",
+     "osm_value": "island",
+     "type": "other",
+     "name": "波照間島",
+     "city": "竹富町",
+     "county": "八重山郡",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "907-8503",
+     "countrycode": "JP",
+     "extent": [
+      123.75282,
+      24.071821,
+      123.810625,
+      24.045616
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      123.7821554,
+      24.0587455
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E7%AB%B9%E5%AF%8C%E7%94%BA&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 230033814,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "relation",
+   "osm_id": 4559332,
+   "lat": "24.3298956",
+   "lon": "124.0879552",
+   "category": "boundary",
+   "type": "administrative",
+   "place_rank": 16,
+   "importance": 0.46416898776941257,
+   "addresstype": "town",
+   "name": "竹富町",
+   "display_name": "竹富町, 八重山郡, 沖縄県, 907-8503, 日本",
+   "address": {
+    "town": "竹富町",
+    "county": "八重山郡",
+    "province": "沖縄県",
+    "ISO3166-2-lvl4": "JP-47",
+    "postcode": "907-8503",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "23.8458526",
+    "24.6768690",
+    "123.3353315",
+    "124.2188558"
+   ]
+  },
+  {
+   "place_id": 228188872,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "relation",
+   "osm_id": 4858184,
+   "lat": "24.0587455",
+   "lon": "123.7821554",
+   "category": "place",
+   "type": "island",
+   "place_rank": 17,
+   "importance": 0.4362046242762565,
+   "addresstype": "island",
+   "name": "波照間島",
+   "display_name": "波照間島, 竹富町, 八重山郡, 沖縄県, 907-8503, 日本",
+   "address": {
+    "island": "波照間島",
+    "town": "竹富町",
+    "county": "八重山郡",
+    "province": "沖縄県",
+    "ISO3166-2-lvl4": "JP-47",
+    "postcode": "907-8503",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "24.0456160",
+    "24.0718210",
+    "123.7528200",
+    "123.8106250"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E7%AB%B9%E5%AF%8C%E7%94%BA&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 4559332,
+     "osm_key": "place",
+     "osm_value": "town",
+     "type": "city",
+     "name": "竹富町",
+     "county": "八重山郡",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "907-8503",
+     "countrycode": "JP",
+     "extra": {
+      "admin_level": "7"
+     },
+     "extent": [
+      123.3353315,
+      24.676869,
+      124.2188558,
+      23.8458526
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      124.0879552,
+      24.3298956
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 4858184,
+     "osm_key": "place",
+     "osm_value": "island",
+     "type": "other",
+     "name": "波照間島",
+     "city": "竹富町",
+     "county": "八重山郡",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "907-8503",
+     "countrycode": "JP",
+     "extent": [
+      123.75282,
+      24.071821,
+      123.810625,
+      24.045616
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      123.7821554,
+      24.0587455
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 5350727522,
+     "osm_key": "amenity",
+     "osm_value": "townhall",
+     "type": "house",
+     "housenumber": "1",
+     "name": "竹富町役場",
+     "street": "11",
+     "locality": "美崎町",
+     "city": "石垣市",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "907-8503",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      124.1543922,
+      24.3395527
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 1068026769,
+     "osm_key": "amenity",
+     "osm_value": "school",
+     "type": "house",
+     "name": "竹富町立 船浦中学校",
+     "street": "上原870",
+     "locality": "船浦",
+     "city": "竹富町",
+     "county": "八重山郡",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "907-8503",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      123.8081153,
+      24.4088668
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 1068041715,
+     "osm_key": "amenity",
+     "osm_value": "school",
+     "type": "house",
+     "name": "竹富町立船浮中学校",
+     "street": "字西表2435",
+     "locality": "白浜",
+     "city": "竹富町",
+     "county": "八重山郡",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "907-8503",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      123.7284133,
+      24.3391301
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E6%B3%A2%E7%85%A7%E9%96%93&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 228403756,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 8296522512,
+   "lat": "24.0587743",
+   "lon": "123.7827069",
+   "category": "place",
+   "type": "quarter",
+   "place_rank": 20,
+   "importance": 0.13338523155565726,
+   "addresstype": "quarter",
+   "name": "波照間",
+   "display_name": "波照間, 竹富町, 八重山郡, 沖縄県, 907-8503, 日本",
+   "address": {
+    "quarter": "波照間",
+    "town": "竹富町",
+    "county": "八重山郡",
+    "province": "沖縄県",
+    "ISO3166-2-lvl4": "JP-47",
+    "postcode": "907-8503",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "24.0487743",
+    "24.0687743",
+    "123.7727069",
+    "123.7927069"
+   ]
+  },
+  {
+   "place_id": 230213454,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 1796855552,
+   "lat": "26.2154881",
+   "lon": "127.6853393",
+   "category": "amenity",
+   "type": "pub",
+   "place_rank": 30,
+   "importance": 6.409781033031231e-05,
+   "addresstype": "amenity",
+   "name": "波照間",
+   "display_name": "波照間, 国際通り, 牧志一丁目, 松尾, 那覇市, 沖縄県, 900-8585, 日本",
+   "address": {
+    "amenity": "波照間",
+    "road": "国際通り",
+    "neighbourhood": "牧志一丁目",
+    "quarter": "松尾",
+    "city": "那覇市",
+    "province": "沖縄県",
+    "ISO3166-2-lvl4": "JP-47",
+    "postcode": "900-8585",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "26.2154381",
+    "26.2155381",
+    "127.6852893",
+    "127.6853893"
+   ]
+  },
+  {
+   "place_id": 266788981,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 8070081001,
+   "lat": "34.5941077",
+   "lon": "133.7702789",
+   "category": "amenity",
+   "type": "restaurant",
+   "place_rank": 30,
+   "importance": 6.176012817573842e-05,
+   "addresstype": "amenity",
+   "name": "波照間",
+   "display_name": "波照間, 白壁通り, 中央一丁目, 倉敷市, 岡山県, 710-0046, 日本",
+   "address": {
+    "amenity": "波照間",
+    "road": "白壁通り",
+    "neighbourhood": "中央一丁目",
+    "city": "倉敷市",
+    "province": "岡山県",
+    "ISO3166-2-lvl4": "JP-33",
+    "postcode": "710-0046",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "34.5940577",
+    "34.5941577",
+    "133.7702289",
+    "133.7703289"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E6%B3%A2%E7%85%A7%E9%96%93&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 8296522512,
+     "osm_key": "place",
+     "osm_value": "quarter",
+     "type": "locality",
+     "name": "波照間",
+     "city": "竹富町",
+     "county": "八重山郡",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "907-8503",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      123.7827069,
+      24.0587743
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 8070081001,
+     "osm_key": "amenity",
+     "osm_value": "restaurant",
+     "type": "house",
+     "name": "波照間",
+     "street": "白壁通り",
+     "locality": "中央一丁目",
+     "city": "倉敷市",
+     "state": "岡山県",
+     "country": "日本",
+     "postcode": "710-0046",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      133.7702789,
+      34.5941077
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 1796855552,
+     "osm_key": "amenity",
+     "osm_value": "pub",
+     "type": "house",
+     "name": "波照間",
+     "street": "国際通り",
+     "locality": "牧志一丁目",
+     "city": "那覇市",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "900-8585",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      127.6853393,
+      26.2154881
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 57015332,
+     "osm_key": "aeroway",
+     "osm_value": "aerodrome",
+     "type": "house",
+     "name": "波照間空港",
+     "street": "波照間一周道路",
+     "locality": "波照間",
+     "city": "竹富町",
+     "county": "八重山郡",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "907-8503",
+     "countrycode": "JP",
+     "extent": [
+      123.8034729,
+      24.0641491,
+      123.8078374,
+      24.0552752
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      123.8053275,
+      24.0596232
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 4858184,
+     "osm_key": "place",
+     "osm_value": "island",
+     "type": "other",
+     "name": "波照間島",
+     "city": "竹富町",
+     "county": "八重山郡",
+     "state": "沖縄県",
+     "country": "日本",
+     "postcode": "907-8503",
+     "countrycode": "JP",
+     "extent": [
+      123.75282,
+      24.071821,
+      123.810625,
+      24.045616
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      123.7821554,
+      24.0587455
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E3%83%8B%E3%82%B7%E3%83%8F%E3%83%9E+%E7%AB%B9%E5%AF%8C%E7%94%BA&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=%E3%83%8B%E3%82%B7%E3%83%8F%E3%83%9E+%E7%AB%B9%E5%AF%8C%E7%94%BA&limit=5": {
+  "type": "FeatureCollection",
+  "features": []
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E3%83%8B%E3%82%B7%E3%83%8F%E3%83%9E+%E6%B3%A2%E7%85%A7%E9%96%93&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=%E3%83%8B%E3%82%B7%E3%83%8F%E3%83%9E+%E6%B3%A2%E7%85%A7%E9%96%93&limit=5": {
+  "type": "FeatureCollection",
+  "features": []
+ }
+}

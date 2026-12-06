@@ -1,0 +1,357 @@
+{
+ "GET https://nominatim.openstreetmap.org/search?q=Table+for+Giants&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=Table+for+Giants&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 1368883808,
+     "osm_key": "natural",
+     "osm_value": "bare_rock",
+     "type": "other",
+     "name": "Giant's Table Boulder",
+     "county": "San Bernardino County",
+     "state": "California",
+     "country": "United States",
+     "countrycode": "US",
+     "extent": [
+      -116.2418621,
+      34.0758312,
+      -116.2417512,
+      34.0757468
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      -116.2418068,
+      34.0757891
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 1211801425,
+     "osm_key": "tourism",
+     "osm_value": "chalet",
+     "type": "house",
+     "name": "Giants' Table And Cottages",
+     "street": "Junee Road",
+     "city": "Maydena",
+     "state": "Tasmania",
+     "country": "Australia",
+     "postcode": "7140",
+     "countrycode": "AU",
+     "extent": [
+      146.6227318,
+      -42.7531813,
+      146.6242452,
+      -42.7544999
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      146.6234868,
+      -42.7538086
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 4087804767,
+     "osm_key": "leisure",
+     "osm_value": "picnic_table",
+     "type": "house",
+     "name": "Lookout Picnic Table",
+     "street": "Giants Chair & Fern Tree Pool Walking Track",
+     "district": "Cania",
+     "state": "Queensland",
+     "country": "Australia",
+     "postcode": "4630",
+     "countrycode": "AU"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      150.9840039,
+      -24.722021
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 14196843950,
+     "osm_key": "amenity",
+     "osm_value": "restaurant",
+     "type": "house",
+     "housenumber": "257",
+     "name": "One for the Table",
+     "street": "Hoe Street",
+     "locality": "Walthamstow Village",
+     "district": "Leyton",
+     "city": "London",
+     "state": "England",
+     "country": "United Kingdom",
+     "postcode": "E17 9PT",
+     "countrycode": "GB"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      -0.0182338,
+      51.5811337
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 14268924343,
+     "osm_key": "craft",
+     "osm_value": "caterer",
+     "type": "house",
+     "name": "Table For You",
+     "street": "Rua das Arapongas",
+     "locality": "Jardim Itália",
+     "district": "Santa Rosa",
+     "city": "Vinhedo",
+     "state": "São Paulo",
+     "country": "Brasil",
+     "postcode": "13289-178",
+     "countrycode": "BR"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      -46.9807463,
+      -23.0368474
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=Table+for+Giants+Theewaterskloof+Rural&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=Table+for+Giants+Theewaterskloof+Rural&limit=5": {
+  "type": "FeatureCollection",
+  "features": []
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=Theewaterskloof+Rural&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=Theewaterskloof+Rural&limit=5": {
+  "type": "FeatureCollection",
+  "features": []
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=Dassiesfontein&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 35738330,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 13363092496,
+   "lat": "-24.6417379",
+   "lon": "17.6593548",
+   "category": "natural",
+   "type": "spring",
+   "place_rank": 30,
+   "importance": 9.99999999995449e-06,
+   "addresstype": "natural",
+   "name": "Dassiesfontein",
+   "display_name": "Dassiesfontein, C19, Dassiefontein, Hardap Region, Namibia",
+   "address": {
+    "natural": "Dassiesfontein",
+    "road": "C19",
+    "hamlet": "Dassiefontein",
+    "state": "Hardap Region",
+    "ISO3166-2-lvl4": "NA-HA",
+    "country": "Namibia",
+    "country_code": "na"
+   },
+   "boundingbox": [
+    "-24.6417879",
+    "-24.6416879",
+    "17.6593048",
+    "17.6594048"
+   ]
+  },
+  {
+   "place_id": 34216101,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "relation",
+   "osm_id": 8285245,
+   "lat": "-34.2251831",
+   "lon": "19.2964492",
+   "category": "shop",
+   "type": "farm",
+   "place_rank": 30,
+   "importance": 4.5001144426596745e-05,
+   "addresstype": "shop",
+   "name": "Dassiesfontein Farm Stall",
+   "display_name": "Dassiesfontein Farm Stall, N2, Theewaterskloof Ward 4, Theewaterskloof Local Municipality, Overberg District Municipality, Western Cape, South Africa",
+   "address": {
+    "shop": "Dassiesfontein Farm Stall",
+    "road": "N2",
+    "suburb": "Theewaterskloof Ward 4",
+    "city": "Theewaterskloof Local Municipality",
+    "county": "Overberg District Municipality",
+    "state": "Western Cape",
+    "ISO3166-2-lvl4": "ZA-WC",
+    "country": "South Africa",
+    "country_code": "za"
+   },
+   "boundingbox": [
+    "-34.2253959",
+    "-34.2250352",
+    "19.2960510",
+    "19.2966945"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=Dassiesfontein&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 13363092496,
+     "osm_key": "natural",
+     "osm_value": "spring",
+     "type": "house",
+     "name": "Dassiesfontein",
+     "district": "Dassiefontein",
+     "state": "Hardap Region",
+     "country": "Namibia",
+     "countrycode": "NA"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      17.6593548,
+      -24.6417379
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 8285245,
+     "osm_key": "amenity",
+     "osm_value": "restaurant",
+     "type": "house",
+     "name": "Dassiesfontein Farm Stall",
+     "district": "Theewaterskloof Ward 4",
+     "city": "Theewaterskloof Local Municipality",
+     "county": "Overberg District Municipality",
+     "state": "Western Cape",
+     "country": "South Africa",
+     "countrycode": "ZA",
+     "extent": [
+      19.296051,
+      -34.2250352,
+      19.2966945,
+      -34.2253959
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      19.2964492,
+      -34.2251831
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 8285245,
+     "osm_key": "shop",
+     "osm_value": "farm",
+     "type": "house",
+     "name": "Dassiesfontein Farm Stall",
+     "district": "Theewaterskloof Ward 4",
+     "city": "Theewaterskloof Local Municipality",
+     "county": "Overberg District Municipality",
+     "state": "Western Cape",
+     "country": "South Africa",
+     "countrycode": "ZA",
+     "extent": [
+      19.296051,
+      -34.2250352,
+      19.2966945,
+      -34.2253959
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      19.2964492,
+      -34.2251831
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 14140184306,
+     "osm_key": "place",
+     "osm_value": "hamlet",
+     "type": "district",
+     "name": "Dassiefontein",
+     "state": "Hardap Region",
+     "country": "Namibia",
+     "countrycode": "NA"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      17.6609475,
+      -24.6425129
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 311828496,
+     "osm_key": "waterway",
+     "osm_value": "stream",
+     "type": "other",
+     "name": "Dassiefontein",
+     "state": "Karas Region",
+     "country": "Namibia",
+     "countrycode": "NA",
+     "extent": [
+      18.5630439,
+      -27.1055895,
+      18.6423809,
+      -27.2292195
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      18.5710625,
+      -27.1747139
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=Table+for+Giants%2C+Dassiesfontein&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=Table+for+Giants%2C+Dassiesfontein&limit=5": {
+  "type": "FeatureCollection",
+  "features": []
+ }
+}

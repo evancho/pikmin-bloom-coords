@@ -1,0 +1,245 @@
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import httpx
+
+from .config import ConfigError, Settings, load_settings
+from .evaluate import evaluate_dir, report_dict, report_text
+from .examples import upsert_example
+from .pipeline import Engine, load_run, output_json, run_record_path, write_run_record
+from .screenshots import rename_screenshots
+from .vision import VisionError
+
+
+def _utf8_stdio() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure:
+            reconfigure(encoding="utf-8")
+
+
+def _parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="bloom-coords",
+        description="從 Pikmin Bloom 明信片截圖找出地點名稱和座標",
+    )
+    sub = p.add_subparsers(dest="command", required=True)
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument(
+        "--data-dir",
+        default=None,
+        help="資料夾（截圖、回報、紀錄、快取）；沒給時用 BLOOM_DATA_DIR 或 config.local.toml",
+    )
+
+    run = sub.add_parser("run", parents=[common], help="讀圖、查座標、評分、存截圖")
+    run.add_argument("--image", required=True, type=Path, help="明信片截圖")
+    run.add_argument("--map", type=Path, default=None, help="地圖截圖（選填）")
+    run.add_argument("--json", action="store_true", help="把結果以 JSON 印到標準輸出")
+    run.add_argument("--no-terrain", action="store_true", help="不查 Overpass 地形")
+    run.add_argument(
+        "--no-save-image", action="store_true", help="不要把截圖複製到資料夾的 images/"
+    )
+
+    fb = sub.add_parser("feedback", parents=[common], help="把正確答案寫進 examples.jsonl")
+    fb.add_argument("--run-id", required=True)
+    group = fb.add_mutually_exclusive_group(required=True)
+    group.add_argument("--correct", action="store_true", help="主答案是對的")
+    group.add_argument("--lat", type=float, help="正確緯度")
+    fb.add_argument("--lon", type=float, help="正確經度（搭配 --lat）")
+    fb.add_argument("--name", default=None, help="正確名稱（選填）")
+    fb.add_argument("--json", action="store_true", help="把結果以 JSON 印到標準輸出")
+
+    ev = sub.add_parser("eval", parents=[common], help="跑整個測試資料夾，輸出命中率")
+    ev.add_argument("--dir", required=True, type=Path)
+    ev.add_argument("--json", action="store_true", help="以 JSON 輸出報表")
+    ev.add_argument("--no-terrain", action="store_true", help="不查 Overpass 地形")
+    ev.add_argument("--save-runs", action="store_true", help="有圖片的項目也存 run 紀錄")
+    return p
+
+
+def _settings(args) -> Settings:
+    settings = load_settings(data_dir=args.data_dir)
+    settings.ensure_data_dir()
+    if getattr(args, "no_terrain", False):
+        settings.terrain.enabled = False
+    return settings
+
+
+def _print_human(result) -> None:
+    ocr = result.ocr
+    print(f"run_id：{result.run_id}")
+    print(
+        f"讀到的名稱：{' / '.join(ocr.name_variants) or '-'}"
+        f"（兩次{'一致' if ocr.names_agree else '不一致'}，把握度 {ocr.read_confidence:.2f}）"
+    )
+    if result.best is None:
+        print("沒有找到任何候選。")
+    else:
+        b = result.best
+        where = f"{b.name}（{b.country or '-'}）{b.lat:.5f}, {b.lon:.5f}"
+        print(f"主答案：{where}  信心 {b.confidence:.2f}")
+        print(f"  {b.maps_url}")
+        for r in b.reasons:
+            print(f"  - {r}")
+        for i, alt in enumerate(result.alternatives, 1):
+            print(
+                f"備選 {i}：{alt.name}（{alt.country or '-'}）{alt.lat:.5f}, {alt.lon:.5f}"
+                f"  信心 {alt.confidence:.2f}"
+            )
+    if result.uncertain:
+        print(f"⚠ 不確定：{result.uncertain_reason}")
+    for path in result.saved_images.values():
+        print(f"截圖已存：{path}")
+    for w in result.warnings:
+        print(f"⚠ {w}")
+
+
+def cmd_run(args) -> int:
+    try:
+        settings = _settings(args)
+    except ConfigError as exc:
+        return _fail(args.json, str(exc))
+    for path in (args.image, args.map):
+        if path is not None and not path.is_file():
+            return _fail(args.json, f"找不到檔案：{path}")
+    engine = Engine(settings)
+    try:
+        located = engine.run(args.image, args.map, save_images=not args.no_save_image)
+    except VisionError as exc:
+        return _fail(args.json, str(exc))
+    finally:
+        engine.close()
+    if args.json:
+        print(output_json(located.result))
+    else:
+        _print_human(located.result)
+    return 0
+
+
+def _reverse_name(settings: Settings, lat: float, lon: float, warnings: list[str]) -> str | None:
+    engine = Engine(settings)
+    try:
+        place = engine.geocoder.reverse(lat, lon)
+    except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
+        warnings.append(f"反查地名失敗，保留原檔名（只去掉「未確定_」）：{exc}")
+        return None
+    finally:
+        engine.close()
+    if place is None or not place.name.strip():
+        warnings.append("反查沒有找到地名，保留原檔名（只去掉「未確定_」）")
+        return None
+    return place.name.strip()
+
+
+def cmd_feedback(args) -> int:
+    try:
+        settings = _settings(args)
+        run = load_run(settings, args.run_id)
+    except (ConfigError, FileNotFoundError) as exc:
+        return _fail(args.json, str(exc))
+    best = run.get("best") or {}
+    ocr = run.get("ocr") or {}
+    variants = ocr.get("name_variants") or []
+    warnings: list[str] = []
+    new_name: str | None = args.name
+    if args.correct:
+        if not best:
+            return _fail(args.json, "這次 run 沒有主答案，請改用 --lat --lon")
+        lat, lon = float(best["lat"]), float(best["lon"])
+        name = args.name or best.get("name") or (variants[0] if variants else "")
+        source = "correct"
+    else:
+        if args.lon is None:
+            return _fail(args.json, "--lat 需要搭配 --lon")
+        lat, lon = args.lat, args.lon
+        if new_name is None:
+            new_name = _reverse_name(settings, lat, lon, warnings)
+        name = new_name or (variants[0] if variants else best.get("name", ""))
+        source = "manual"
+
+    outcome = rename_screenshots(run.get("saved_images") or {}, new_name)
+    warnings.extend(outcome.warnings)
+    if outcome.renamed:
+        run["saved_images"] = outcome.saved_images
+        try:
+            write_run_record(run_record_path(settings, args.run_id), run)
+        except OSError as exc:
+            warnings.append(f"run 紀錄的圖片路徑更新失敗：{exc}")
+
+    row: dict[str, Any] = {
+        "run_id": args.run_id,
+        "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "name": name,
+        "name_raw": variants[0] if variants else "",
+        "lat": round(lat, 6),
+        "lon": round(lon, 6),
+        "country": best.get("country"),
+        "source": source,
+        "image": (run.get("input") or {}).get("image"),
+        "saved_images": outcome.saved_images,
+    }
+    try:
+        upsert_example(settings.examples_path, row)
+    except OSError as exc:
+        return _fail(args.json, f"寫入 {settings.examples_path} 失敗：{exc}")
+
+    if args.json:
+        out = {
+            "run_id": args.run_id,
+            "example": row,
+            "saved_images": outcome.saved_images,
+            "renamed": outcome.renamed,
+            "warnings": warnings,
+        }
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+    else:
+        print(f"已寫入 {settings.examples_path}：{name} {lat:.5f}, {lon:.5f}")
+        for r in outcome.renamed:
+            print(f"已改檔名：{Path(r['from']).name} → {Path(r['to']).name}")
+        for w in warnings:
+            print(f"⚠ {w}")
+    return 0
+
+
+def cmd_eval(args) -> int:
+    try:
+        settings = _settings(args)
+    except ConfigError as exc:
+        return _fail(args.json, str(exc))
+    if not args.dir.is_dir():
+        return _fail(args.json, f"找不到資料夾：{args.dir}")
+    engine = Engine(settings)
+    try:
+        rows = evaluate_dir(engine, args.dir, save_runs=args.save_runs)
+    finally:
+        engine.close()
+    if args.json:
+        print(json.dumps(report_dict(rows), ensure_ascii=False, indent=2))
+    else:
+        print(report_text(rows))
+    return 0
+
+
+def _fail(as_json: bool, message: str) -> int:
+    if as_json:
+        print(json.dumps({"error": message}, ensure_ascii=False))
+    else:
+        print(f"錯誤：{message}", file=sys.stderr)
+    return 2
+
+
+def main(argv: list[str] | None = None) -> int:
+    _utf8_stdio()
+    args = _parser().parse_args(argv)
+    handlers = {"run": cmd_run, "feedback": cmd_feedback, "eval": cmd_eval}
+    return handlers[args.command](args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

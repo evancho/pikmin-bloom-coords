@@ -1,0 +1,1307 @@
+{
+ "GET https://nominatim.openstreetmap.org/search?q=%E3%81%B3%E3%81%A3%E3%81%8F%E3%82%8A%E3%83%89%E3%83%B3%E3%82%AD%E3%83%BC&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 264783908,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 2774558187,
+   "lat": "35.7422820",
+   "lon": "139.4989411",
+   "category": "amenity",
+   "type": "restaurant",
+   "place_rank": 30,
+   "importance": 8.593499656667457e-05,
+   "addresstype": "amenity",
+   "name": "びっくりドンキー",
+   "display_name": "びっくりドンキー, 新青梅街道, 柳窪三丁目, 大沼町, 小平市, 東京都, 203-0044, 日本",
+   "address": {
+    "amenity": "びっくりドンキー",
+    "road": "新青梅街道",
+    "neighbourhood": "柳窪三丁目",
+    "quarter": "大沼町",
+    "city": "小平市",
+    "ISO3166-2-lvl4": "JP-13",
+    "postcode": "203-0044",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "35.7422320",
+    "35.7423320",
+    "139.4988911",
+    "139.4989911"
+   ]
+  },
+  {
+   "place_id": 264924327,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 303781761,
+   "lat": "35.6767582",
+   "lon": "139.4522024",
+   "category": "amenity",
+   "type": "restaurant",
+   "place_rank": 30,
+   "importance": 8.593499656667457e-05,
+   "addresstype": "amenity",
+   "name": "びっくりドンキー",
+   "display_name": "びっくりドンキー, 甲州街道, 西府町五丁目, 谷保, 府中市, 東京都, 183-0031, 日本",
+   "address": {
+    "amenity": "びっくりドンキー",
+    "road": "甲州街道",
+    "neighbourhood": "西府町五丁目",
+    "quarter": "谷保",
+    "city": "府中市",
+    "ISO3166-2-lvl4": "JP-13",
+    "postcode": "183-0031",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "35.6767082",
+    "35.6768082",
+    "139.4521524",
+    "139.4522524"
+   ]
+  },
+  {
+   "place_id": 265365091,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 1635256142,
+   "lat": "35.7769017",
+   "lon": "139.3366292",
+   "category": "amenity",
+   "type": "restaurant",
+   "place_rank": 30,
+   "importance": 8.593499656667457e-05,
+   "addresstype": "amenity",
+   "name": "びっくりドンキー",
+   "display_name": "びっくりドンキー, 青梅街道, 箱根ケ崎, 瑞穂町, 西多摩郡, 東京都, 190-1223, 日本",
+   "address": {
+    "amenity": "びっくりドンキー",
+    "road": "青梅街道",
+    "quarter": "箱根ケ崎",
+    "town": "瑞穂町",
+    "city_district": "西多摩郡",
+    "city": "東京都",
+    "ISO3166-2-lvl4": "JP-13",
+    "postcode": "190-1223",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "35.7768517",
+    "35.7769517",
+    "139.3365792",
+    "139.3366792"
+   ]
+  },
+  {
+   "place_id": 264986587,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 6576843686,
+   "lat": "35.7597117",
+   "lon": "139.5888617",
+   "category": "amenity",
+   "type": "restaurant",
+   "place_rank": 30,
+   "importance": 8.593499656667457e-05,
+   "addresstype": "amenity",
+   "name": "びっくりドンキー",
+   "display_name": "びっくりドンキー, 大泉学園通り, 大泉学園町, 練馬区, 東京都, 178-0062, 日本",
+   "address": {
+    "amenity": "びっくりドンキー",
+    "road": "大泉学園通り",
+    "quarter": "大泉学園町",
+    "city": "練馬区",
+    "ISO3166-2-lvl4": "JP-13",
+    "postcode": "178-0062",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "35.7596617",
+    "35.7597617",
+    "139.5888117",
+    "139.5889117"
+   ]
+  },
+  {
+   "place_id": 265191066,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 1161704103,
+   "lat": "35.7234626",
+   "lon": "139.5818933",
+   "category": "amenity",
+   "type": "restaurant",
+   "place_rank": 30,
+   "importance": 8.593499656667457e-05,
+   "addresstype": "amenity",
+   "name": "びっくりドンキー",
+   "display_name": "びっくりドンキー, 12, 関町東一丁目, 関町東, 練馬区, 東京都, 177-0052, 日本",
+   "address": {
+    "amenity": "びっくりドンキー",
+    "house_number": "12",
+    "administrative": "関町東一丁目",
+    "quarter": "関町東",
+    "city": "練馬区",
+    "ISO3166-2-lvl4": "JP-13",
+    "postcode": "177-0052",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "35.7234126",
+    "35.7235126",
+    "139.5818433",
+    "139.5819433"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E3%81%B3%E3%81%A3%E3%81%8F%E3%82%8A%E3%83%89%E3%83%B3%E3%82%AD%E3%83%BC&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 2266985722,
+     "osm_key": "amenity",
+     "osm_value": "restaurant",
+     "type": "house",
+     "name": "びっくりドンキー",
+     "street": "第一京浜",
+     "locality": "東六郷二丁目",
+     "district": "大田区",
+     "city": "東京都",
+     "country": "日本",
+     "postcode": "144-0055",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      139.7145429,
+      35.5476209
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 1613139651,
+     "osm_key": "amenity",
+     "osm_value": "restaurant",
+     "type": "house",
+     "name": "びっくりドンキー",
+     "street": "二の橋通り",
+     "locality": "岩戸南三丁目",
+     "district": "狛江市",
+     "city": "東京都",
+     "country": "日本",
+     "postcode": "201-0005",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      139.5889889,
+      35.6328699
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 6562032610,
+     "osm_key": "amenity",
+     "osm_value": "restaurant",
+     "type": "house",
+     "name": "びっくりドンキー",
+     "street": "五日市街道",
+     "locality": "砂川町一丁目",
+     "district": "立川市",
+     "city": "東京都",
+     "country": "日本",
+     "postcode": "190-0031",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      139.4008272,
+      35.7242739
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 13353877492,
+     "osm_key": "amenity",
+     "osm_value": "restaurant",
+     "type": "house",
+     "name": "びっくりドンキー",
+     "street": "伏見向日線",
+     "locality": "森本町",
+     "city": "向日市",
+     "state": "京都府",
+     "country": "日本",
+     "postcode": "617-0003",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      135.715885,
+      34.9481064
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 268584732,
+     "osm_key": "amenity",
+     "osm_value": "restaurant",
+     "type": "house",
+     "name": "びっくりドンキー",
+     "street": "油掛通",
+     "locality": "らくなん進都",
+     "district": "伏見区",
+     "city": "京都市",
+     "state": "京都府",
+     "country": "日本",
+     "postcode": "612-8483",
+     "countrycode": "JP",
+     "extent": [
+      135.7444815,
+      34.931502,
+      135.7448121,
+      34.9310027
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      135.7446496,
+      34.9311612
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E3%81%B3%E3%81%A3%E3%81%8F%E3%82%8A%E3%83%89%E3%83%B3%E3%82%AD%E3%83%BC+%E6%9D%B1%E5%BA%83%E5%B3%B6%E5%B8%82+%E8%A5%BF%E6%9D%A1%E7%94%BA+%E5%BE%A1%E5%9C%92%E5%AE%87&format=jsonv2&limit=5&addressdetails=1": [],
+ "GET https://photon.komoot.io/api/?q=%E3%81%B3%E3%81%A3%E3%81%8F%E3%82%8A%E3%83%89%E3%83%B3%E3%82%AD%E3%83%BC+%E6%9D%B1%E5%BA%83%E5%B3%B6%E5%B8%82+%E8%A5%BF%E6%9D%A1%E7%94%BA+%E5%BE%A1%E5%9C%92%E5%AE%87&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 607079684,
+     "osm_key": "amenity",
+     "osm_value": "restaurant",
+     "type": "house",
+     "name": "びっくりドンキー",
+     "street": "国道375号",
+     "locality": "西条御条町",
+     "district": "円城寺団地",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0024",
+     "countrycode": "JP",
+     "extent": [
+      132.7508826,
+      34.4085056,
+      132.751105,
+      34.4083514
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7509938,
+      34.4084285
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E6%9D%B1%E5%BA%83%E5%B3%B6%E5%B8%82+%E8%A5%BF%E6%9D%A1%E7%94%BA+%E5%BE%A1%E5%9C%92%E5%AE%87&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 267616253,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 1911008691,
+   "lat": "34.4037794",
+   "lon": "132.7444777",
+   "category": "place",
+   "type": "quarter",
+   "place_rank": 20,
+   "importance": 0.13338945830472265,
+   "addresstype": "quarter",
+   "name": "西条町御薗宇",
+   "display_name": "西条町御薗宇, 長者, 東広島市, 広島県, 739-0024, 日本",
+   "address": {
+    "quarter": "西条町御薗宇",
+    "hamlet": "長者",
+    "city": "東広島市",
+    "province": "広島県",
+    "ISO3166-2-lvl4": "JP-34",
+    "postcode": "739-0024",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "34.3937794",
+    "34.4137794",
+    "132.7344777",
+    "132.7544777"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E6%9D%B1%E5%BA%83%E5%B3%B6%E5%B8%82+%E8%A5%BF%E6%9D%A1%E7%94%BA+%E5%BE%A1%E5%9C%92%E5%AE%87&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 265919209,
+     "osm_key": "railway",
+     "osm_value": "station",
+     "type": "house",
+     "name": "西条",
+     "street": "西条停車場線",
+     "locality": "西条本町",
+     "district": "西条土与丸",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0012",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7436714,
+      34.4313263
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 1429847664,
+     "osm_key": "amenity",
+     "osm_value": "school",
+     "type": "house",
+     "name": "市立平岩小学校",
+     "street": "国道486号",
+     "locality": "西条町寺家",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0041",
+     "countrycode": "JP",
+     "extent": [
+      132.7201061,
+      34.4462817,
+      132.7220171,
+      34.444889
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7210503,
+      34.4456224
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 607043173,
+     "osm_key": "amenity",
+     "osm_value": "fire_station",
+     "type": "house",
+     "name": "東広島市消防局",
+     "street": "国道375号",
+     "locality": "西条土与丸五丁目",
+     "district": "才ヶ迫",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0007",
+     "countrycode": "JP",
+     "extent": [
+      132.7569888,
+      34.4256155,
+      132.7580111,
+      34.4248916
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7577488,
+      34.4252805
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 182522225,
+     "osm_key": "amenity",
+     "osm_value": "school",
+     "type": "house",
+     "name": "東広島市立御薗宇小学校",
+     "street": "国道375号",
+     "locality": "鏡山三丁目",
+     "district": "長者",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0024",
+     "countrycode": "JP",
+     "extent": [
+      132.7394239,
+      34.3980127,
+      132.7411714,
+      34.3963357
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7403283,
+      34.3971007
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 29858807,
+     "osm_key": "amenity",
+     "osm_value": "school",
+     "type": "house",
+     "name": "東広島市立三ツ城小学校",
+     "street": "国道2号",
+     "locality": "西条中央七丁目",
+     "district": "西条中央",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0025",
+     "countrycode": "JP",
+     "extent": [
+      132.7325995,
+      34.4183455,
+      132.7348921,
+      34.4168812
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7333832,
+      34.4176271
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E6%9D%B1%E5%BA%83%E5%B3%B6%E5%B8%82+%E5%BE%A1%E8%96%97%E5%AE%87&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 267262482,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 9412087102,
+   "lat": "34.4052573",
+   "lon": "132.7396829",
+   "category": "highway",
+   "type": "bus_stop",
+   "place_rank": 30,
+   "importance": 5.612497138928843e-05,
+   "addresstype": "highway",
+   "name": "御薗宇",
+   "display_name": "御薗宇, 国道2号, 西条中央四丁目, 西条町御薗宇, 長者, 東広島市, 広島県, 739-0024, 日本",
+   "address": {
+    "highway": "御薗宇",
+    "road": "国道2号",
+    "neighbourhood": "西条中央四丁目",
+    "quarter": "西条町御薗宇",
+    "hamlet": "長者",
+    "city": "東広島市",
+    "province": "広島県",
+    "ISO3166-2-lvl4": "JP-34",
+    "postcode": "739-0024",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "34.4052073",
+    "34.4053073",
+    "132.7396329",
+    "132.7397329"
+   ]
+  },
+  {
+   "place_id": 267404356,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 268215409,
+   "lat": "34.4072237",
+   "lon": "132.7503809",
+   "category": "highway",
+   "type": "traffic_signals",
+   "place_rank": 30,
+   "importance": 5.612497138928843e-05,
+   "addresstype": "highway",
+   "name": "御薗宇(北)",
+   "display_name": "御薗宇(北), 国道375号, 西条御条町, 円城寺団地, 東広島市, 広島県, 739-0024, 日本",
+   "address": {
+    "highway": "御薗宇(北)",
+    "road": "国道375号",
+    "quarter": "西条御条町",
+    "hamlet": "円城寺団地",
+    "city": "東広島市",
+    "province": "広島県",
+    "ISO3166-2-lvl4": "JP-34",
+    "postcode": "739-0024",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "34.4071737",
+    "34.4072737",
+    "132.7503309",
+    "132.7504309"
+   ]
+  },
+  {
+   "place_id": 273533721,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 1025857080,
+   "lat": "34.4054524",
+   "lon": "132.7496695",
+   "category": "highway",
+   "type": "traffic_signals",
+   "place_rank": 30,
+   "importance": 5.612497138928843e-05,
+   "addresstype": "highway",
+   "name": "御薗宇",
+   "display_name": "御薗宇, 国道375号, 西条町御薗宇, 長者, 東広島市, 広島県, 739-0024, 日本",
+   "address": {
+    "highway": "御薗宇",
+    "road": "国道375号",
+    "quarter": "西条町御薗宇",
+    "hamlet": "長者",
+    "city": "東広島市",
+    "province": "広島県",
+    "ISO3166-2-lvl4": "JP-34",
+    "postcode": "739-0024",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "34.4054024",
+    "34.4055024",
+    "132.7496195",
+    "132.7497195"
+   ]
+  },
+  {
+   "place_id": 266939624,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 4375459803,
+   "lat": "34.4072216",
+   "lon": "132.7504989",
+   "category": "highway",
+   "type": "traffic_signals",
+   "place_rank": 30,
+   "importance": 5.612497138928843e-05,
+   "addresstype": "highway",
+   "name": "御薗宇(北)",
+   "display_name": "御薗宇(北), 西条町御薗宇, 長者, 東広島市, 広島県, 739-0024, 日本",
+   "address": {
+    "highway": "御薗宇(北)",
+    "quarter": "西条町御薗宇",
+    "hamlet": "長者",
+    "city": "東広島市",
+    "province": "広島県",
+    "ISO3166-2-lvl4": "JP-34",
+    "postcode": "739-0024",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "34.4071716",
+    "34.4072716",
+    "132.7504489",
+    "132.7505489"
+   ]
+  },
+  {
+   "place_id": 267070512,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 9412087101,
+   "lat": "34.4046240",
+   "lon": "132.7396329",
+   "category": "highway",
+   "type": "bus_stop",
+   "place_rank": 30,
+   "importance": 5.612497138928843e-05,
+   "addresstype": "highway",
+   "name": "御薗宇",
+   "display_name": "御薗宇, 国道375号, 西条町御薗宇, 長者, 東広島市, 広島県, 739-0024, 日本",
+   "address": {
+    "highway": "御薗宇",
+    "road": "国道375号",
+    "quarter": "西条町御薗宇",
+    "hamlet": "長者",
+    "city": "東広島市",
+    "province": "広島県",
+    "ISO3166-2-lvl4": "JP-34",
+    "postcode": "739-0024",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "34.4045740",
+    "34.4046740",
+    "132.7395829",
+    "132.7396829"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E6%9D%B1%E5%BA%83%E5%B3%B6%E5%B8%82+%E5%BE%A1%E8%96%97%E5%AE%87&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 9412087101,
+     "osm_key": "highway",
+     "osm_value": "bus_stop",
+     "type": "house",
+     "name": "御薗宇",
+     "street": "国道375号",
+     "locality": "西条町御薗宇",
+     "district": "長者",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0024",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7396329,
+      34.404624
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 268215412,
+     "osm_key": "highway",
+     "osm_value": "traffic_signals",
+     "type": "house",
+     "name": "御薗宇",
+     "street": "国道375号",
+     "locality": "西条町御薗宇",
+     "district": "長者",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0024",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7494323,
+      34.4050865
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 607069556,
+     "osm_key": "amenity",
+     "osm_value": "social_facility",
+     "type": "house",
+     "name": "こもれびの家 御薗宇",
+     "street": "西条中央巡回線",
+     "locality": "西条大坪町",
+     "district": "円城寺団地",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0024",
+     "countrycode": "JP",
+     "extent": [
+      132.7536471,
+      34.416494,
+      132.7540517,
+      34.4162349
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7538484,
+      34.4163688
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 268215409,
+     "osm_key": "highway",
+     "osm_value": "traffic_signals",
+     "type": "house",
+     "name": "御薗宇(北)",
+     "street": "国道375号",
+     "locality": "西条町御薗宇",
+     "district": "長者",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0024",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7503809,
+      34.4072237
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 611789343,
+     "osm_key": "amenity",
+     "osm_value": "community_centre",
+     "type": "house",
+     "name": "東広島市 御薗宇地域センター",
+     "street": "国道2号",
+     "locality": "西条中央四丁目",
+     "district": "長者",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0024",
+     "countrycode": "JP",
+     "extent": [
+      132.7480411,
+      34.4084489,
+      132.7483274,
+      34.4081513
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7482074,
+      34.408311
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E6%9D%B1%E5%BA%83%E5%B3%B6%E5%B8%82&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 266881733,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "relation",
+   "osm_id": 4090174,
+   "lat": "34.4272126",
+   "lon": "132.7416231",
+   "category": "boundary",
+   "type": "administrative",
+   "place_rank": 16,
+   "importance": 0.5126623920316973,
+   "addresstype": "city",
+   "name": "東広島市",
+   "display_name": "東広島市, 広島県, 日本",
+   "address": {
+    "city": "東広島市",
+    "province": "広島県",
+    "ISO3166-2-lvl4": "JP-34",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "34.2509924",
+    "34.6240730",
+    "132.6004430",
+    "132.9208710"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E6%9D%B1%E5%BA%83%E5%B3%B6%E5%B8%82&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 4090174,
+     "osm_key": "place",
+     "osm_value": "city",
+     "type": "city",
+     "name": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "countrycode": "JP",
+     "extra": {
+      "admin_level": "7"
+     },
+     "extent": [
+      132.600443,
+      34.624073,
+      132.920871,
+      34.2509924
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7416231,
+      34.4272126
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 1423638359,
+     "osm_key": "tourism",
+     "osm_value": "museum",
+     "type": "house",
+     "name": "東広島市立美術館",
+     "street": "馬木八本松線",
+     "locality": "八本松町飯田",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "539-0199",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.693263,
+      34.439689
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 438541896,
+     "osm_key": "amenity",
+     "osm_value": "school",
+     "type": "house",
+     "name": "東広島市立高屋中学校",
+     "street": "東広島本郷忠海線",
+     "locality": "高屋町中島",
+     "district": "寺野前",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-2103",
+     "countrycode": "JP",
+     "extent": [
+      132.7897926,
+      34.4433226,
+      132.7914003,
+      34.4408818
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7906562,
+      34.4420721
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 1423633138,
+     "osm_key": "amenity",
+     "osm_value": "school",
+     "type": "house",
+     "name": "東広島市立川上小学校",
+     "street": "造賀八本松線",
+     "locality": "八本松飯田六丁目",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0142",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.703401,
+      34.455521
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 1423633728,
+     "osm_key": "amenity",
+     "osm_value": "school",
+     "type": "house",
+     "name": "東広島市立磯松中学校",
+     "street": "東広島向原線",
+     "locality": "八本松飯田二丁目",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0142",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.713678,
+      34.456104
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E8%A5%BF%E6%9D%A1%E7%94%BA+%E5%BE%A1%E5%9C%92%E5%AE%87&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 267304212,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 1911008691,
+   "lat": "34.4037794",
+   "lon": "132.7444777",
+   "category": "place",
+   "type": "quarter",
+   "place_rank": 20,
+   "importance": 0.13338945830472265,
+   "addresstype": "quarter",
+   "name": "西条町御薗宇",
+   "display_name": "西条町御薗宇, 長者, 東広島市, 広島県, 739-0024, 日本",
+   "address": {
+    "quarter": "西条町御薗宇",
+    "hamlet": "長者",
+    "city": "東広島市",
+    "province": "広島県",
+    "ISO3166-2-lvl4": "JP-34",
+    "postcode": "739-0024",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "34.3937794",
+    "34.4137794",
+    "132.7344777",
+    "132.7544777"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E8%A5%BF%E6%9D%A1%E7%94%BA+%E5%BE%A1%E5%9C%92%E5%AE%87&limit=5": {
+  "type": "FeatureCollection",
+  "features": []
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E3%81%B3%E3%81%A3%E3%81%8F%E3%82%8A%E3%83%89%E3%83%B3%E3%82%AD%E3%83%BC+%E6%9D%B1%E5%BA%83%E5%B3%B6%E5%B8%82+%E5%BE%A1%E8%96%97%E5%AE%87&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 267887490,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 607079684,
+   "lat": "34.4084285",
+   "lon": "132.7509938",
+   "category": "amenity",
+   "type": "restaurant",
+   "place_rank": 30,
+   "importance": 5.612497138928843e-05,
+   "addresstype": "amenity",
+   "name": "びっくりドンキー",
+   "display_name": "びっくりドンキー, 国道375号, 西条御条町, 円城寺団地, 東広島市, 広島県, 739-0024, 日本",
+   "address": {
+    "amenity": "びっくりドンキー",
+    "road": "国道375号",
+    "quarter": "西条御条町",
+    "hamlet": "円城寺団地",
+    "city": "東広島市",
+    "province": "広島県",
+    "ISO3166-2-lvl4": "JP-34",
+    "postcode": "739-0024",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "34.4083514",
+    "34.4085056",
+    "132.7508826",
+    "132.7511050"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E3%81%B3%E3%81%A3%E3%81%8F%E3%82%8A%E3%83%89%E3%83%B3%E3%82%AD%E3%83%BC+%E6%9D%B1%E5%BA%83%E5%B3%B6%E5%B8%82+%E5%BE%A1%E8%96%97%E5%AE%87&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 607079684,
+     "osm_key": "amenity",
+     "osm_value": "restaurant",
+     "type": "house",
+     "name": "びっくりドンキー",
+     "street": "国道375号",
+     "locality": "西条御条町",
+     "district": "円城寺団地",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0024",
+     "countrycode": "JP",
+     "extent": [
+      132.7508826,
+      34.4085056,
+      132.751105,
+      34.4083514
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7509938,
+      34.4084285
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 9412087101,
+     "osm_key": "highway",
+     "osm_value": "bus_stop",
+     "type": "house",
+     "name": "御薗宇",
+     "street": "国道375号",
+     "locality": "西条町御薗宇",
+     "district": "長者",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0024",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7396329,
+      34.404624
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 268215412,
+     "osm_key": "highway",
+     "osm_value": "traffic_signals",
+     "type": "house",
+     "name": "御薗宇",
+     "street": "国道375号",
+     "locality": "西条町御薗宇",
+     "district": "長者",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0024",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7494323,
+      34.4050865
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 607069556,
+     "osm_key": "amenity",
+     "osm_value": "social_facility",
+     "type": "house",
+     "name": "こもれびの家 御薗宇",
+     "street": "西条中央巡回線",
+     "locality": "西条大坪町",
+     "district": "円城寺団地",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0024",
+     "countrycode": "JP",
+     "extent": [
+      132.7536471,
+      34.416494,
+      132.7540517,
+      34.4162349
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7538484,
+      34.4163688
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 268215409,
+     "osm_key": "highway",
+     "osm_value": "traffic_signals",
+     "type": "house",
+     "name": "御薗宇(北)",
+     "street": "国道375号",
+     "locality": "西条町御薗宇",
+     "district": "長者",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0024",
+     "countrycode": "JP"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7503809,
+      34.4072237
+     ]
+    }
+   }
+  ]
+ },
+ "GET https://nominatim.openstreetmap.org/search?q=%E3%81%B3%E3%81%A3%E3%81%8F%E3%82%8A%E3%83%89%E3%83%B3%E3%82%AD%E3%83%BC+%E6%9D%B1%E5%BA%83%E5%B3%B6%E5%B8%82&format=jsonv2&limit=5&addressdetails=1": [
+  {
+   "place_id": 265411059,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 607079684,
+   "lat": "34.4084285",
+   "lon": "132.7509938",
+   "category": "amenity",
+   "type": "restaurant",
+   "place_rank": 30,
+   "importance": 5.612497138928843e-05,
+   "addresstype": "amenity",
+   "name": "びっくりドンキー",
+   "display_name": "びっくりドンキー, 国道375号, 西条御条町, 円城寺団地, 東広島市, 広島県, 739-0024, 日本",
+   "address": {
+    "amenity": "びっくりドンキー",
+    "road": "国道375号",
+    "quarter": "西条御条町",
+    "hamlet": "円城寺団地",
+    "city": "東広島市",
+    "province": "広島県",
+    "ISO3166-2-lvl4": "JP-34",
+    "postcode": "739-0024",
+    "country": "日本",
+    "country_code": "jp"
+   },
+   "boundingbox": [
+    "34.4083514",
+    "34.4085056",
+    "132.7508826",
+    "132.7511050"
+   ]
+  }
+ ],
+ "GET https://photon.komoot.io/api/?q=%E3%81%B3%E3%81%A3%E3%81%8F%E3%82%8A%E3%83%89%E3%83%B3%E3%82%AD%E3%83%BC+%E6%9D%B1%E5%BA%83%E5%B3%B6%E5%B8%82&limit=5": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "W",
+     "osm_id": 607079684,
+     "osm_key": "amenity",
+     "osm_value": "restaurant",
+     "type": "house",
+     "name": "びっくりドンキー",
+     "street": "国道375号",
+     "locality": "西条御条町",
+     "district": "円城寺団地",
+     "city": "東広島市",
+     "state": "広島県",
+     "country": "日本",
+     "postcode": "739-0024",
+     "countrycode": "JP",
+     "extent": [
+      132.7508826,
+      34.4085056,
+      132.751105,
+      34.4083514
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      132.7509938,
+      34.4084285
+     ]
+    }
+   }
+  ]
+ }
+}
