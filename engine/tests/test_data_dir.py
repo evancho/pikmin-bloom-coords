@@ -68,6 +68,25 @@ def test_env_value_with_quotes_and_blank_values(tmp_path, monkeypatch):
     assert load_settings(home=tmp_path / "home").data_dir is None
 
 
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://1drv.ms/f/c/0123456789abcdef/SomeShareToken",
+        "https://onedrive.live.com/?id=ABC",
+        "file:///D:/OneDrive/bloom-coords",
+    ],
+)
+def test_share_links_are_refused_with_sync_path_hint(tmp_path, monkeypatch, url):
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(DataDirError) as err:
+        load_settings(home=_home(tmp_path), data_dir=url)
+    assert "同步" in str(err.value)
+    monkeypatch.setenv("BLOOM_DATA_DIR", url)
+    with pytest.raises(DataDirError):
+        load_settings(home=tmp_path / "home")
+    assert not any(p.name.endswith(":") for p in tmp_path.iterdir())
+
+
 def test_local_file_can_override_other_settings(tmp_path):
     home = _home(tmp_path, "data_dir = ''\n[vision]\nmodel = 'local-vl'\n")
     s = load_settings(home=home)

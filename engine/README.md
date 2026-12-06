@@ -97,6 +97,20 @@ Windows 路徑請用**單引號**（裡面的 `\` 不用跳脫），或把 `\` �
 TOML 格式錯誤，程式會提醒你改用單引號。`config.local.toml` 也可以覆蓋 `config.toml` 的其他設定，
 例如 `[vision]` 的 `model`。
 
+### 別人分享的 OneDrive 資料夾
+
+`--data-dir` 要給電腦上的路徑，不能給 `https://1drv.ms/...` 這類分享連結（會直接報錯）。
+別人分享給你的資料夾，先在 OneDrive 網頁按「新增捷徑到我的檔案」，電腦上的 OneDrive 資料夾
+就會出現它，再用那個路徑，例如 `D:\OneDrive\<捷徑名稱>\bloom-coords`。
+
+對方要給你「可以編輯」的權限才寫得進去。只有檢視權限時，電腦上寫檔看起來成功，
+但 OneDrive 會顯示同步錯誤、網頁上看不到新檔案。可以這樣確認：
+
+```powershell
+uv run bloom-coords eval --dir tests\fixtures\ocr-cases
+# 然後到 OneDrive 網頁看資料夾裡有沒有出現 cache.sqlite，工作列的 OneDrive 圖示沒有紅色叉叉
+```
+
 ### 資料夾裡有什麼
 
 | 路徑 | 內容 |

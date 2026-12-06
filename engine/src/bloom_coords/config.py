@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import re
 import tomllib
 from pathlib import Path
 from typing import Any
@@ -145,10 +146,21 @@ def _protected_root() -> Path | None:
     return root.parent if (root.parent / ".git").exists() else root
 
 
-def _clean_path(value: str | os.PathLike[str], base: Path) -> Path | None:
+_URL = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*://")
+
+
+def _clean_path(value: str | os.PathLike[str], base: Path, source: str) -> Path | None:
     text = os.path.expandvars(str(value)).strip().strip('"').strip("'").strip()
     if not text:
         return None
+    if _URL.match(text):
+        raise DataDirError(
+            f"資料夾（來自 {source}）是網址：{text}\n"
+            "分享連結（例如 1drv.ms）不能直接當資料夾用，請改用它在電腦上同步後的路徑，"
+            "例如 OneDrive 資料夾裡對應的 D:\\...\\bloom-coords。\n"
+            "還沒同步的話：在 OneDrive 網頁打開這個分享資料夾，按「新增捷徑到我的檔案」，"
+            "電腦上的 OneDrive 資料夾就會出現它。"
+        )
     path = Path(text).expanduser()
     return path if path.is_absolute() else (base / path).absolute()
 
@@ -232,7 +244,7 @@ def load_settings(
         (os.environ.get("BLOOM_DATA_DIR"), "BLOOM_DATA_DIR", Path.cwd()),
         (local_data_dir, str(local_path), home),
     ):
-        if value is not None and (resolved := _clean_path(value, base)) is not None:
+        if value is not None and (resolved := _clean_path(value, base, src)) is not None:
             source = src
             break
     if resolved is not None and source is not None:
