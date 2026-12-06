@@ -11,10 +11,18 @@ import httpx
 
 from . import doctor as doctor_mod
 from .config import ConfigError, Settings, load_settings
-from .evaluate import evaluate_dir, report_dict, report_text
+from .evaluate import (
+    evaluate_dir,
+    load_previous_report,
+    report_dict,
+    report_text,
+    save_report,
+)
 from .examples import upsert_example
+from .landmarks import Landmark, upsert_landmark
 from .pipeline import Engine, load_run, output_json, run_record_path, write_run_record
 from .screenshots import rename_screenshots
+from .text import country_code
 from .vision import VisionError
 
 
@@ -61,6 +69,17 @@ def _parser() -> argparse.ArgumentParser:
     ev.add_argument("--json", action="store_true", help="以 JSON 輸出報表")
     ev.add_argument("--no-terrain", action="store_true", help="不查 Overpass 地形")
     ev.add_argument("--save-runs", action="store_true", help="有圖片的項目也存 run 紀錄")
+    ev.add_argument(
+        "--baseline",
+        type=Path,
+        default=None,
+        help="上一版 eval JSON，用來比較命中率（預設讀資料夾裡的 eval/latest.json）",
+    )
+    ev.add_argument(
+        "--save-report",
+        action="store_true",
+        help="把這次報表存到資料夾的 eval/latest.json（並留一份帶時間戳的副本）",
+    )
 
     dr = sub.add_parser("doctor", help="檢查視覺模型連線：有沒有走代理、耗時、HTTP 狀態碼")
     dr.add_argument(
@@ -179,14 +198,57 @@ def cmd_feedback(args) -> int:
         except OSError as exc:
             warnings.append(f"run 紀錄的圖片路徑更新失敗：{exc}")
 
+    reads = ocr.get("reads") or []
+    first_read = reads[0] if reads else {}
+    name_en = first_read.get("name_en") or ""
+    aliases = [
+        a
+        for a in [
+            *(variants[1:] if len(variants) > 1 else []),
+            name_en,
+            *(
+                c.get("name_original") or c.get("name_en")
+                for r in reads
+                for c in (r.get("candidates") or [])
+            ),
+        ]
+        if a and a != name
+    ]
+    # Dedupe aliases while keeping order.
+    seen_aliases: set[str] = set()
+    uniq_aliases: list[str] = []
+    for a in aliases:
+        if a not in seen_aliases:
+            seen_aliases.add(a)
+            uniq_aliases.append(str(a))
+    country = best.get("country")
+    cc = country_code(str(country) if country else None) or ""
+    locality = []
+    for r in reads:
+        locality.extend(r.get("locality_hints") or [])
+    if ocr.get("map"):
+        locality.extend((ocr["map"] or {}).get("locality_hints") or [])
+    place_type = next(
+        (
+            r.get("place_type")
+            for r in reads
+            if r.get("place_type") and r.get("place_type") != "other"
+        ),
+        "",
+    )
     row: dict[str, Any] = {
         "run_id": args.run_id,
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "name": name,
         "name_raw": variants[0] if variants else "",
+        "name_en": name_en,
         "lat": round(lat, 6),
         "lon": round(lon, 6),
-        "country": best.get("country"),
+        "country": country,
+        "country_code": cc,
+        "place_type": place_type or "",
+        "locality_hints": list(dict.fromkeys(str(h) for h in locality if h)),
+        "language": first_read.get("language_guess") or "",
         "source": source,
         "image": (run.get("input") or {}).get("image"),
         "saved_images": outcome.saved_images,
@@ -196,10 +258,35 @@ def cmd_feedback(args) -> int:
     except OSError as exc:
         return _fail(args.json, f"寫入 {settings.examples_path} 失敗：{exc}")
 
+    landmark = None
+    if settings.learning.landmarks:
+        try:
+            landmark = upsert_landmark(
+                settings.landmarks_path,
+                Landmark(
+                    name=str(name),
+                    lat=lat,
+                    lon=lon,
+                    aliases=uniq_aliases,
+                    name_raw=str(row["name_raw"]),
+                    name_en=str(name_en or ""),
+                    country=str(country or ""),
+                    country_code=cc,
+                    place_type=str(place_type or ""),
+                    locality_hints=list(row["locality_hints"]),
+                    run_ids=[args.run_id],
+                    confirmations=1,
+                    updated_at=row["created_at"],
+                ),
+            )
+        except OSError as exc:
+            warnings.append(f"寫入地標庫失敗：{exc}")
+
     if args.json:
         out = {
             "run_id": args.run_id,
             "example": row,
+            "landmark": landmark.to_row() if landmark else None,
             "saved_images": outcome.saved_images,
             "renamed": outcome.renamed,
             "warnings": warnings,
@@ -207,6 +294,8 @@ def cmd_feedback(args) -> int:
         print(json.dumps(out, ensure_ascii=False, indent=2))
     else:
         print(f"已寫入 {settings.examples_path}：{name} {lat:.5f}, {lon:.5f}")
+        if landmark is not None:
+            print(f"已寫入地標庫 {settings.landmarks_path}：{landmark.name}")
         for r in outcome.renamed:
             print(f"已改檔名：{Path(r['from']).name} → {Path(r['to']).name}")
         for w in warnings:
@@ -221,15 +310,27 @@ def cmd_eval(args) -> int:
         return _fail(args.json, str(exc))
     if not args.dir.is_dir():
         return _fail(args.json, f"找不到資料夾：{args.dir}")
+    baseline_path = args.baseline
+    if baseline_path is None and settings.data_dir is not None:
+        baseline_path = settings.eval_dir / "latest.json"
+    previous = load_previous_report(baseline_path) if baseline_path else None
     engine = Engine(settings)
     try:
         rows = evaluate_dir(engine, args.dir, save_runs=args.save_runs)
     finally:
         engine.close()
+    report = report_dict(rows, previous)
+    if args.save_report and settings.data_dir is not None:
+        try:
+            save_report(settings.eval_dir / "latest.json", report)
+            stamp = datetime.now(UTC).strftime("%Y%m%d-%H%M%S")
+            save_report(settings.eval_dir / f"{stamp}.json", report)
+        except OSError as exc:
+            return _fail(args.json, f"寫入 eval 報表失敗：{exc}")
     if args.json:
-        print(json.dumps(report_dict(rows), ensure_ascii=False, indent=2))
+        print(json.dumps(report, ensure_ascii=False, indent=2))
     else:
-        print(report_text(rows))
+        print(report_text(rows, previous))
     return 0
 
 

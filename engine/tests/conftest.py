@@ -99,7 +99,26 @@ class Router(httpx.BaseTransport):
         return self.fallback.handle_request(request)
 
 
-def make_engine(settings: Settings, transport: httpx.BaseTransport) -> Engine:
+def make_engine(
+    settings: Settings,
+    transport: httpx.BaseTransport,
+    *,
+    keep_new_providers: bool = False,
+) -> Engine:
+    """Build an Engine whose HTTP goes through `transport`.
+
+    By default the new Wikidata / Wikipedia / map-label Overpass / countrycodes
+    paths are switched off so recorded Nominatim+Photon fixtures still replay.
+    Pass keep_new_providers=True when the test mocks those endpoints itself.
+    """
+    if not keep_new_providers:
+        settings.geocode.country_filter = False
+        settings.wiki.wikidata = False
+        settings.wiki.geosearch = False
+        settings.mapcheck.enabled = False
+    # Recorded / stubbed vision replies are written for the two classic passes.
+    settings.vision.double_read = False
+    settings.vision.title_zoom_pass = False
     client = httpx.Client(transport=transport)
     return Engine(settings, client=client, sleep=lambda _s: None, llm_transport=transport)
 

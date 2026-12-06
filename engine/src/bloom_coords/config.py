@@ -17,7 +17,9 @@ class Weights(BaseModel):
     map: float = 0.15
     terrain: float = 0.05
     agreement: float = 0.15
+    map_names: float = 0.15
     examples: float = 0.10
+    landmark: float = 0.35
 
 
 class ScoringConfig(BaseModel):
@@ -28,6 +30,35 @@ class ScoringConfig(BaseModel):
     map_decay_km: float = 10.0
     example_same_place_km: float = 2.0
     example_same_region_km: float = 50.0
+    single_read_name_factor: float = 0.9
+
+
+class LearningConfig(BaseModel):
+    landmarks: bool = True
+    landmark_min_similarity: float = 85.0
+    landmark_radius_km: float = 1.0
+    fewshot: int = 4
+
+
+class WikiConfig(BaseModel):
+    wikidata: bool = True
+    wikidata_url: str = "https://www.wikidata.org/w/api.php"
+    wikipedia_url: str = "https://{lang}.wikipedia.org/w/api.php"
+    geosearch: bool = True
+    geosearch_radius_m: int = 2000
+    geosearch_top_clusters: int = 3
+    max_names: int = 2
+    results_per_query: int = 5
+    min_interval_s: float = 0.5
+    timeout_s: float = 20.0
+
+
+class MapCheckConfig(BaseModel):
+    enabled: bool = True
+    radius_m: int = 2000
+    top_clusters: int = 5
+    max_labels: int = 12
+    timeout_s: float = 60.0
 
 
 class GeocodeConfig(BaseModel):
@@ -38,6 +69,8 @@ class GeocodeConfig(BaseModel):
     max_queries: int = 12
     results_per_query: int = 5
     map_anchor_labels: int = 3
+    country_filter: bool = True
+    country_filter_min_confidence: float = 0.6
     cache_days: float = 30
     cache_busy_timeout_s: float = 5.0
     cache_retries: int = 3
@@ -61,7 +94,12 @@ class VisionConfig(BaseModel):
     retries: int = 3
     retry_backoff_s: float = 1.0
     temperature: float = 0.0
+    double_read: bool = True
+    second_temperature: float = 0.7
     caption_crop_second_pass: bool = True
+    title_zoom_pass: bool = True
+    title_zoom: float = 2.0
+    zoom_max_long_edge: int = 2400
     json_mode: bool = True
 
 
@@ -94,6 +132,9 @@ class Settings(BaseModel):
     geocode: GeocodeConfig = GeocodeConfig()
     terrain: TerrainConfig = TerrainConfig()
     vision: VisionConfig = VisionConfig()
+    learning: LearningConfig = LearningConfig()
+    wiki: WikiConfig = WikiConfig()
+    mapcheck: MapCheckConfig = MapCheckConfig()
 
     def require_data_dir(self) -> Path:
         if self.data_dir is None:
@@ -125,6 +166,14 @@ class Settings(BaseModel):
     @property
     def cache_path(self) -> Path:
         return self.require_data_dir() / "cache.sqlite"
+
+    @property
+    def landmarks_path(self) -> Path:
+        return self.require_data_dir() / "landmarks.jsonl"
+
+    @property
+    def eval_dir(self) -> Path:
+        return self.require_data_dir() / "eval"
 
 
 def _engine_root() -> Path | None:

@@ -259,7 +259,7 @@ def test_disagreeing_reads_close_scores_are_uncertain(settings):
             self.hits = hits
             self.errors = []
 
-        def search(self, q):
+        def search(self, q, country_code=None):
             return [h for h in self.hits]
 
     hits = [
@@ -283,7 +283,7 @@ def test_no_candidates_is_uncertain(settings):
     class Empty:
         errors: list = []
 
-        def search(self, q):
+        def search(self, q, country_code=None):
             return []
 
     engine = make_engine(settings, replay("kaldfjord-ocr.json"))

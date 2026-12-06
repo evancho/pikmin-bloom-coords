@@ -17,15 +17,33 @@ from .models import VisionRead
 SCHEMA_TEXT = """Return exactly one JSON object and nothing else (no markdown, no comments):
 {
   "name_raw": string,             // place name exactly as printed
-  "place_type": string or null,   // church, park, station, bridge, lake, castle, shrine,
-                                  // temple, museum, or other
-  "locality_hints": [string],     // town / island / district / region names you can see
-  "country_guess": string or null,  // English country name
+  "name_en": string or null,      // the place's English name, if you know it
+  "script": string or null,       // writing system of name_raw: latin, han, kana, hangul,
+                                  // cyrillic, greek, arabic, thai, ...
   "language_guess": string or null, // ISO 639-1 code of the place name's language
+  "place_type": string or null,   // church, park, station, bridge, lake, island, castle,
+                                  // shrine, temple, museum, mountain, beach, or other
+  "type_confidence": number,      // 0 to 1
+  "country_guess": string or null,  // English country name
+  "country_confidence": number,   // 0 to 1
+  "city_guess": string or null,   // town or city the place is in
+  "locality_hints": [string],     // town / island / district / region names you can see
   "map_labels": [string],         // labels printed on a map (empty for postcards)
   "terrain": [string],            // e.g. coastline, fjord, lake, river, mountains, urban
+  "candidates": [                 // AT LEAST 3 possible identifications, best first
+    {"name_original": string,     // name in the local language / as printed
+     "name_en": string or null,
+     "language": string or null,
+     "country": string or null, "country_confidence": number,
+     "city": string or null,
+     "place_type": string or null, "type_confidence": number,
+     "confidence": number}
+  ],
   "confidence": number            // 0 to 1, how sure you are about name_raw
-}"""
+}
+candidates: the first one is name_raw exactly as printed. Then add the official name in the
+local language if it differs (e.g. "Kaldfjord Church" -> "Kaldfjord kirke" / "Kvaløy kirke"),
+other spellings you are unsure between, and other real places the card could mean."""
 
 SYSTEM_PROMPT = (
     "You read Pikmin Bloom screenshots and answer with a single JSON object only. "
@@ -62,15 +80,55 @@ Step 3. Guess the country and the language of the title.
 
 {SCHEMA_TEXT}"""
 
-MAP_PROMPT = f"""This is a Pikmin Bloom map screenshot (app UI already cropped away).
-- map_labels: every readable place name, road name and water body name printed on the map,
-  copied exactly (keep ø å æ ü é and other special letters).
-- name_raw: the most prominent place label, or "" if there is none.
-- terrain: describe what the map shows, using words like coastline, fjord, lake, river,
-  mountains, island, urban, rural, forest. Blue areas are water.
-- locality_hints: towns or areas you can identify from the labels.
+TITLE_PROMPT = f"""This image is the title line of a Pikmin Bloom postcard caption, zoomed in.
+Copy the title letter by letter into name_raw (keep accents and special letters; do not
+translate). Then fill in what you can tell about the place it names.
 
 {SCHEMA_TEXT}"""
+
+MAP_SCHEMA_TEXT = """Return exactly one JSON object and nothing else (no markdown, no comments):
+{
+  "name_raw": string,             // the most prominent place label, or ""
+  "road_names": [string],         // every readable street / road name
+  "place_names": [string],        // towns, villages, districts, islands, POIs
+  "water_names": [string],        // seas, fjords, bays, lakes, rivers
+  "map_labels": [string],         // any other readable label
+  "terrain": [string],            // coastline, fjord, lake, river, mountains, island,
+                                  // urban, rural, forest
+  "locality_hints": [string],     // towns or areas you can identify from the labels
+  "country_guess": string or null,
+  "language_guess": string or null,
+  "confidence": number
+}"""
+
+MAP_PROMPT = f"""This is a Pikmin Bloom map screenshot (app UI already cropped away).
+Copy every readable label exactly (keep ø å æ ü é and other special letters), sorted into
+road_names, place_names and water_names. Blue areas are water. Do not invent labels.
+
+{MAP_SCHEMA_TEXT}"""
+
+
+def fewshot_block(rows: list[dict[str, Any]]) -> str:
+    """Confirmed earlier cards, shown to the model as worked examples."""
+    lines: list[str] = []
+    for row in rows:
+        caption = str(row.get("name_raw") or "").strip()
+        answer = str(row.get("name") or "").strip()
+        if not caption or not answer:
+            continue
+        hints = [str(h) for h in row.get("locality_hints") or [] if h]
+        where = ", ".join(x for x in (row.get("place_type"), row.get("country")) if x)
+        line = f'- caption "{caption}"'
+        if hints:
+            line += f" (locality: {', '.join(hints[:2])})"
+        line += f" -> {answer}" + (f" ({where})" if where else "")
+        lines.append(line)
+    if not lines:
+        return ""
+    return (
+        "\n\nEarlier cards whose places were confirmed (they show how captions map to real "
+        "places; this card is a different card, so only use them as guidance):\n" + "\n".join(lines)
+    )
 
 
 RETRY_STATUSES = frozenset({502, 503, 504})
@@ -235,12 +293,12 @@ class VisionClient:
             raise VisionError(f"{self.base_url}/models 沒有列出任何模型", dict(self.last_call))
         return self._model
 
-    def _chat(self, messages: list[dict[str, Any]]) -> str:
+    def _chat(self, messages: list[dict[str, Any]], temperature: float | None = None) -> str:
         body: dict[str, Any] = {
             "model": self.model(),
             "messages": messages,
-            "temperature": self.config.temperature,
-            "max_tokens": 800,
+            "temperature": self.config.temperature if temperature is None else temperature,
+            "max_tokens": 1200,
         }
         if self._json_mode:
             body["response_format"] = {"type": "json_object"}
@@ -272,7 +330,14 @@ class VisionClient:
             ]
         )
 
-    def read(self, prompt: str, image_data_url: str, require_name: bool = True) -> VisionRead:
+    def read(
+        self,
+        prompt: str,
+        image_data_url: str,
+        require_name: bool = True,
+        temperature: float | None = None,
+        source: str | None = None,
+    ) -> VisionRead:
         messages: list[dict[str, Any]] = [
             {"role": "system", "content": SYSTEM_PROMPT},
             {
@@ -285,11 +350,12 @@ class VisionClient:
         ]
         last_error = ""
         for attempt in range(2):
-            content = self._chat(messages)
+            content = self._chat(messages, temperature)
             try:
                 read = VisionRead.model_validate(extract_json(content))
                 if require_name and not read.name_raw:
                     raise ValueError("name_raw is empty")
+                read.source = source
                 return read
             except (json.JSONDecodeError, ValidationError, ValueError, TypeError) as exc:
                 last_error = str(exc).splitlines()[0]
