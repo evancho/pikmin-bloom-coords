@@ -6,15 +6,15 @@
 流程：
 
 1. **讀圖**：把明信片（和選填的地圖截圖）縮到長邊 1600px，送給本機的 OpenAI 相容視覺模型。
-   明信片用兩種不同的提示各讀一次（第二次只看紫色字幕卡的裁切），原樣抄下地名，保留 ø å æ ü é 等字母、不翻譯；
-   地圖截圖讀出上面的地名標籤和地形。模型只回 JSON，用 pydantic 驗證，格式錯會再要求一次。
-2. **組查詢字串**：原名、去掉類型字的名稱、當地語言的類型字（例如 church → 挪威文 kirke）、
-   加上明信片地區和地圖地名的組合，去重後最多 12 個。
-3. **查座標**：Nominatim（每秒最多 1 次）＋ Photon，每個查詢取前 5 筆，結果存在 SQLite 快取 30 天。
-4. **評分**：名稱相似度、OSM 類型、國家、明信片地區、離地圖地名的距離、地形（Overpass 查 2 公里內海岸線等）、
-   幾個來源落在 2 公里內，加權後以 2 公里分群排名；`examples.jsonl` 裡回報過的正確答案會加分。
-5. **輸出與存檔**：主答案、兩個備選、信心分數和理由；截圖複製到資料夾的 `images\`，
-   用辨識出的地標命名；每次執行都存一份紀錄到 `runs\<run_id>.json`。
+   整張、說明框裁切、標題放大、第二溫度各讀一次；地圖截圖分開讀出路名／地名／水體。
+   有 `examples.jsonl` 時會塞幾筆相似的已確認案例當 few-shot。模型只回 JSON。
+2. **本機地標庫**：用讀到的名稱模糊比對 `landmarks.jsonl`，命中就直接當候選並大幅加分。
+3. **組查詢字串**：原名、英文名、候選人名、當地語言類型字、地區／地圖地名組合，最多 12 個。
+4. **查座標**：Nominatim＋Photon（可用讀圖國家限制範圍）＋ Wikidata；全部走 `cache.sqlite`。
+5. **評分**：名稱、類型、國家、地區、地圖距離、地圖標籤 Overpass 交叉驗證、地形、來源一致、
+   地標庫、回報範例；Wikipedia geosearch 命中再小幅加分。以 2 公里分群排名。
+6. **輸出與存檔**：主答案、兩個備選、信心和理由；截圖存到 `images\`；`feedback` 同時更新
+   `examples.jsonl` 和 `landmarks.jsonl`。
 
 所有執行時產生的資料（截圖、回報、紀錄、快取）都放在 **repo 外面** 你指定的資料夾，
 不會進 git，也不會出現在 GitHub 上。
@@ -121,9 +121,11 @@ uv run bloom-coords eval --dir tests\fixtures\ocr-cases
 | 路徑 | 內容 |
 | --- | --- |
 | `images\` | 每次 `run` 自動複製的截圖，用地標命名（規則見下一節） |
-| `examples.jsonl` | `feedback` 回報的正確答案；之後名稱相近或同一區的明信片會加分 |
+| `examples.jsonl` | `feedback` 回報的正確答案；之後名稱相近或同一區的明信片會加分，也會挑幾筆當視覺模型 few-shot |
+| `landmarks.jsonl` | 本機地標庫（名稱、別名、原文名、國家、座標）；`run` 時模糊比對命中就大幅加分 |
 | `runs\<run_id>.json` | 每次執行的完整結果（含存檔路徑和除錯用的分群資訊），`feedback` 靠它找回那次結果 |
-| `cache.sqlite` | Nominatim／Photon／Overpass 回應快取（30 天），刪掉也沒關係，只是下次會比較慢 |
+| `cache.sqlite` | Nominatim／Photon／Wikidata／Wikipedia／Overpass 回應快取（30 天），刪掉也沒關係，只是下次會比較慢 |
+| `eval\` | `eval --save-report` 留下的命中率報表（`latest.json` 與帶時間戳的副本） |
 
 ### OneDrive 注意事項
 
@@ -192,6 +194,19 @@ uv run bloom-coords eval --dir tests\fixtures\ocr-cases
 
 連不上、或想確認有沒有被代理擋住，先跑 `doctor`（見下面「指令」）。
 
+### 讀圖怎麼提高準確率
+
+每次明信片最多會讀四次（都能關）：
+
+1. 整張圖（溫度 `temperature`，預設 0）
+2. 紫色說明框裁切（`caption_crop_second_pass`）
+3. 同一張圖再用第二個溫度讀一次（`double_read`、`second_temperature`，預設 0.7）
+4. 自動裁出標題文字區、放大 2 倍再讀（`title_zoom_pass`、`title_zoom`）
+
+模型要回：地標原文名、英文名、文字系統／語言、國家／城市、景觀類型，每項附信心分數，
+並至少給 3 個 `candidates`。兩次以上都出現的名稱會加分。若資料夾裡有 `examples.jsonl`，
+會挑 3～5 筆相似的已確認案例塞進 prompt（`[learning].fewshot`）。
+
 ## 環境變數
 
 除了 `BLOOM_DATA_DIR`（沒設時改用 `--data-dir` 或 `config.local.toml`）以外都是選填，沒設就用 `config.toml` 的值。
@@ -259,12 +274,18 @@ uv run bloom-coords feedback --run-id 20261206-135027-ffab9f --lat 69.6806 --lon
 
 ```powershell
 uv run bloom-coords eval --dir tests\fixtures
-uv run bloom-coords eval --dir tests\fixtures --json
+uv run bloom-coords eval --dir tests\fixtures --json --save-report
+uv run bloom-coords eval --dir tests\fixtures --baseline D:\OneDrive\bloom-coords\eval\latest.json
 ```
 
-主答案離正確座標 1 公里內算命中。報表會列出每張圖的結果、距離、信心，沒命中的會寫原因
-（讀圖失敗、沒有候選、正確答案在第幾名、主答案差幾公里等）。`eval` 會用資料夾裡的快取，
-但不會把測試圖片存進 `images\`。
+- 命中率分兩種：主答案離正確座標 **1 公里內**、**10 公里內**。
+- 每題列出前 3 名（名稱、距離、信心）。
+- `--save-report`：把報表存到資料夾的 `eval\latest.json`（另存一份帶時間戳）。
+- `--baseline`：和上一版 JSON 比較，顯示 Δ hits、新命中／新失手；沒給時若資料夾裡有
+  `eval\latest.json` 會自動拿來比。
+- 測試集請放 OCR 手抄案例（`tests\fixtures\ocr-cases`）和已確認的案例（可把
+  `examples.jsonl`／`landmarks.jsonl` 對應的 JSON 放進評估資料夾）。
+- `eval` 會用資料夾裡的快取，但不會把測試圖片存進 `images\`。
 
 ### doctor：檢查視覺模型連線
 
@@ -450,14 +471,30 @@ run_id：20261206-135027-ffab9f
 
 權重、門檻、API 網址都在這裡，改完不用重裝（只想在自己電腦上改的，寫在 `config.local.toml`）。主要幾項：
 
-- `[weights]`：各項評分的權重（名稱、類型、國家、明信片地區、地圖距離、地形、來源一致、回報範例）。
-  加權平均時，不適用的項目（例如沒有地圖截圖時的地圖距離）會自動略過，不會拉低分數。
+- `[weights]`：各項評分的權重。加權平均時，不適用的項目會自動略過，不會拉低分數。
+
+  | 權重 | 預設 | 何時有分數 |
+  | --- | --- | --- |
+  | `name` | 0.25 | 名稱相似度 |
+  | `type` | 0.10 | OSM／Wikidata 類型是否符合明信片類型 |
+  | `country` | 0.10 | 國家是否符合讀圖猜測 |
+  | `locality` | 0.20 | 地址是否含明信片／地圖讀到的地區 |
+  | `map` | 0.15 | 離地圖截圖上的地名多近 |
+  | `map_names` | 0.15 | 地圖標籤在候選 2 公里內 OSM 命中比例（沒有 `--map` 時略過） |
+  | `terrain` | 0.05 | Overpass 地形（可關） |
+  | `agreement` | 0.15 | 2 公里內有幾個來源／查詢字串的結果 |
+  | `examples` | 0.10 | `examples.jsonl` 有相近地名或同一區時的**額外加分**（加在平均之後） |
+  | `landmark` | 0.35 | 命中本機地標庫時的特徵（沒命中時略過，不會拉低其他項） |
+
 - `[scoring]`：分群半徑（2 公里）、兩次讀圖不一致時的信心折扣、`uncertain_threshold`（0.6）等。
-- `[geocode]`：Nominatim／Photon 網址、User-Agent、每秒請求上限、查詢數上限、快取天數、
-  快取被鎖住時的等待秒數和重試次數。
+- `[geocode]`：Nominatim／Photon 網址、User-Agent、每秒請求上限、查詢數上限、
+  `country_filter`（用讀圖國家限制搜尋範圍）、快取天數與鎖住時的重試。
+- `[wiki]`：要不要查 Wikidata（`wbsearchentities` + 座標 P625）和 Wikipedia geosearch、
+  速率限制。地標類（教堂、橋、湖…）優先於聚落。
+- `[mapcheck]`：用地圖截圖的路名／地名／水體，查候選附近 OSM 有沒有同名。
+- `[learning]`：地標庫模糊比對門檻、few-shot 筆數。
 - `[terrain]`：要不要查 Overpass、搜尋半徑、只查前幾群、逾時。
-- `[vision]`：模型網址、模型 id、縮圖長邊、逾時、重試次數和間隔（`retries`、`retry_backoff_s`）、
-  要不要做字幕卡裁切的第二次讀圖。
+- `[vision]`：模型網址、模型 id、縮圖長邊、逾時、重試、雙溫度、標題放大讀圖。
 
 信心分數 = 評分總分 × 讀圖把握度修正 × 與第二名的差距修正，範圍 0–1。
 

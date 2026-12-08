@@ -12,7 +12,9 @@ locality = 0.20    # 地址是否含明信片／地圖讀到的地區（Kvaløya
 map = 0.15         # 離地圖截圖上的地名多近
 terrain = 0.05     # 地形是否吻合（Overpass，可關）
 agreement = 0.15   # 2 公里內有幾個來源／查詢字串的結果
+map_names = 0.15   # 地圖截圖標籤在候選附近 OSM 命中比例（沒有 --map 時略過）
 examples = 0.10    # examples.jsonl 有相似地名或同一地區時的額外加分（加在平均之後）
+landmark = 0.35    # 命中本機地標庫（landmarks.jsonl）時的加權特徵
 
 [scoring]
 cluster_radius_km = 2.0
@@ -26,6 +28,8 @@ map_decay_km = 10.0
 # 範例加分：同一地點（km）與同一地區（km）的距離
 example_same_place_km = 2.0
 example_same_region_km = 50.0
+# 只有一次讀圖成功時，讀圖把握度再乘這個值。
+single_read_name_factor = 0.9
 
 [geocode]
 nominatim_url = "https://nominatim.openstreetmap.org"
@@ -36,6 +40,9 @@ max_queries = 12
 results_per_query = 5
 # 另外查地圖上的地名當作位置錨點，最多幾個。
 map_anchor_labels = 3
+# 讀圖國家把握度夠高時，用 countrycodes 限制 Nominatim／Photon 搜尋範圍。
+country_filter = true
+country_filter_min_confidence = 0.6
 cache_days = 30
 # 快取放在 OneDrive 等同步資料夾時可能暫時被鎖住：每次等幾秒、重試幾次，
 # 還是不行就這次略過快取直接查，不會讓指令失敗。
@@ -62,7 +69,39 @@ timeout_s = 180.0
 retries = 3
 retry_backoff_s = 1.0
 temperature = 0.0
+# 同一張圖再用第二個溫度讀一次；兩次都出現的候選會加分。
+double_read = true
+second_temperature = 0.7
 # 第二次讀圖改送裁切後的紫色說明框（找不到說明框時送整張）。
 caption_crop_second_pass = true
+# 裁出標題文字區、放大後再讀一次。
+title_zoom_pass = true
+title_zoom = 2.0
+zoom_max_long_edge = 2400
 # 送 response_format={"type":"json_object"}；伺服器不支援時會自動改成不送。
 json_mode = true
+
+[learning]
+# feedback 確認後寫進 landmarks.jsonl；run 時模糊比對命中就大幅加分。
+landmarks = true
+landmark_min_similarity = 85.0
+# 從 examples.jsonl 挑幾筆相似案例塞進視覺模型 prompt（0 = 關閉）。
+fewshot = 4
+
+[wiki]
+wikidata = true
+geosearch = true
+geosearch_radius_m = 2000
+geosearch_top_clusters = 3
+max_names = 2
+results_per_query = 5
+min_interval_s = 0.5
+timeout_s = 20.0
+
+[mapcheck]
+# 用地圖截圖上的路名／地名／水體，查候選座標 2 公里內 OSM 有沒有同名。
+enabled = true
+radius_m = 2000
+top_clusters = 5
+max_labels = 12
+timeout_s = 60.0

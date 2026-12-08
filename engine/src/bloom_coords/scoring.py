@@ -49,6 +49,13 @@ class ScoreContext:
     anchors: list[Anchor] = field(default_factory=list)
     terrain_kinds: list[str] = field(default_factory=list)
     examples: list[Example] = field(default_factory=list)
+    # Landmark library hits keyed by rounded coords → similarity 0..1
+    landmark_hits: dict[tuple[float, float], float] = field(default_factory=dict)
+    road_names: list[str] = field(default_factory=list)
+    place_names: list[str] = field(default_factory=list)
+    water_names: list[str] = field(default_factory=list)
+    # Names that appeared in more than one vision pass (temperature / crop).
+    consensus_names: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -257,15 +264,53 @@ def weighted(features: dict[str, float | None], settings: Settings) -> float:
     return total / weight_sum if weight_sum else 0.0
 
 
+def landmark_feature(c: Candidate, ctx: ScoreContext) -> tuple[float | None, str]:
+    if not ctx.landmark_hits:
+        return None, ""
+    key = (round(c.lat, 5), round(c.lon, 5))
+    # Also accept any hit within the cluster radius of a library entry's coords.
+    best = ctx.landmark_hits.get(key)
+    note = ""
+    if best is None:
+        for (lat, lon), score in ctx.landmark_hits.items():
+            if haversine_km(c.lat, c.lon, lat, lon) <= 0.5:
+                if best is None or score > best:
+                    best = score
+                    note = f"{lat},{lon}"
+    else:
+        note = f"{key[0]},{key[1]}"
+    return best, note
+
+
+def consensus_boost(c: Candidate, ctx: ScoreContext) -> float:
+    """Small bump when the candidate name showed up in more than one vision pass."""
+    if not ctx.consensus_names:
+        return 0.0
+    head = _head(c)
+    for name in ctx.consensus_names:
+        if has_cjk(name) or has_cjk(head):
+            if name.replace(" ", "") and (
+                name.replace(" ", "") in head.replace(" ", "")
+                or head.replace(" ", "") in name.replace(" ", "")
+            ):
+                return 0.05
+        elif fuzz.ratio(norm_key(name), norm_key(head)) >= 85:
+            return 0.05
+    return 0.0
+
+
 def base_features(c: Candidate, ctx: ScoreContext, settings: Settings) -> dict[str, float | None]:
     loc, _ = locality_score(c, ctx)
     mp, _ = map_score(c, ctx, settings.scoring.map_decay_km)
+    lm, _ = landmark_feature(c, ctx)
     return {
         "name": name_feature(c, ctx),
         "type": type_score(c, ctx.type_key),
         "country": country_score(c, ctx.country_code),
         "locality": loc,
         "map": mp,
+        "landmark": lm,
+        "map_names": None,
     }
 
 
@@ -291,43 +336,76 @@ def score_clusters(
     ctx: ScoreContext,
     settings: Settings,
     terrain_fn=None,
+    map_names_fn=None,
+    wiki_fn=None,
 ) -> list[Cluster]:
-    """Fill features/score for each cluster; terrain_fn(lat, lon) -> (score, found)."""
+    """Fill features/score for each cluster.
+
+    Optional callables:
+      terrain_fn(lat, lon) -> (score, found)
+      map_names_fn(lat, lon) -> (score, hits)
+      wiki_fn(lat, lon) -> (score, note)
+    """
     sc = settings.scoring
     for cl in clusters:
         rep = cl.rep
         feats = base_features(rep, ctx, settings)
         _, matched = locality_score(rep, ctx)
         _, map_note = map_score(rep, ctx, sc.map_decay_km)
+        lm_score, lm_note = landmark_feature(rep, ctx)
         n_sources = len(cl.sources)
         feats["agreement"] = min(1.0, (n_sources - 1) / 4)
         feats["terrain"] = None
+        feats["map_names"] = None
         cl.features = feats
         cl.notes = {
             "locality": ", ".join(matched),
             "map": map_note,
             "sources": str(n_sources),
         }
+        if lm_note:
+            cl.notes["landmark"] = f"{lm_score:.2f}|{lm_note}"
         bonus, ex_note = example_bonus(
             rep, ctx, sc.example_same_place_km, sc.example_same_region_km
         )
-        cl.bonus = settings.weights.examples * bonus
+        cl.bonus = settings.weights.examples * bonus + consensus_boost(rep, ctx)
         if ex_note:
             cl.notes["examples"] = ex_note
         cl.score = weighted(feats, settings)
 
     clusters.sort(key=lambda c: -c.total)
-    if terrain_fn is not None and ctx.terrain_kinds:
-        top = clusters[: settings.terrain.top_clusters]
+
+    def _apply_top(fn, key: str, top_n: int, note_key: str) -> None:
+        if fn is None:
+            return
+        top = clusters[:top_n]
         for cl in clusters:
             if cl in top:
-                value, found = terrain_fn(cl.rep.lat, cl.rep.lon)
-                cl.features["terrain"] = value
-                cl.notes["terrain"] = ",".join(found)
-                cl.notes["terrain_checked"] = "1" if value is not None else ""
-            else:
-                cl.features["terrain"] = 0.5
+                value, detail = fn(cl.rep.lat, cl.rep.lon)
+                cl.features[key] = value
+                if isinstance(detail, list):
+                    cl.notes[note_key] = ",".join(detail)
+                elif detail:
+                    cl.notes[note_key] = str(detail)
+                if value is not None:
+                    cl.notes[f"{note_key}_checked"] = "1"
+            elif key == "terrain":
+                cl.features[key] = 0.5
             cl.score = weighted(cl.features, settings)
+        clusters.sort(key=lambda c: -c.total)
+
+    if terrain_fn is not None and ctx.terrain_kinds:
+        _apply_top(terrain_fn, "terrain", settings.terrain.top_clusters, "terrain")
+    if map_names_fn is not None and (ctx.road_names or ctx.place_names or ctx.water_names):
+        _apply_top(map_names_fn, "map_names", settings.mapcheck.top_clusters, "map_names")
+    if wiki_fn is not None:
+        top = clusters[: settings.wiki.geosearch_top_clusters]
+        for cl in top:
+            value, note = wiki_fn(cl.rep.lat, cl.rep.lon)
+            if value:
+                cl.bonus += 0.05 * value
+                if note:
+                    cl.notes["wiki"] = note
         clusters.sort(key=lambda c: -c.total)
     return clusters
 
@@ -387,6 +465,18 @@ def reasons_for(cl: Cluster, ctx: ScoreContext, settings: Settings) -> list[str]
     if cl.notes.get("examples"):
         name, dist = cl.notes["examples"].split("|")
         out.append(f"examples.jsonl 有相近的範例「{name}」（{dist} 公里）")
+    if cl.notes.get("landmark"):
+        score, _ = cl.notes["landmark"].split("|", 1)
+        out.append(f"命中本機地標庫（相似度 {score}）")
+    if f.get("map_names") is not None and cl.notes.get("map_names_checked"):
+        hits = [h for h in cl.notes.get("map_names", "").split(",") if h]
+        if hits:
+            out.append(f"地圖標籤在附近找到 {len(hits)} 個：{'、'.join(hits[:3])}")
+        else:
+            out.append("地圖標籤在附近都沒找到")
+    if cl.notes.get("wiki"):
+        title, dist = cl.notes["wiki"].split("|", 1)
+        out.append(f"附近 Wikipedia「{title}」相符（{dist} m）")
     return out
 
 

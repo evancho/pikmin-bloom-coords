@@ -17,9 +17,18 @@ import httpx
 from . import vision as vision_mod
 from .cache import HttpCache
 from .config import Settings
-from .examples import load_examples
+from .examples import load_example_rows, load_examples, select_fewshot
 from .geocode import Geocoder
-from .images import crop_caption, crop_map_content, load_image, resize_long_edge, to_data_url
+from .images import (
+    crop_caption,
+    crop_map_content,
+    crop_title,
+    load_image,
+    resize_long_edge,
+    to_data_url,
+)
+from .landmarks import landmark_candidate, load_landmarks, match_landmarks
+from .mapcheck import MapChecker
 from .models import Candidate, OcrSummary, Place, RunResult, VisionRead
 from .queries import build_queries
 from .scoring import (
@@ -36,6 +45,7 @@ from .screenshots import save_screenshots
 from .storage import atomic_write_text
 from .terrain import TerrainChecker, terrain_kinds
 from .text import clean_hint, clean_name, country_code, exonym_hints, has_cjk, norm_key
+from .wiki import WikiClient
 
 
 def maps_url(lat: float, lon: float) -> str:
@@ -55,24 +65,57 @@ def summarize_reads(
     map_read: VisionRead | None,
     disagreement_penalty: float,
     source: str = "llm",
+    single_read_name_factor: float = 0.9,
 ) -> OcrSummary:
     named = [r for r in reads if r.name_raw]
+    # Prefer names that showed up in more than one pass; keep every distinct form.
+    key_counts: Counter[str] = Counter()
+    by_key: dict[str, list[str]] = {}
+    for r in named:
+        for form in r.name_forms():
+            cleaned = clean_name(form)
+            if not cleaned:
+                continue
+            key = norm_key(cleaned) or cleaned
+            key_counts[key] += 1
+            by_key.setdefault(key, [])
+            if cleaned not in by_key[key]:
+                by_key[key].append(cleaned)
     keys = {norm_key(r.name_raw) for r in named}
     agree = len(named) >= 2 and len(keys) == 1
     if agree:
         best = max(named, key=lambda r: (_non_ascii(r.name_raw), r.confidence))
         variants = [clean_name(best.name_raw)]
+        for r in named:
+            for form in r.name_forms()[1:]:
+                cleaned = clean_name(form)
+                if cleaned and cleaned not in variants:
+                    variants.append(cleaned)
     else:
         variants = []
         seen: set[str] = set()
-        for r in sorted(named, key=lambda r: -r.confidence):
-            k = norm_key(r.name_raw)
-            if k not in seen:
-                seen.add(k)
-                variants.append(clean_name(r.name_raw))
+        ordered = sorted(
+            by_key.items(),
+            key=lambda kv: (-key_counts[kv[0]], -max(len(x) for x in kv[1])),
+        )
+        for _key, forms in ordered:
+            for form in forms:
+                k = norm_key(form) or form
+                if k not in seen:
+                    seen.add(k)
+                    variants.append(form)
+        # Fall back to the old path if candidates were empty.
+        if not variants:
+            for r in sorted(named, key=lambda r: -r.confidence):
+                k = norm_key(r.name_raw)
+                if k not in seen:
+                    seen.add(k)
+                    variants.append(clean_name(r.name_raw))
     conf = sum(r.confidence for r in named) / len(named) if named else 0.0
     if not agree:
         conf *= disagreement_penalty
+    if len(named) == 1:
+        conf *= single_read_name_factor
     return OcrSummary(
         reads=reads,
         map=map_read,
@@ -88,45 +131,82 @@ class ReadContext:
     place_type: str | None
     locality_hints: list[str]
     map_labels: list[str]
+    road_names: list[str]
+    place_names: list[str]
+    water_names: list[str]
     terrain: list[str]
     country_guess: str | None
+    country_confidence: float | None
     language_guess: str | None
+    query_names: list[str]
+    consensus_names: list[str]
+
+
+def _dedupe(items: list[str]) -> list[str]:
+    out: list[str] = []
+    seen: set[str] = set()
+    for it in items:
+        k = norm_key(it) or it
+        if it and k not in seen:
+            seen.add(k)
+            out.append(it)
+    return out
 
 
 def merge_context(ocr: OcrSummary) -> ReadContext:
     all_reads = [*ocr.reads, *([ocr.map] if ocr.map else [])]
 
-    def dedupe(items: list[str]) -> list[str]:
-        out: list[str] = []
-        seen: set[str] = set()
-        for it in items:
-            k = norm_key(it) or it
-            if it and k not in seen:
-                seen.add(k)
-                out.append(it)
-        return out
-
     raw_hints = [clean_hint(h) for r in all_reads for h in r.locality_hints]
-    hints = dedupe([x for h in raw_hints for x in (h, *exonym_hints(h))])
-    labels = dedupe(
+    for r in ocr.reads:
+        if r.city_guess:
+            raw_hints.append(clean_hint(r.city_guess))
+    hints = _dedupe([x for h in raw_hints for x in (h, *exonym_hints(h))])
+    labels = _dedupe(
         [clean_hint(h) for h in (ocr.map.map_labels if ocr.map else [])]
         + [clean_hint(h) for r in ocr.reads for h in r.map_labels]
     )
+    road = _dedupe([clean_hint(h) for h in (ocr.map.road_names if ocr.map else [])])
+    place = _dedupe(
+        [clean_hint(h) for h in (ocr.map.place_names if ocr.map else [])]
+        + [clean_hint(h) for h in (ocr.map.map_labels if ocr.map else []) if h not in road]
+    )
+    water = _dedupe([clean_hint(h) for h in (ocr.map.water_names if ocr.map else [])])
     terrain = list(ocr.map.terrain) if ocr.map else []
     countries = Counter(c for r in all_reads if (c := country_code(r.country_guess)))
     country = countries.most_common(1)[0][0] if countries else None
+    country_conf = None
+    if country:
+        confs = [
+            r.country_confidence
+            for r in all_reads
+            if country_code(r.country_guess) == country and r.country_confidence is not None
+        ]
+        country_conf = sum(confs) / len(confs) if confs else None
     language = next((r.language_guess for r in ocr.reads if r.language_guess), None)
     place_type = next(
         (r.place_type for r in ocr.reads if r.place_type and r.place_type.lower() != "other"),
         None,
     )
+    query_names = _dedupe([*ocr.name_variants, *[f for r in ocr.reads for f in r.name_forms()]])
+    # Names seen in ≥2 vision passes (full / crop / zoom / second temperature).
+    counts: Counter[str] = Counter()
+    for r in ocr.reads:
+        for form in {norm_key(f) or f for f in r.name_forms() if f}:
+            counts[form] += 1
+    consensus = [n for n in query_names if counts.get(norm_key(n) or n, 0) >= 2]
     return ReadContext(
         place_type=place_type,
         locality_hints=hints,
         map_labels=labels,
+        road_names=road,
+        place_names=place,
+        water_names=water,
         terrain=terrain,
         country_guess=country,
+        country_confidence=country_conf,
         language_guess=language,
+        query_names=query_names,
+        consensus_names=consensus,
     )
 
 
@@ -160,8 +240,15 @@ class Engine:
         )
         self.geocoder = Geocoder(settings.geocode, self.client, self.cache, sleep=sleep)
         self.vision = vision_mod.VisionClient(settings.vision, llm_transport, sleep=sleep)
-        self.terrain = TerrainChecker(
-            settings.terrain, self.client, self.cache, user_agent=settings.geocode.user_agent
+        ua = settings.geocode.user_agent
+        self.terrain = TerrainChecker(settings.terrain, self.client, self.cache, user_agent=ua)
+        self.wiki = WikiClient(settings.wiki, self.client, self.cache, user_agent=ua, sleep=sleep)
+        self.mapcheck = MapChecker(
+            settings.mapcheck,
+            self.client,
+            self.cache,
+            overpass_url=settings.terrain.overpass_url,
+            user_agent=ua,
         )
 
     def close(self) -> None:
@@ -170,10 +257,19 @@ class Engine:
 
     # -- reading --------------------------------------------------------------
 
+    def _fewshot_suffix(self, seed: VisionRead | None = None) -> str:
+        learn = self.settings.learning
+        if learn.fewshot <= 0 or self.settings.data_dir is None:
+            return ""
+        rows = load_example_rows(self.settings.examples_path)
+        chosen = select_fewshot(rows, seed, learn.fewshot)
+        return vision_mod.fewshot_block(chosen)
+
     def read_images(
         self, image: Path, map_image: Path | None = None
     ) -> tuple[OcrSummary, list[str]]:
         vc = self.settings.vision
+        sc = self.settings.scoring
         errors: list[str] = []
         img = load_image(image)
         url_a = to_data_url(resize_long_edge(img, vc.max_long_edge))
@@ -182,14 +278,36 @@ class Engine:
             crop = crop_caption(img)
             if crop is not None:
                 url_b = to_data_url(resize_long_edge(crop, vc.max_long_edge))
+        shots = self._fewshot_suffix()
+        passes: list[tuple[str, str, float | None, str]] = [
+            (vision_mod.POSTCARD_PROMPT_A + shots, url_a, vc.temperature, "full"),
+            (vision_mod.POSTCARD_PROMPT_B + shots, url_b, vc.temperature, "caption"),
+        ]
+        if vc.double_read:
+            passes.append(
+                (
+                    vision_mod.POSTCARD_PROMPT_A + shots,
+                    url_a,
+                    vc.second_temperature,
+                    "full-t2",
+                )
+            )
+        if vc.title_zoom_pass:
+            title = crop_title(img, zoom=vc.title_zoom, max_long_edge=vc.zoom_max_long_edge)
+            if title is not None:
+                passes.append(
+                    (
+                        vision_mod.TITLE_PROMPT + shots,
+                        to_data_url(title),
+                        vc.temperature,
+                        "title-zoom",
+                    )
+                )
         reads: list[VisionRead] = []
         last_error: vision_mod.VisionError | None = None
-        for prompt, url in (
-            (vision_mod.POSTCARD_PROMPT_A, url_a),
-            (vision_mod.POSTCARD_PROMPT_B, url_b),
-        ):
+        for prompt, url, temp, source in passes:
             try:
-                reads.append(self.vision.read(prompt, url))
+                reads.append(self.vision.read(prompt, url, temperature=temp, source=source))
             except vision_mod.VisionError as exc:
                 errors.append(str(exc))
                 last_error = exc
@@ -206,10 +324,16 @@ class Engine:
                     vision_mod.MAP_PROMPT,
                     to_data_url(resize_long_edge(m, vc.max_long_edge)),
                     require_name=False,
+                    source="map",
                 )
             except vision_mod.VisionError as exc:
                 errors.append(f"地圖：{exc}")
-        ocr = summarize_reads(reads, map_read, self.settings.scoring.disagreement_penalty)
+        ocr = summarize_reads(
+            reads,
+            map_read,
+            sc.disagreement_penalty,
+            single_read_name_factor=sc.single_read_name_factor,
+        )
         return ocr, errors
 
     # -- locating -------------------------------------------------------------
@@ -219,11 +343,20 @@ class Engine:
         ocr: OcrSummary,
         run_id: str | None = None,
         inputs: dict[str, str | None] | None = None,
+        exclude_run_id: str | None = None,
     ) -> Located:
         s = self.settings
         ctx_in = merge_context(ocr)
+        country_for_search = None
+        if (
+            s.geocode.country_filter
+            and ctx_in.country_guess
+            and (ctx_in.country_confidence or 1.0) >= s.geocode.country_filter_min_confidence
+        ):
+            country_for_search = ctx_in.country_guess
+
         plan = build_queries(
-            ocr.name_variants,
+            ctx_in.query_names or ocr.name_variants,
             place_type=ctx_in.place_type,
             locality_hints=ctx_in.locality_hints,
             map_labels=ctx_in.map_labels,
@@ -233,10 +366,36 @@ class Engine:
         )
         candidates: list[Candidate] = []
         for q in plan.queries:
-            candidates.extend(self.geocoder.search(q))
+            candidates.extend(self.geocoder.search(q, country_code=country_for_search))
 
-        anchors = self._map_anchors(ctx_in)
+        # Wikidata for the top name variants (landmark-like hits preferred).
+        wiki_names = (ctx_in.query_names or ocr.name_variants)[: s.wiki.max_names]
+        for name in wiki_names:
+            candidates.extend(self.wiki.search(name, language=ctx_in.language_guess))
 
+        # Local landmark library.
+        landmark_hits: dict[tuple[float, float], float] = {}
+        if s.learning.landmarks and s.data_dir is not None:
+            library = load_landmarks(
+                s.landmarks_path, s.examples_path, exclude_run_id=exclude_run_id
+            )
+            matches = match_landmarks(
+                library,
+                ctx_in.query_names or ocr.name_variants,
+                ctx_in.country_guess,
+                s.learning.landmark_min_similarity,
+            )
+            for lm, score in matches:
+                candidates.append(landmark_candidate(lm))
+                landmark_hits[(round(lm.lat, 5), round(lm.lon, 5))] = score
+
+        anchors = self._map_anchors(ctx_in, country_for_search)
+
+        examples = (
+            load_examples(s.examples_path, exclude_run_id=exclude_run_id)
+            if s.data_dir is not None
+            else []
+        )
         ctx = ScoreContext(
             names=ocr.name_variants,
             stems=plan.stems,
@@ -246,17 +405,45 @@ class Engine:
             locality_hints=ctx_in.locality_hints,
             anchors=anchors,
             terrain_kinds=terrain_kinds(ctx_in.terrain),
-            examples=load_examples(s.examples_path) if s.data_dir is not None else [],
+            examples=examples,
+            landmark_hits=landmark_hits,
+            road_names=ctx_in.road_names,
+            place_names=ctx_in.place_names,
+            water_names=ctx_in.water_names,
+            consensus_names=ctx_in.consensus_names,
         )
         clusters = cluster_candidates(candidates, ctx, s)
+
         terrain_fn = None
         if s.terrain.enabled and ctx.terrain_kinds:
-            kinds = ctx.terrain_kinds
 
             def terrain_fn(lat: float, lon: float):
-                return self.terrain.score(kinds, lat, lon)
+                return self.terrain.score(ctx.terrain_kinds, lat, lon)
 
-        clusters = score_clusters(clusters, ctx, s, terrain_fn=terrain_fn)
+        map_names_fn = None
+        if s.mapcheck.enabled and (ctx.road_names or ctx.place_names or ctx.water_names):
+
+            def map_names_fn(lat: float, lon: float):
+                return self.mapcheck.score(
+                    lat, lon, ctx.road_names, ctx.place_names, ctx.water_names
+                )
+
+        wiki_fn = None
+        if s.wiki.geosearch:
+
+            def wiki_fn(lat: float, lon: float):
+                return self.wiki.title_match(
+                    lat, lon, ocr.name_variants, language=ctx_in.language_guess
+                )
+
+        clusters = score_clusters(
+            clusters,
+            ctx,
+            s,
+            terrain_fn=terrain_fn,
+            map_names_fn=map_names_fn,
+            wiki_fn=wiki_fn,
+        )
         result = self._build_result(
             run_id or new_run_id(), ocr, plan.queries, clusters, ctx, inputs or {}
         )
@@ -265,10 +452,16 @@ class Engine:
             result=result,
             clusters=clusters,
             candidates=candidates,
-            errors=[*self.geocoder.errors, *self.terrain.errors, *self.cache.errors],
+            errors=[
+                *self.geocoder.errors,
+                *self.terrain.errors,
+                *self.wiki.errors,
+                *self.mapcheck.errors,
+                *self.cache.errors,
+            ],
         )
 
-    def _map_anchors(self, ctx_in: ReadContext) -> list[Anchor]:
+    def _map_anchors(self, ctx_in: ReadContext, country_code: str | None = None) -> list[Anchor]:
         """Locate map labels; "Bielice, Kożuchów" beats the many villages called Bielice."""
         anchors: list[Anchor] = []
         for label in ctx_in.map_labels[: self.settings.geocode.map_anchor_labels]:
@@ -276,12 +469,12 @@ class Engine:
             other_hints.sort(key=lambda h: has_cjk(h) != has_cjk(label))
             precise: list[Anchor] = []
             for hint in other_hints[:2]:
-                hits = self.geocoder.search(f"{label}, {hint}")
+                hits = self.geocoder.search(f"{label}, {hint}", country_code=country_code)
                 precise.extend(anchors_from_candidates(label, hits, ctx_in.country_guess))
             if precise:
                 anchors.extend(precise)
             else:
-                hits = self.geocoder.search(label)
+                hits = self.geocoder.search(label, country_code=country_code)
                 anchors.extend(anchors_from_candidates(label, hits, ctx_in.country_guess))
         return anchors
 

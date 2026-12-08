@@ -15,7 +15,14 @@ CASES = sorted((FIXTURES / "ocr-cases").glob("*-ocr.json"))
 
 @pytest.mark.parametrize("path", CASES, ids=lambda p: p.stem)
 def test_sample_postcard_lands_within_one_km(settings, path):
+    # Keep the recorded Nominatim/Photon/Overpass fixtures working: new providers
+    # and countrycodes would miss the tape.
     settings.terrain.enabled = False
+    settings.geocode.country_filter = False
+    settings.wiki.wikidata = False
+    settings.wiki.geosearch = False
+    settings.mapcheck.enabled = False
+    settings.learning.landmarks = False
     data = json.loads(path.read_text(encoding="utf-8"))
     transport = ReplayTransport.from_file(path.parent / "http" / path.name)
     engine = make_engine(settings, transport)

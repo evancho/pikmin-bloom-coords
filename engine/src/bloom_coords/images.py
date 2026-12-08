@@ -169,6 +169,93 @@ def crop_caption(img: Image.Image, min_width: int = 1000) -> Image.Image | None:
     return crop
 
 
+def text_lines(img: Image.Image, y0: int, y1: int, min_height: int = 12) -> list[tuple[int, int]]:
+    """Rows y0..y1 grouped into lines of white caption text (small gaps bridged)."""
+    w, _ = img.size
+    x0, x1 = int(w * 0.06), int(w * 0.94)
+    gray = img.crop((x0, y0, x1, y1)).convert("L").point(lambda v: 255 if v > 200 else 0)
+    width = x1 - x0
+    min_pixels = max(3, round(width * 0.004))
+    lines: list[tuple[int, int]] = []
+    start: int | None = None
+    last = y0
+    gap_max = 4
+    for i in range(y1 - y0):
+        bright = gray.crop((0, i, width, i + 1)).histogram()[255]
+        y = y0 + i
+        if bright >= min_pixels:
+            if start is None:
+                start = y
+            last = y
+        elif start is not None and y - last > gap_max:
+            if last - start + 1 >= min_height:
+                lines.append((start, last))
+            start = None
+    if start is not None and last - start + 1 >= min_height:
+        lines.append((start, last))
+    return lines
+
+
+def stroke_width(img: Image.Image, y0: int, y1: int) -> float:
+    """Mean horizontal run length of white pixels in rows y0..y1 (bold text runs longer)."""
+    w, _ = img.size
+    gray = img.crop((int(w * 0.06), y0, int(w * 0.94), y1 + 1)).convert("L")
+    px = gray.load()
+    total = count = 0
+    for y in range(gray.height):
+        run = 0
+        for x in range(gray.width):
+            if px[x, y] > 200:
+                run += 1
+                continue
+            if run >= 2:
+                total += run
+                count += 1
+            run = 0
+        if run >= 2:
+            total += run
+            count += 1
+    return total / count if count else 0.0
+
+
+def title_rows(img: Image.Image, lines: list[tuple[int, int]]) -> tuple[int, int] | None:
+    """The bold title: the first text line plus wrapped lines in the same bold font.
+
+    The distance line and the sentence below use a regular weight, roughly half the
+    stroke width of the title, which tells them apart better than the line height.
+    """
+    if not lines:
+        return None
+    top, bottom = lines[0]
+    bold = stroke_width(img, top, bottom)
+    for a, b in lines[1:]:
+        if a - bottom > (bottom - top) or stroke_width(img, a, b) < 0.75 * bold:
+            break
+        bottom = b
+    return top, bottom
+
+
+def crop_title(
+    img: Image.Image, zoom: float = 2.0, max_long_edge: int = 2400
+) -> Image.Image | None:
+    """The caption card's title, enlarged `zoom` times."""
+    band = find_caption_band(img)
+    if band is None:
+        return None
+    w, h = img.size
+    rows = title_rows(img, text_lines(img, band.y, min(h, band.y + band.height)))
+    if rows is None:
+        return None
+    top, bottom = rows
+    pad = max(4, round(min(bottom - top, 60) * 0.35))
+    crop = img.crop((int(w * 0.04), max(0, top - pad), int(w * 0.96), min(h, bottom + pad)))
+    crop = ImageOps.autocontrast(crop, cutoff=1)
+    crop = crop.resize(
+        (max(1, round(crop.width * zoom)), max(1, round(crop.height * zoom))), Image.LANCZOS
+    )
+    return resize_long_edge(crop, max_long_edge)
+
+
 def crop_map_content(img: Image.Image) -> Image.Image:
     """Drop the status bar and the bottom tab bar of a Bloom map screenshot."""
     w, h = img.size

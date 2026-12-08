@@ -30,6 +30,12 @@ def fake_engine(monkeypatch):
     }
 
     def factory(settings):
+        settings.geocode.country_filter = False
+        settings.vision.double_read = False
+        settings.vision.title_zoom_pass = False
+        settings.wiki.wikidata = False
+        settings.wiki.geosearch = False
+        settings.mapcheck.enabled = False
         router = Router(state["llm"], state["fallback"])
         return Engine(
             settings,
@@ -187,14 +193,18 @@ def test_eval_reports_hit_rate_and_errors(home, fake_engine, tmp_path, capsys):
     report = json.loads(out)
     assert report["total"] == 3
     assert report["hits"] == 2
+    assert report["hits_10km"] == 2
+    assert "hit_rate_10km" in report
     rows = {r["file"]: r for r in report["rows"]}
     assert rows["kaldfjord-ocr.json"]["hit"] is True
     assert rows["kaldfjord-ocr.json"]["source"] == "ocr-fixture"
+    assert rows["kaldfjord-ocr.json"]["top3"]
     assert rows["postcard-kaldfjord.json"]["hit"] is True
     assert rows["missing.json"]["reason"] == "沒有同名圖片，也沒有 ocr 欄位"
 
     code, out, _ = run_cli(capsys, "eval", "--dir", str(d))
-    assert "命中率：2/3" in out
+    assert "命中率（1 km）：2/3" in out
+    assert "前 3 名：" in out
 
 
 def test_eval_marks_vision_failures(home, fake_engine, tmp_path, capsys):

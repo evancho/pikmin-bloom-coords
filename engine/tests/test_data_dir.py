@@ -120,6 +120,12 @@ def test_cjk_and_space_path_round_trip(tmp_path, monkeypatch, capsys):
     data = tmp_path / "OneDrive" / "Chi 圖片 資料夾" / "bloom-coords"
 
     def factory(settings):
+        settings.geocode.country_filter = False
+        settings.vision.double_read = False
+        settings.vision.title_zoom_pass = False
+        settings.wiki.wikidata = False
+        settings.wiki.geosearch = False
+        settings.mapcheck.enabled = False
         router = Router(
             kaldfjord_llm(kald["ocr"]["reads"], kald["ocr"]["map"]), replay("kaldfjord-ocr.json")
         )

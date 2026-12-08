@@ -31,6 +31,12 @@ def geo(monkeypatch):
         return state["handler"](request)
 
     def factory(settings):
+        settings.geocode.country_filter = False
+        settings.vision.double_read = False
+        settings.vision.title_zoom_pass = False
+        settings.wiki.wikidata = False
+        settings.wiki.geosearch = False
+        settings.mapcheck.enabled = False
         router = Router(None, httpx.MockTransport(fallback))
         return Engine(
             settings,

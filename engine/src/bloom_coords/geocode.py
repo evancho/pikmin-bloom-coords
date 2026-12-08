@@ -114,14 +114,16 @@ class Geocoder:
         self.cache.put(key, data)
         return data
 
-    def nominatim(self, query: str) -> list[Candidate]:
+    def nominatim(self, query: str, country_codes: str | None = None) -> list[Candidate]:
         url = self.config.nominatim_url.rstrip("/") + "/search"
-        params = {
+        params: dict[str, Any] = {
             "q": query,
             "format": "jsonv2",
             "limit": self.config.results_per_query,
             "addressdetails": 1,
         }
+        if country_codes:
+            params["countrycodes"] = country_codes
         data = self._get_json(url, params, rate_limited=True) or []
         out: list[Candidate] = []
         for i, row in enumerate(data[: self.config.results_per_query]):
@@ -144,9 +146,12 @@ class Geocoder:
             )
         return out
 
-    def photon(self, query: str) -> list[Candidate]:
+    def photon(self, query: str, country_codes: str | None = None) -> list[Candidate]:
         url = self.config.photon_url.rstrip("/") + "/api/"
-        params = {"q": query, "limit": self.config.results_per_query}
+        params: dict[str, Any] = {"q": query, "limit": self.config.results_per_query}
+        # Photon takes a single ISO code (or comma-separated); empty means world-wide.
+        if country_codes:
+            params["countrycode"] = country_codes.split(",")[0]
         data = self._get_json(url, params, rate_limited=False) or {}
         out: list[Candidate] = []
         for i, feat in enumerate((data.get("features") or [])[: self.config.results_per_query]):
@@ -228,11 +233,12 @@ class Geocoder:
             address=address,
         )
 
-    def search(self, query: str) -> list[Candidate]:
+    def search(self, query: str, country_code: str | None = None) -> list[Candidate]:
+        codes = country_code.lower() if country_code and self.config.country_filter else None
         hits: list[Candidate] = []
-        for provider in (self.nominatim, self.photon):
+        for name, provider in (("nominatim", self.nominatim), ("photon", self.photon)):
             try:
-                hits.extend(provider(query))
+                hits.extend(provider(query, country_codes=codes))
             except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
-                self.errors.append(f"{provider.__name__}({query}): {exc}")
+                self.errors.append(f"{name}({query}): {exc}")
         return hits
