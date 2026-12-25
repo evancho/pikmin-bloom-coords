@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { CatArt } from './cats/CatArt'
+import { NavIcon } from './components/NavIcon'
+import { RewardArt } from './components/RewardArt'
 import { CATEGORY_PALETTE, DIFFICULTY_POINTS, LOCKABLE_THEMES, OTHER_CATEGORY_ID, THEME_ORDER, THEMES } from './config/themes'
 import {
   addCategory,
@@ -26,12 +28,16 @@ import { levelFromExp } from './lib/progress'
 import { loadState, saveState } from './lib/storage'
 import type { AppState, Category, Celebration, Difficulty, Reward, TabId, Task, ThemeId } from './types'
 
-const TABS: { id: TabId; label: string; icon: string }[] = [
-  { id: 'tasks', label: '任務', icon: '🐾' },
-  { id: 'categories', label: '分類', icon: '🏷️' },
-  { id: 'rewards', label: '獎勵', icon: '🎁' },
-  { id: 'me', label: '成就', icon: '🏅' },
+const TABS: { id: TabId; label: string }[] = [
+  { id: 'tasks', label: '任務' },
+  { id: 'categories', label: '分類' },
+  { id: 'rewards', label: '獎勵' },
+  { id: 'me', label: '成就' },
 ]
+
+function formatPoints(value: number): string {
+  return value.toLocaleString('zh-Hant')
+}
 
 const ACHIEVEMENTS = [
   { id: 'first', label: '第一次完成任務' },
@@ -147,9 +153,6 @@ export default function App() {
               categoryById={categoryById}
               onToggle={onToggle}
               onEdit={setTaskEditor}
-              onDelete={(id) => {
-                if (window.confirm('要刪除這項任務嗎？')) setState((s) => deleteTask(s, id))
-              }}
               onAddCategory={() => setCategoryEditor('new')}
             />
           )}
@@ -231,7 +234,7 @@ export default function App() {
               style={{ color: tab === item.id ? 'var(--primary)' : 'var(--muted)' }}
               onClick={() => setTab(item.id)}
             >
-              <span className="text-lg">{item.icon}</span>
+              <NavIcon id={item.id} active={tab === item.id} />
               {item.label}
             </button>
           ))}
@@ -244,6 +247,15 @@ export default function App() {
           initial={taskEditor === 'new' ? null : taskEditor}
           onClose={() => setTaskEditor(null)}
           onAddCategory={() => setCategoryEditor('new')}
+          onDelete={
+            taskEditor === 'new'
+              ? undefined
+              : () => {
+                  if (!window.confirm('要刪除這項任務嗎？')) return
+                  setState((s) => deleteTask(s, taskEditor.id))
+                  setTaskEditor(null)
+                }
+          }
           onSave={(draft) => {
             setState((s) => (taskEditor === 'new' ? addTask(s, draft) : updateTask(s, taskEditor.id, draft)))
             setTaskEditor(null)
@@ -311,27 +323,38 @@ function StatusCard({
   title: string
   progress: ReturnType<typeof levelFromExp>
 }) {
-  return (
-    <section className="card mb-4 flex items-center gap-3 p-4">
-      <CatArt themeId={state.themeId} size={96} />
-      <div className="min-w-0 flex-1">
-        <div className="text-lg font-bold">
+  const catRight = state.themeId === 'adventure'
+  const info = (
+    <div className="min-w-0 flex-1">
+      {catRight ? (
+        <>
+          <div className="text-[26px] font-extrabold leading-none">Lv.{progress.level}</div>
+          <div className="mt-1 text-xl font-bold">{title}</div>
+        </>
+      ) : (
+        <div className="text-[22px] font-extrabold leading-tight">
           Lv.{progress.level} {title}
         </div>
-        <div className="mt-1 h-2 overflow-hidden rounded-full bg-[var(--border)]">
-          <div
-            className="h-full rounded-full"
-            style={{ width: `${(progress.into / progress.need) * 100}%`, background: 'var(--primary)' }}
-          />
+      )}
+      <div className="mt-2 flex items-center gap-2">
+        <div className="h-2.5 flex-1 overflow-hidden rounded-full" style={{ background: 'color-mix(in srgb, var(--border) 80%, white)' }}>
+          <div className="h-full rounded-full" style={{ width: `${Math.max(progress.into === 0 ? 0 : 8, (progress.into / progress.need) * 100)}%`, background: 'var(--primary)' }} />
         </div>
-        <div className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>
+        <div className="shrink-0 text-xs font-semibold" style={{ color: 'var(--muted)' }}>
           EXP {progress.into}/{progress.need}
         </div>
-        <div className="mt-2 flex gap-3 text-sm font-semibold">
-          <span>⭐ {state.points}</span>
-          <span>🔥 {state.streak} 天</span>
-        </div>
       </div>
+      <div className="mt-2 flex gap-3 text-sm font-bold">
+        <span>⭐ {formatPoints(state.points)}</span>
+        <span>🔥 {state.streak}天</span>
+      </div>
+    </div>
+  )
+  return (
+    <section className="card mb-3 flex items-center gap-2 px-3 py-3">
+      {!catRight && <CatArt themeId={state.themeId} size={108} />}
+      {info}
+      {catRight && <CatArt themeId={state.themeId} size={118} />}
     </section>
   )
 }
@@ -346,35 +369,37 @@ function TasksPage(props: {
   categoryById: Map<string, Category>
   onToggle: (task: Task) => void
   onEdit: (task: Task) => void
-  onDelete: (id: string) => void
   onAddCategory: () => void
 }) {
   return (
     <>
-      <h1 className="mb-3 text-xl font-bold">今日任務</h1>
+      <h1 className="sr-only">今日任務</h1>
       <StatusCard state={props.state} title={props.themeTitle} progress={props.progress} />
-      <div className="mb-3 flex flex-wrap gap-2">
-        <Chip active={props.filter === 'all'} onClick={() => props.setFilter('all')}>
-          全部
-        </Chip>
-        {props.state.categories.map((c) => (
-          <Chip key={c.id} active={props.filter === c.id} onClick={() => props.setFilter(c.id)} color={c.color}>
-            {c.name}
+      <div className="mb-3 flex items-center gap-2">
+        <div className="chip-row min-w-0 flex-1">
+          <Chip active={props.filter === 'all'} onClick={() => props.setFilter('all')}>
+            全部
           </Chip>
-        ))}
+          {props.state.categories.map((c) => (
+            <Chip key={c.id} active={props.filter === c.id} onClick={() => props.setFilter(c.id)}>
+              {c.name}
+            </Chip>
+          ))}
+        </div>
         <button
-          className="tap rounded-full border px-3 font-semibold"
-          style={{ borderColor: 'var(--primary)', color: 'var(--primary)', fontSize: 13, background: 'var(--card)' }}
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-full border text-lg"
+          style={{ borderColor: 'var(--border)', background: 'var(--card)', color: 'var(--text)' }}
           onClick={props.onAddCategory}
+          aria-label="新增分類"
         >
-          + 新增分類
+          +
         </button>
       </div>
-      <ul className="space-y-2">
+      <ul className="space-y-2.5">
         {props.tasks.map((task) => {
           const cat = props.categoryById.get(task.categoryId)
           return (
-            <li key={task.id} className="card flex items-center gap-3 p-3">
+            <li key={task.id} className="card flex items-center gap-3 px-3 py-3">
               <button
                 className="tap grid h-7 w-7 shrink-0 place-items-center rounded-full border-2"
                 style={{
@@ -388,21 +413,25 @@ function TasksPage(props: {
                 {task.done ? '✓' : ''}
               </button>
               <button className="min-w-0 flex-1 text-left" onClick={() => props.onEdit(task)}>
-                <div className={task.done ? 'line-through opacity-60' : 'font-semibold'}>{task.title}</div>
-                <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
-                  <span className="rounded-full px-2 py-0.5" style={{ background: cat?.color ?? '#eee', color: '#3E3552' }}>
+                <div className={task.done ? 'font-semibold line-through opacity-55' : 'font-semibold'}>{task.title}</div>
+                <div className="mt-1 flex flex-wrap items-center gap-2">
+                  <span
+                    className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
+                    style={{ background: `color-mix(in srgb, ${cat?.color ?? '#ddd'} 55%, white)`, color: 'var(--text)' }}
+                  >
                     {cat?.name ?? '其他'}
                   </span>
-                  {task.dueDate && <span style={{ color: 'var(--muted)' }}>到期 {task.dueDate}</span>}
-                  {task.repeat !== 'none' && <span style={{ color: 'var(--muted)' }}>{task.repeat === 'daily' ? '每日' : '每週'}</span>}
+                  {task.dueDate && <span className="text-[11px]" style={{ color: 'var(--muted)' }}>到期 {task.dueDate}</span>}
+                  {task.repeat !== 'none' && (
+                    <span className="text-[11px]" style={{ color: 'var(--muted)' }}>
+                      {task.repeat === 'daily' ? '每日' : '每週'}
+                    </span>
+                  )}
                 </div>
               </button>
-              <div className="text-sm font-bold" style={{ color: 'var(--primary)' }}>
-                +{task.points}⭐
+              <div className="shrink-0 text-sm font-extrabold" style={{ color: 'var(--text)' }}>
+                +{task.points} <span style={{ color: 'var(--gold)' }}>★</span>
               </div>
-              <button className="tap text-xs" style={{ color: 'var(--muted)', fontSize: 12 }} onClick={() => props.onDelete(task.id)} aria-label="刪除任務">
-                刪除
-              </button>
             </li>
           )
         })}
@@ -490,11 +519,11 @@ function RewardsPage({
     <>
       <div className="mb-3 flex items-center justify-between">
         <h1 className="text-xl font-bold">獎勵兌換所</h1>
-        <span className="font-bold">⭐ {state.points}</span>
+        <span className="font-bold">⭐ {formatPoints(state.points)}</span>
       </div>
-      <section className="card mb-4 flex items-center gap-3 p-3">
-        <CatArt themeId={state.themeId} size={72} />
-        <p className="text-sm font-semibold">{THEMES[state.themeId].cheer}</p>
+      <section className="mb-4 flex items-center gap-2">
+        <CatArt themeId={state.themeId} size={84} />
+        <p className="card flex-1 px-3 py-3 text-sm font-semibold">{THEMES[state.themeId].cheer}</p>
       </section>
       <h2 className="mb-2 font-semibold">解鎖貓咪夥伴</h2>
       <div className="mb-5 space-y-3">
@@ -510,7 +539,7 @@ function RewardsPage({
                   {theme.letter}. {theme.name}
                 </div>
                 <div className="text-sm" style={{ color: 'var(--muted)' }}>
-                  稱號「{theme.title}」· {unlocked ? '已解鎖' : `${theme.unlockCost}⭐`}
+                  {theme.title} · {unlocked ? '已解鎖' : `${theme.unlockCost}⭐`}
                 </div>
                 <div className="mt-1 flex gap-1">
                   {[theme.colors.bg, theme.colors.primary, theme.colors.gold, theme.colors.accent].map((c) => (
@@ -540,35 +569,41 @@ function RewardsPage({
           )
         })}
       </div>
-      <div className="mb-2 flex items-center justify-between">
-        <h2 className="font-semibold">我的小獎勵</h2>
-        <button className="tap text-sm" style={{ color: 'var(--primary)' }} onClick={onAdd}>
-          + 自訂我的獎勵
-        </button>
-      </div>
+      <h2 className="mb-2 font-semibold">我的小獎勵</h2>
       <div className="grid grid-cols-2 gap-3">
-        {state.rewards.map((reward) => (
-          <article key={reward.id} className="card p-3">
-            <div className="text-2xl">{reward.emoji}</div>
-            <div className="mt-1 font-semibold">{reward.name}</div>
-            <div className="text-sm" style={{ color: 'var(--muted)' }}>
-              {reward.cost}⭐
+        {state.rewards.map((reward, index) => (
+          <article
+            key={reward.id}
+            className="card p-3 text-center"
+            style={{ background: ['#F4FBFF', '#FFF6F8', '#FFF9F0', '#FFF8EC'][index % 4] }}
+          >
+            <RewardArt id={reward.id} emoji={reward.emoji} />
+            <div className="mt-1 text-sm font-bold leading-snug">{reward.name}</div>
+            <div className="text-sm font-semibold">
+              {reward.cost} <span style={{ color: 'var(--gold)' }}>★</span>
             </div>
             <button
-              className="tap mt-2 w-full rounded-full text-sm text-white disabled:opacity-40"
+              className="tap mt-2 w-full rounded-full text-sm font-bold text-white disabled:opacity-40"
               style={{ background: 'var(--primary)' }}
               disabled={state.points < reward.cost}
               onClick={() => onRedeem(reward.id)}
             >
               兌換
             </button>
-            <div className="mt-1 flex justify-between text-xs">
+            <div className="mt-1 flex justify-center gap-3 text-xs" style={{ color: 'var(--muted)' }}>
               <button onClick={() => onEdit(reward)}>編輯</button>
               <button onClick={() => onDelete(reward.id)}>刪除</button>
             </div>
           </article>
         ))}
       </div>
+      <button
+        className="tap mt-3 w-full rounded-2xl border border-dashed py-3 text-sm font-semibold"
+        style={{ borderColor: 'var(--primary)', color: 'var(--primary)', background: 'transparent' }}
+        onClick={onAdd}
+      >
+        + 自訂我的獎勵
+      </button>
       <h2 className="mb-2 mt-5 font-semibold">兌換紀錄</h2>
       {state.redeems.length === 0 ? (
         <p className="text-sm" style={{ color: 'var(--muted)' }}>
@@ -686,8 +721,10 @@ function Chip({
         background: active ? 'var(--primary)' : 'var(--card)',
         color: active ? 'white' : 'var(--text)',
         border: `1px solid ${active ? 'var(--primary)' : color ?? 'var(--border)'}`,
-        fontSize: 13,
-        minHeight: 36,
+        fontSize: 12,
+        minHeight: 32,
+        minWidth: 0,
+        paddingInline: 8,
       }}
       onClick={onClick}
     >
@@ -725,12 +762,14 @@ function TaskModal({
   onClose,
   onSave,
   onAddCategory,
+  onDelete,
 }: {
   categories: Category[]
   initial: Task | null
   onClose: () => void
   onSave: (draft: TaskDraft) => void
   onAddCategory: () => void
+  onDelete?: () => void
 }) {
   const [title, setTitle] = useState(initial?.title ?? '')
   const [categoryId, setCategoryId] = useState(initial?.categoryId ?? categories[0]?.id ?? OTHER_CATEGORY_ID)
@@ -747,44 +786,59 @@ function TaskModal({
 
   return (
     <Modal title={initial ? '編輯任務' : '新增任務'} onClose={onClose}>
-      <label className="mb-2 block text-sm">
-        標題
-        <input className="mt-1 w-full rounded-xl border px-3 py-2" style={fieldStyle} value={title} onChange={(e) => setTitle(e.target.value)} />
+      <label className="mb-3 block">
+        <span className="sr-only">標題</span>
+        <input
+          className="w-full rounded-2xl border px-3 py-3"
+          style={fieldStyle}
+          value={title}
+          placeholder="想完成什麼任務？"
+          onChange={(e) => setTitle(e.target.value)}
+        />
       </label>
-      <div className="mb-2">
-        <div className="mb-1 flex items-center justify-between text-sm">
-          分類
-          <button className="text-sm" style={{ color: 'var(--primary)' }} onClick={onAddCategory}>
-            + 新增分類
-          </button>
-        </div>
-        <select className="w-full rounded-xl border px-3 py-2" style={fieldStyle} value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-            </option>
-          ))}
-        </select>
+      <div className="chip-row mb-3">
+        {categories.map((c) => (
+          <Chip key={c.id} active={categoryId === c.id} onClick={() => setCategoryId(c.id)}>
+            {c.name}
+          </Chip>
+        ))}
+        <button
+          className="tap shrink-0 rounded-full border border-dashed px-3 text-sm"
+          style={{ borderColor: 'var(--border)', fontSize: 13 }}
+          onClick={onAddCategory}
+        >
+          + 新增分類
+        </button>
       </div>
-      <div className="mb-2 flex flex-wrap gap-2">
+      <div className="mb-3 grid grid-cols-3 gap-2">
         {(
           [
-            ['easy', '輕鬆 +15⭐'],
-            ['normal', '一般 +30⭐'],
-            ['hard', '挑戰 +50⭐'],
-            ['custom', '自訂'],
+            ['easy', '輕鬆', '+15'],
+            ['normal', '一般', '+30'],
+            ['hard', '挑戰', '+50'],
           ] as const
-        ).map(([id, label]) => (
+        ).map(([id, label, pts]) => (
           <button
             key={id}
-            className="tap rounded-full px-3 text-sm"
-            style={{ background: difficulty === id ? 'var(--gold)' : 'var(--bg)', color: 'var(--text)' }}
+            className="tap rounded-2xl px-2 py-2 text-sm font-bold"
+            style={{
+              background: difficulty === id ? 'var(--gold)' : 'var(--bg)',
+              color: 'var(--text)',
+            }}
             onClick={() => pick(id)}
           >
-            {label}
+            <div>{label}</div>
+            <div>{pts}</div>
           </button>
         ))}
       </div>
+      <button
+        className="mb-2 text-sm"
+        style={{ color: difficulty === 'custom' ? 'var(--primary)' : 'var(--muted)' }}
+        onClick={() => pick('custom')}
+      >
+        自訂積分
+      </button>
       {difficulty === 'custom' && (
         <label className="mb-2 block text-sm">
           自訂積分
@@ -830,8 +884,13 @@ function TaskModal({
           })
         }}
       >
-        儲存
+        {initial ? '儲存' : '加入任務清單'}
       </button>
+      {onDelete && (
+        <button className="tap mt-2 w-full py-2 text-sm" style={{ color: 'var(--muted)' }} onClick={onDelete}>
+          刪除任務
+        </button>
+      )}
     </Modal>
   )
 }
@@ -911,9 +970,12 @@ function CelebrationCard({
         <div className="celebrate-jump mx-auto w-fit">
           <CatArt themeId={themeId} pose="celebrate" size={140} />
         </div>
-        <div className="mt-2 text-xl font-bold">完成任務！ +{celebration.points}⭐</div>
-        <div className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
-          距離下一級還差 {celebration.remain} EXP
+        <div className="mt-2 text-2xl font-extrabold">
+          完成任務！ <span style={{ color: 'var(--primary)' }}>+{celebration.points}</span>{' '}
+          <span style={{ color: 'var(--gold)' }}>★</span>
+        </div>
+        <div className="mt-1 text-sm font-semibold" style={{ color: 'var(--muted)' }}>
+          距離 Lv.{celebration.level + 1} 還差 {celebration.remain} EXP
         </div>
         {celebration.leveledUp && (
           <div className="mt-2 font-bold" style={{ color: 'var(--primary)' }}>
