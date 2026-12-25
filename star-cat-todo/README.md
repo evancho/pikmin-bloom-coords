@@ -47,7 +47,7 @@ npm test
 
 ## 換成自己的貓咪圖片
 
-把 PNG 放到 `public/cats/`，再到 `src/config/characterAssets.ts` 填入相對路徑，例如 `./cats/star-idle.png`。路徑維持 `null` 時會使用內建 SVG。每個主題都有 `idle`（微笑）與 `celebrate`（完成任務）兩個狀態。
+四隻貓咪的插圖已放在 `public/cats/`，路徑寫在 `src/config/characterAssets.ts`。若要換成自己的圖，覆蓋同名 PNG，或改那裡的相對路徑，例如 `./cats/star-idle.png`。路徑改回 `null` 時會使用內建 SVG。每個主題都有 `idle`（平常）與 `celebrate`（完成任務）兩個狀態。
 
 ## 資料
 

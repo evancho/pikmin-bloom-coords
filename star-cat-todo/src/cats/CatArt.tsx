@@ -11,7 +11,17 @@ interface Props {
 export function CatArt({ themeId, pose = 'idle', size = 96, className }: Props) {
   const src = characterAssets[themeId][pose]
   if (src) {
-    return <img src={src} alt="" width={size} height={size} className={className} draggable={false} />
+    return (
+      <img
+        src={src}
+        alt=""
+        width={size}
+        height={size}
+        className={className}
+        draggable={false}
+        style={{ width: size, height: size, objectFit: 'contain' }}
+      />
+    )
   }
   return <CatSvg themeId={themeId} pose={pose} size={size} className={className} />
 }
